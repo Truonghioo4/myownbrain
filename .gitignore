@@ -1,0 +1,127 @@
+# Repo này là bộ não di động — nó ĐƯỢC push lên GitHub (public).
+# Brain chỉ ghi CÁCH LẤY secret, không bao giờ chứa giá trị.
+# Mọi thứ dưới đây chặn secret lọt vào một lần lỡ tay `git add -A`.
+
+# --- vault: nằm trong thư mục này nhưng KHÔNG thuộc repo ---
+# Chặn cả thư mục, không dựa vào việc tên file khớp pattern bên dưới —
+# `playwright-shopify-state.json` từng không khớp pattern nào cả.
+# HỆ QUẢ: clone repo này ở máy khác sẽ KHÔNG có vault. Xem README.
+/vault/
+# private/ là thư mục secret của chuẩn brain gốc. Brain giữ secret ở vault/, nhưng skill của
+# chuẩn (audit-sessions…) tìm key ở private/. Chỉ ship hai file mẫu.
+private/*
+!private/README.md
+!private/keys.example.json
+
+# --- credential: tuyệt đối không commit ---
+secrets.json
+secrets.json.*
+*serviceAccount*.json
+*service-account*.json
+*credentials*.json
+.env
+.env.*
+!.env.example
+*-sa.json
+*.pem
+*.key
+*.p12
+*.keystore
+*storageState*.json
+*auth-state*.json
+
+# --- phụ thuộc và kết quả chạy, không phải tri thức ---
+node_modules/
+playwright-report/
+test-results/
+
+# --- scratch của quy trình, không phải tri thức ---
+.superpowers/
+# Marker cổng flow (flow §Bước 0) ghi theo cwd nên có thể nằm ở thư mục con; docs/plans/ khác vẫn lên.
+**/docs/plans/.flow-active
+
+# --- rác hệ điều hành / trình soạn thảo ---
+.DS_Store
+*.swp
+*~
+
+# --- tầng 1 vòng tự học: dump thô mỗi phiên, là nguyên liệu chứ không phải tri thức ---
+# Chưng cất xong thì kết quả đi vào memory/ (thứ CÓ vào git).
+
+# --- artifact vận hành theo ticket: chỉ đề bài và báo cáo cuối được giữ ---
+# Git không khôi phục được file khi thư mục cha đã bị ignore, nên mở từng tầng một.
+# state.md, feedback.md và r/dev|test|review|inventory-*.md là log tạm, dọn sau khi MR merge.
+tickets/**
+!tickets/
+!tickets/*/
+!tickets/*/*/
+!tickets/*/*/brief.md
+!tickets/*/*/r/
+!tickets/*/*/r/handoff.md
+# design: brief, hướng đã chọn (bản ghi gu), critique, handoff được giữ; ảnh và số đo thì không
+!tickets/*/*/design/
+!tickets/*/*/design/brief.md
+!tickets/*/*/design/direction.md
+!tickets/*/*/design/critique-*.md
+!tickets/*/*/design/handoff.md
+!tickets/*/design-*/direction.md
+!tickets/*/design-*/critique-*.md
+!tickets/*/design-*/handoff.md
+# Bố cục 07/12/2026 (70-decisions/2026-12-07-kho-ticket-tap-trung-trong-brain.md): thư mục slug chỉ giữ
+# thứ lâu dài; đồ tạm nằm ở <worktree>/.run/, không ở brain.
+!tickets/*/INDEX.md
+!tickets/soul-proposals-read.md
+!tickets/*/*/README.md
+!tickets/*/*/BRIEF.md
+!tickets/*/*/BRIEF-*.md
+!tickets/*/*/PRD.md
+!tickets/*/*/SRS.md
+!tickets/*/*/SPEC.md
+!tickets/*/*/DESIGN.md
+!tickets/*/*/VERIFY.md
+!tickets/*/*/FEEDBACK.md
+!tickets/*/*/parts/
+!tickets/*/*/parts/*.md
+
+# design: phụ thuộc cục bộ của shoot.mjs
+.claude/skills/brain-design/scripts/node_modules/
+
+# --- design: bản .md kéo từ shopify.dev (API Terms cấm commit bản chép) ---
+.claude/skills/brain-design/references/sources/.cache/
+
+# --- chuẩn brain gốc: state của Claude Code và của skill trong .claude/ ---
+.claude/cache/
+.claude/logs/
+.claude/sessions/
+.claude/.tmp/
+.claude/skills/*/.seen/
+.claude/skills/*/.digest*.json
+.claude/skills/*/.manifest.json
+# Trạng thái chạy Claude Code tự ghi — khối `# claude-code-runtime` của .git/info/exclude chỉ có ở máy
+# đã chạy nó, clone mới thiếu khối đó thì brain-sync `git add -A` nuốt hết.
+**/.claude/scheduled_tasks.lock
+**/.claude/scheduled_tasks.json
+**/.claude/routines/.state/
+**/.claude/worktrees/
+**/.claude/checkpoints/
+**/.claude/mailbox/
+**/.claude/agent-registry.json
+**/.claude/agent-memory-local
+**/.claude/first-run
+**/.claude/assistant-daemon-state.json
+# Log lệnh của hook constitutional-gate (gỡ 13/11/2026; log cũ còn trên máy, trường `target` chép nguyên văn lệnh).
+50-learning/constitutional-gate/
+bun.lockb
+*.log
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+# Obsidian mở thư mục brain làm vault (60-guides/obsidian-setup.md) — cấu hình cá nhân của app.
+.obsidian/
+
+.playwright-cli/
+# install.sh ghi đường dẫn memory theo chỗ clone của từng máy — không được lên git (máy khác sẽ bị đè sai).
+/.claude/settings.local.json
