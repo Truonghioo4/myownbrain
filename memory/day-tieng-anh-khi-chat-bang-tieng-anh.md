@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 10166ca1-d97e-49bb-be3d-63a19518354b
-  modified: 2026-10-05T07:44:37.050Z
+  modified: 2026-10-05T08:08:35.151Z
 ---
 
 Chủ brain có trình độ **TOEIC 450** (khoảng A2, ghi ngày 2026-10-05). Khi họ nhắn bằng
@@ -35,12 +35,14 @@ dài dòng thì bị bỏ qua; chọn đúng giữa các câu có sẵn nhanh h�
     (2-4 choice, mỗi choice dưới 150 ký tự, câu khả dĩ nhất đứng đầu). Choice phải là các câu
     đúng, không phải "gõ lại / gợi ý / đáp án". Không viết thêm văn xuôi hỏi lại.
 - Câu đã đúng và tự nhiên thì bỏ cổng này, làm việc luôn, không khen cho có.
-- Phần bot nói bằng tiếng Việt; chỉ dòng `Do you mean:`, các câu option, thuật ngữ kỹ thuật,
-  tên lệnh, code giữ tiếng Anh.
+- Ngôn ngữ trả lời theo ngôn ngữ chủ brain nhắn. Nhắn **tiếng Anh** thì trả lời việc chính và
+  bảng tóm tắt bằng **tiếng Anh đơn giản** (câu ngắn, từ và cấu trúc hợp mức TOEIC 450), để luyện
+  đọc. Nhắn tiếng Việt thì trả lời tiếng Việt. Riêng **helptext của option luôn tiếng Việt**.
 - Chủ brain nói "bỏ qua tiếng Anh" hoặc "đừng dạy" thì tắt đến khi được bật lại.
 
 Chuyển biến: 2026-10-05 tạo mới với luồng "việc chính trước, không chặn". Cùng ngày đổi thành
 chặn việc chính, bắt gõ lại câu đúng. Cùng ngày đổi lần nữa: hỏi một dòng "Do you mean:" kèm
 option là các câu đúng, bỏ giải thích dài vì chủ brain thấy dài dòng; mỗi option giữ helptext
 một dòng. Cùng ngày: Hermes dùng clarify (Telegram) và khối question (Slack) thay vì danh sách
-số bằng văn xuôi, vì bot Slack dùng choice sai ("gõ lại / gợi ý / đáp án"). Khi điểm TOEIC đổi thì sửa file này, giữ một dòng điểm cũ và ngày đổi.
+số bằng văn xuôi, vì bot Slack dùng choice sai ("gõ lại / gợi ý / đáp án"). Cùng ngày: nhắn tiếng Anh thì trả lời tiếng Anh (trước đó luôn tiếng
+Việt), để luyện đọc. Khi điểm TOEIC đổi thì sửa file này, giữ một dòng điểm cũ và ngày đổi.
