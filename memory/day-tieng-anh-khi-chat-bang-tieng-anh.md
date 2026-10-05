@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 10166ca1-d97e-49bb-be3d-63a19518354b
-  modified: 2026-10-05T07:21:43.993Z
+  modified: 2026-10-05T07:44:37.050Z
 ---
 
 Chủ brain có trình độ **TOEIC 450** (khoảng A2, ghi ngày 2026-10-05). Khi họ nhắn bằng
@@ -27,9 +27,13 @@ dài dòng thì bị bỏ qua; chọn đúng giữa các câu có sẵn nhanh h�
 - Câu đã chọn hoặc chốt là **yêu cầu**: bot làm việc chính theo câu đó, rồi tóm tắt như thường
   ([[tom-tat-bang-sau-moi-response]]). Ngoài helptext của option, chỉ giải thích lỗi khi chủ
   brain hỏi "vì sao".
-- Nền không có `AskUserQuestion` (Hermes trên Telegram/Slack): hỏi bằng câu thường
-  `Do you mean:` kèm danh sách đánh số, mỗi dòng có chú thích ngắn trong ngoặc; chủ brain gõ
-  số hoặc gõ câu khác, bot chờ rồi mới làm.
+- Hermes không có `AskUserQuestion`, mỗi kênh một cách, **không** tự viết danh sách số bằng văn xuôi:
+  - Telegram: gọi tool `clarify`, `question` là `Do you mean:`, mỗi choice dạng
+    `câu tiếng Anh — helptext tiếng Việt`.
+  - Slack (bridge): kết thúc câu trả lời bằng đúng 1 khối
+    ```question {"question":"Do you mean:","choices":["câu 1 — helptext", ...]}```
+    (2-4 choice, mỗi choice dưới 150 ký tự, câu khả dĩ nhất đứng đầu). Choice phải là các câu
+    đúng, không phải "gõ lại / gợi ý / đáp án". Không viết thêm văn xuôi hỏi lại.
 - Câu đã đúng và tự nhiên thì bỏ cổng này, làm việc luôn, không khen cho có.
 - Phần bot nói bằng tiếng Việt; chỉ dòng `Do you mean:`, các câu option, thuật ngữ kỹ thuật,
   tên lệnh, code giữ tiếng Anh.
@@ -38,4 +42,5 @@ dài dòng thì bị bỏ qua; chọn đúng giữa các câu có sẵn nhanh h�
 Chuyển biến: 2026-10-05 tạo mới với luồng "việc chính trước, không chặn". Cùng ngày đổi thành
 chặn việc chính, bắt gõ lại câu đúng. Cùng ngày đổi lần nữa: hỏi một dòng "Do you mean:" kèm
 option là các câu đúng, bỏ giải thích dài vì chủ brain thấy dài dòng; mỗi option giữ helptext
-một dòng. Khi điểm TOEIC đổi thì sửa file này, giữ một dòng điểm cũ và ngày đổi.
+một dòng. Cùng ngày: Hermes dùng clarify (Telegram) và khối question (Slack) thay vì danh sách
+số bằng văn xuôi, vì bot Slack dùng choice sai ("gõ lại / gợi ý / đáp án"). Khi điểm TOEIC đổi thì sửa file này, giữ một dòng điểm cũ và ngày đổi.
