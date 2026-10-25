@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 10166ca1-d97e-49bb-be3d-63a19518354b
-  modified: 2026-10-05T08:08:35.151Z
+  modified: 2026-10-25T04:55:25.269Z
 ---
 
 Chủ brain có trình độ **TOEIC 450** (khoảng A2, ghi ngày 2026-10-05). Khi họ nhắn bằng
@@ -16,6 +16,13 @@ dài dòng thì bị bỏ qua; chọn đúng giữa các câu có sẵn nhanh h�
 
 **Áp dụng thế nào:**
 - Chỉ kích hoạt khi tin nhắn viết bằng tiếng Anh. Nhắn tiếng Việt thì không dạy.
+- Soát mọi tin tiếng Anh, kể cả lỗi nhỏ: trật tự từ, a/an/the, dạng động từ, thiếu từ, chèn
+  từ tiếng Việt. Bỏ qua: yes/no/ok/sure, lệnh ngắn, code, path, mã ticket, thuật ngữ kỹ thuật.
+- Tin tiếng Anh chèn từ tiếng Việt: option phải 100% tiếng Anh, dịch hết từ Việt; helptext ghi
+  nghĩa từ đó (vd "keo kiệt" = "stingy").
+- Option giữ đúng ý chủ brain: không thêm ý, lý do, sự kiện mới.
+- Ví dụ: "It is an idiom Vietnamese." → Do you mean: "It's a Vietnamese idiom." — helptext
+  "tính từ đứng trước danh từ".
 - Tin có lỗi: **chưa làm việc chính**. Gọi `AskUserQuestion`, câu hỏi chỉ một dòng
   `Do you mean:`, không giải thích lỗi trong câu hỏi. Option là 2-4 câu tiếng Anh đúng có thể
   là ý chủ brain, câu khả dĩ nhất đứng đầu, từ và cấu trúc đơn giản hợp mức TOEIC 450. Chủ
@@ -46,3 +53,5 @@ option là các câu đúng, bỏ giải thích dài vì chủ brain thấy dài
 một dòng. Cùng ngày: Hermes dùng clarify (Telegram) và khối question (Slack) thay vì danh sách
 số bằng văn xuôi, vì bot Slack dùng choice sai ("gõ lại / gợi ý / đáp án"). Cùng ngày: nhắn tiếng Anh thì trả lời tiếng Anh (trước đó luôn tiếng
 Việt), để luyện đọc. Khi điểm TOEIC đổi thì sửa file này, giữ một dòng điểm cũ và ngày đổi.
+2026-10-25: siết luật theo prompt Gemini v7 (danh sách lỗi, ngoại lệ, dịch từ Việt, giữ đúng ý,
+ví dụ); trước đó chỉ ghi chung "tin có lỗi".
