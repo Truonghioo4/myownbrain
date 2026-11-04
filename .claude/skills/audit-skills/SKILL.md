@@ -33,7 +33,7 @@ Bảng findings theo severity (HIGH / MEDIUM / LOW) với file path, line number
 
 ## Rules
 
-- Exclude `node_modules/`, `.git/`, `__pycache__/`
+- Exclude `node_modules/`, `.git/`, `__pycache__/`, `vault/` (kho secret thật — không bao giờ quét hay in ra), `skills/design/references/sources/`
 - Không sửa file — chỉ báo cáo
 - Nếu không tìm thấy issue nào: báo PASS
 
@@ -42,8 +42,8 @@ ARGUMENTS: $ARGUMENTS
 ## Steps
 
 1. Xác định target path:
-   - Không có arg → `.claude/skills/`
-   - Arg là tên skill → `.claude/skills/{arg}/`
+   - Không có arg → `.claude/skills/` **và** `skills/` (MyOwnBrain: skill `/brain:*` nằm ở `skills/`)
+   - Arg là tên skill → `.claude/skills/{arg}/`, không có thì `skills/{arg}/`
    - Arg là path → dùng path đó
 2. Scan tất cả files (trừ excluded dirs) bằng grep patterns
 3. Phân loại findings theo severity
