@@ -1,8 +1,9 @@
 # private/ — API keys, credentials, secrets
 
-> **MyOwnBrain:** secret thật nằm ở `vault/`, lấy bằng `get-secret <key>` (skill `secrets`) — **đừng
-> chép token từ vault sang đây**, luật của brain là token chỉ sống một chỗ. `private/` chỉ còn cho
-> công cụ của chuẩn đọc cứng đường dẫn này (`constitutional-gate` tìm `private/ag_keys.json`).
+> **MyOwnBrain:** nguồn thật là `vault/`, lấy bằng `get-secret <key>` (skill `secrets`).
+> `private/keys.json` là **bản sinh ra** từ vault cho tool theo chuẩn, chỉ gồm key của chủ brain —
+> xoay token ở vault rồi chạy `zsh tools/sync-private-keys.sh`, đừng sửa tay.
+> `private/ag_keys.json` của `constitutional-gate` chưa tạo: vault không có key OpenAI.
 
 This folder holds **all secrets you need locally**: API tokens, service-account JSON, OAuth credentials, anything sensitive.
 
