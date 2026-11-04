@@ -1,5 +1,9 @@
 # private/ — API keys, credentials, secrets
 
+> **MyOwnBrain:** secret thật nằm ở `vault/`, lấy bằng `get-secret <key>` (skill `secrets`) — **đừng
+> chép token từ vault sang đây**, luật của brain là token chỉ sống một chỗ. `private/` chỉ còn cho
+> công cụ của chuẩn đọc cứng đường dẫn này (`constitutional-gate` tìm `private/ag_keys.json`).
+
 This folder holds **all secrets you need locally**: API tokens, service-account JSON, OAuth credentials, anything sensitive.
 
 ## Rules
