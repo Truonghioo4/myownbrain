@@ -1,0 +1,17 @@
+{
+  "name": "extract-wisdom-skill",
+  "version": "1.0.0",
+  "description": "Extract wisdom and insights from text content using AI",
+  "main": "scripts/extract-wisdom.js",
+  "type": "module",
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "clipboardy": "^3.0.0"
+  },
+  "scripts": {
+    "extract": "node scripts/extract-wisdom.js"
+  },
+  "keywords": ["wisdom", "ai", "text-analysis", "insights"],
+  "author": "CEO Brain",
+  "license": "MIT"
+}

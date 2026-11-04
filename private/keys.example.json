@@ -1,0 +1,20 @@
+{
+  "_comment": "Example credentials file. Copy to keys.json and fill in real values. NEVER commit keys.json.",
+  "openai": {
+    "api_key": "sk-...",
+    "last_rotated": "2026-01-01"
+  },
+  "anthropic": {
+    "api_key": "sk-ant-...",
+    "last_rotated": "2026-01-01"
+  },
+  "slack": {
+    "bot_token": "xoxb-...",
+    "user_token": "xoxp-...",
+    "last_rotated": "2026-01-01"
+  },
+  "google": {
+    "workspace_email": "you@example.com",
+    "service_account_file": "private/sa-default.json"
+  }
+}
