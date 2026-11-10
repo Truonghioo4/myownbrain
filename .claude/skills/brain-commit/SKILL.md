@@ -63,6 +63,7 @@ Message gồm **đúng hai phần, theo thứ tự này**:
 1. **Dòng 1** — `<type>(<scope>): <mô tả>`. Tối đa 72 ký tự, thể mệnh lệnh, không viết hoa chữ
    đầu, không chấm cuối.
 2. **Dòng 2** — một dòng *tại sao*, chỉ khi diff không tự nói ra. Diff đã nói rồi thì **bỏ hẳn**.
+   Cách dòng 1 bằng **một dòng trống**: thiếu nó, git gộp hai dòng thành một subject dài.
 
 Hết. Không có phần thứ ba.
 
@@ -97,8 +98,13 @@ Một commit = một thay đổi truy được về một yêu cầu. Sửa hai 
 không chắc tách thế nào thì hỏi.
 
     git commit -F - <<'EOF'
-    <message>
+    <dòng 1>
+
+    <dòng 2 — bỏ cả dòng trống phía trên nếu không có>
     EOF
-    git log --oneline -1
+    git log -1 --format='%s%n---%n%b'
+
+Phần trên `---` phải đúng bằng dòng 1. Dài hơn là đã gộp vì thiếu dòng trống: chưa push thì
+`git commit --amend` lại. Lỗi này lặp 2 lần ngày 2026-11-10.
 
 Báo lại: hash + subject, file nào đã vào, và **file nào cố ý để ngoài**.
