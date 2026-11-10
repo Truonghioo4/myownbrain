@@ -17,7 +17,10 @@ export BRAIN_ROOT=${${(%):-%x}:A:h:h}
 
 _brain_launch() {  # tên-công-cụ · đối số… — dựng env + lệnh rồi chạy (hoặc in khi DRY)
   local tool=$1; shift
-  local here=${PWD:A} envs=() cmd=()
+  # Repo đích = gốc git của thư mục đang đứng (không phải repo git thì chính thư mục đó): gọi từ
+  # booking/packages/functions thì phiên vẫn được đụng cả repo — package khác, docs/plans, package.json.
+  local here=${PWD:A} envs=() cmd=() top
+  top=$(git -C $here rev-parse --show-toplevel 2>/dev/null) && [[ -n $top ]] && here=${top:A}
   local outside=1
   [[ $here == $BRAIN_ROOT || $here == $BRAIN_ROOT/* ]] && outside=0
   (( outside )) && envs+=("BRAIN_TARGET=$here")
