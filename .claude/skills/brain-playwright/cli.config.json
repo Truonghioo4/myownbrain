@@ -1,0 +1,16 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "launchOptions": {
+      "headless": true,
+      "channel": "chrome",
+      "args": ["--disable-blink-features=AutomationControlled"]
+    },
+    "contextOptions": {
+      "storageState": "__BRAIN_ROOT__/vault/auth.json",
+      "viewport": { "width": 1440, "height": 900 },
+      "permissions": ["local-network-access"]
+    }
+  },
+  "timeouts": { "navigation": 90000, "action": 15000 }
+}

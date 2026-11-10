@@ -30,7 +30,10 @@
       "Bash(ls:*)",
       "Bash(cat:*)"
     ],
-    "deny": ["Bash(rm -rf *)", "Bash(sudo:*)"]
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(sudo:*)"
+    ]
   },
   "hooks": {
     "PreToolUse": [
@@ -53,6 +56,36 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/flow-guard.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/rules-inject.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/lessons-inject.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|mcp__codegraph__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/rules-inject.sh\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -63,6 +96,28 @@
             "type": "command",
             "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/bun-run.sh\" \"$CLAUDE_PROJECT_DIR/.claude/skills/read-guard/gate.ts\" --track",
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/session-capture.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/session-capture.sh\"",
+            "timeout": 10
           }
         ]
       }

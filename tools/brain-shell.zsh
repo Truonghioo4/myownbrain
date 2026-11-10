@@ -2,7 +2,7 @@
 # Thay cho cài brain toàn cục (~/.claude/skills/brain, ~/.claude/rules, ~/.agents/skills, hook trong
 # ~/.codex): dòng duy nhất ngoài brain là `source <brain>/tools/brain-shell.zsh` trong ~/.zshrc.
 #
-#   cb [đối số claude…]   phiên Claude: CLAUDE.md, .claude/, plugin brain (--plugin-dir), memory
+#   cb [đối số claude…]   phiên Claude: CLAUDE.md, .claude/ (skill, vai, hook, rule, memory)
 #   cx [đối số codex…]    phiên Codex:  AGENTS.md, .agents/skills, .codex/ của brain
 #
 # Thư mục đang đứng (repo đích) đi qua biến BRAIN_TARGET cho hook: hướng dẫn và rule `paths:` của repo
@@ -62,7 +62,7 @@ _brain_launch() {  # tên-công-cụ · đối số… — dựng env + lệnh r
 
   if [[ $tool == claude ]]; then
     (( outside )) && envs+=(CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1)
-    cmd=(claude "$@" --plugin-dir $BRAIN_ROOT)
+    cmd=(claude "$@")
     (( outside )) && cmd+=(--add-dir $here)
   else
     cmd=(codex -C $BRAIN_ROOT)
