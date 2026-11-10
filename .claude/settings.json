@@ -62,17 +62,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/flow-guard.sh\"",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-flow-guard.sh\"",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/rules-inject.sh\"",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-rules-inject.sh\"",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/lessons-inject.sh\"",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-lessons-inject.sh\"",
             "timeout": 10
           }
         ]
@@ -82,7 +82,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/rules-inject.sh\"",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-rules-inject.sh\"",
             "timeout": 10
           }
         ]
@@ -105,7 +105,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/session-capture.sh\"",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-session-capture.sh\"",
             "timeout": 10
           }
         ]
@@ -116,7 +116,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/hooks/session-capture.sh\"",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-session-capture.sh\"",
             "timeout": 10
           }
         ]

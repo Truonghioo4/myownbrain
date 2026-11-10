@@ -1,16 +1,16 @@
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/hooks/codex-inject-rules.sh\"", "statusMessage": "Nạp hướng dẫn và rule của repo đích", "additionalContextLimit": 0 } ] }
+      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/.claude/hooks/brain-codex-inject-rules.sh\"", "statusMessage": "Nạp hướng dẫn và rule của repo đích", "additionalContextLimit": 0 } ] }
     ],
     "PreToolUse": [
-      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/hooks/lessons-inject.sh\"", "statusMessage": "Bài học khớp việc đang làm", "additionalContextLimit": 0 } ] }
+      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/.claude/hooks/brain-lessons-inject.sh\"", "statusMessage": "Bài học khớp việc đang làm", "additionalContextLimit": 0 } ] }
     ],
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/hooks/session-capture.sh\"", "statusMessage": "Ghi dấu vết phiên" } ] }
+      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/.claude/hooks/brain-session-capture.sh\"", "statusMessage": "Ghi dấu vết phiên" } ] }
     ],
     "SessionEnd": [
-      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/hooks/session-capture.sh\"", "statusMessage": "Chốt dấu vết phiên" } ] }
+      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/.claude/hooks/brain-session-capture.sh\"", "statusMessage": "Chốt dấu vết phiên" } ] }
     ]
   }
 }
