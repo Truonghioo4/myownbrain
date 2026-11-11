@@ -1,11 +1,21 @@
 ---
-status: in-progress
+status: cancelled
 priority: P2
 created: 2026-11-10
 due: 2026-11-24
 ---
 
 # Đọc kho memory gốc của Codex sau 2 tuần thử "chỉ ghi"
+
+## Chuyển hướng 11/11/2026
+
+Anh chọn triển khai sync một chiều từ memory đã duyệt trong brain sang kho native,
+thay cho tiếp tục thử tự sinh đến 24/11. Đã bật đọc bản export, tắt input mới và dùng
+service giữ native workspace lock để ngăn consolidation cũ ghi đè. Các mục kiểm
+thử hai tuần dưới đây giữ làm lịch sử, không tiếp tục chạy theo hạn cũ.
+
+Kết quả, giới hạn và cách rollback ở
+[bàn giao CODEX-MEMORY-SYNC](../tickets/MyOwnBrain/CODEX-MEMORY-SYNC/r/handoff.md).
 
 ## Why
 Ngày 10/11/2026 bật `features.memories` của Codex ở chế độ chỉ ghi, không nạp, để xem Codex tự rút
