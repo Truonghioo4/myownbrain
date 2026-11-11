@@ -12,7 +12,7 @@ Chỗ nào cần chủ brain quyết thì hỏi bằng **`AskUserQuestion`**, kh
 văn xuôi cuối response.
 
 **Vì sao:** Chủ brain nêu ngày 2026-09-25, sau khi hai câu hỏi liên tiếp của một phiên
-`brain:fix` (cắt verify UI · đọc Jira hay không) bị chìm trong văn xuôi và **không được
+`brain:fix` (cắt verify UI · đọc ticket hay không) bị chìm trong văn xuôi và **không được
 trả lời**, khiến công việc treo trong khi vẫn có agent chạy. Câu hỏi dạng văn xuôi đòi
 người đọc tự nhận ra rằng mình đang bị hỏi, còn `AskUserQuestion` thì dựng lựa chọn
 thành một cổng thật — thấy ngay và bấm được.
