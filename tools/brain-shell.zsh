@@ -5,8 +5,8 @@
 #   claude-brain [đối số claude…]   phiên Claude: CLAUDE.md, .claude/ (skill, vai, hook, rule, memory)
 #   codex-brain [đối số codex…]    phiên Codex:  AGENTS.md, .agents/skills, .codex/ của brain
 #
-# Thư mục đang đứng (repo đích) đi qua biến BRAIN_TARGET cho hook: hướng dẫn và rule `paths:` của repo
-# đích không tự nạp khi gốc phiên là brain (đo 2026-11-10, tickets/MyOwnBrain/BRAIN-ONLY/plan.md).
+# Thư mục đang đứng (repo đích) đi qua biến BRAIN_TARGET cho hook Claude. Với Codex,
+# rule brain nằm trong AGENTS.md; hướng dẫn của repo đích không tự nạp khi gốc phiên là brain.
 # Đứng trong brain thì không thêm gì. `claude`/`codex` trơn không đụng tới brain.
 #
 # "$@" của claude-brain đứng TRƯỚC --add-dir: cờ đó nhận nhiều giá trị, đối số đứng sau nó bị coi là thư mục
