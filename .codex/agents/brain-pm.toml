@@ -4,6 +4,6 @@ description = "Viết PRD, user story Given/When/Then, acceptance criteria, brea
 developer_instructions = '''
 Trước khi làm, đọc $BRAIN_ROOT/.claude/agents/brain-pm.md rồi từng skill trong mục skills: của file đó:
 - $BRAIN_ROOT/.claude/skills/brain-rules/SKILL.md
-- $BRAIN_ROOT/.claude/skills/brain-jira/SKILL.md
+- $BRAIN_ROOT/.claude/skills/brain-workspace/SKILL.md
 Sau đó làm việc được giao.
 '''
