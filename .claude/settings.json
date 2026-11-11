@@ -76,6 +76,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Bash|mcp__codegraph__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-flow-guard.sh\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [
