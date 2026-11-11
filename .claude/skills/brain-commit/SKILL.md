@@ -18,7 +18,7 @@ lệ chỉ gồm hai thư mục đó — lượt nào đụng cả code lẫn b�
 
 ## 1. Soát trước khi hỏi
 
-Phiên `cb`/`cx` gốc ở brain: cwd là brain, repo anh đang làm là `$BRAIN_TARGET`. Commit cho repo đó
+Phiên `claude-brain`/`codex-brain` gốc ở brain: cwd là brain, repo anh đang làm là `$BRAIN_TARGET`. Commit cho repo đó
 thì `cd "$BRAIN_TARGET"` trước; commit thay đổi của chính brain thì đứng yên. Không rõ là cái nào thì
 hỏi — `git status` sai repo cho ra danh sách file trông hợp lý mà sai hẳn.
 

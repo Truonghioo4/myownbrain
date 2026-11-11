@@ -2,14 +2,14 @@
 # Thay cho cài brain toàn cục (~/.claude/skills/brain, ~/.claude/rules, ~/.agents/skills, hook trong
 # ~/.codex): dòng duy nhất ngoài brain là `source <brain>/tools/brain-shell.zsh` trong ~/.zshrc.
 #
-#   cb [đối số claude…]   phiên Claude: CLAUDE.md, .claude/ (skill, vai, hook, rule, memory)
-#   cx [đối số codex…]    phiên Codex:  AGENTS.md, .agents/skills, .codex/ của brain
+#   claude-brain [đối số claude…]   phiên Claude: CLAUDE.md, .claude/ (skill, vai, hook, rule, memory)
+#   codex-brain [đối số codex…]    phiên Codex:  AGENTS.md, .agents/skills, .codex/ của brain
 #
 # Thư mục đang đứng (repo đích) đi qua biến BRAIN_TARGET cho hook: hướng dẫn và rule `paths:` của repo
 # đích không tự nạp khi gốc phiên là brain (đo 2026-11-10, tickets/MyOwnBrain/BRAIN-ONLY/plan.md).
 # Đứng trong brain thì không thêm gì. `claude`/`codex` trơn không đụng tới brain.
 #
-# "$@" của cb đứng TRƯỚC --add-dir: cờ đó nhận nhiều giá trị, đối số đứng sau nó bị coi là thư mục
+# "$@" của claude-brain đứng TRƯỚC --add-dir: cờ đó nhận nhiều giá trị, đối số đứng sau nó bị coi là thư mục
 # (đo được: prompt bị nuốt, claude -p báo thiếu input). Codex thì cờ toàn cục phải đứng trước lệnh con.
 # BRAIN_SHELL_DRY=1: in lệnh sẽ chạy, mỗi đối số một dòng — tools/brain-shell.test.sh dùng.
 
@@ -17,7 +17,7 @@ export BRAIN_ROOT=${${(%):-%x}:A:h:h}
 
 # Phiên gốc ở brain KHÔNG nạp cấu hình cấp dự án của repo đích — cả hai nền chỉ đọc settings, hook,
 # MCP, agent của GỐC phiên. Repo có guard riêng (vd subscriptions: guard-git, guard-dangerous-bash) mất
-# guard trong phiên cb/cx; ngược lại luật của brain áp lên việc ở repo đích. Chủ brain chốt 2026-11-10:
+# guard trong phiên claude-brain/codex-brain; ngược lại luật của brain áp lên việc ở repo đích. Chủ brain chốt 2026-11-10:
 # không nạp chéo, chỉ cảnh báo ra stderr để biết mà mở `claude`/`codex` trơn khi cần (review #3).
 _brain_target_warn() {  # tên-công-cụ · repo đích
   # File này được source vào shell tương tác của chủ brain, nơi bật nobareglobqual (đo 2026-11-10):
@@ -77,5 +77,5 @@ _brain_launch() {  # tên-công-cụ · đối số… — dựng env + lệnh r
   ( cd $BRAIN_ROOT && env $envs $cmd )
 }
 
-cb() { _brain_launch claude "$@" }
-cx() { _brain_launch codex "$@" }
+claude-brain() { _brain_launch claude "$@" }
+codex-brain() { _brain_launch codex "$@" }
