@@ -3,6 +3,9 @@
     "SessionStart": [
       { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/.claude/hooks/brain-codex-inject-rules.sh\"", "statusMessage": "Nạp hướng dẫn và rule của repo đích", "additionalContextLimit": 0 } ] }
     ],
+    "SubagentStart": [
+      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/.claude/hooks/brain-codex-inject-rules.sh\"", "statusMessage": "Nạp hướng dẫn và rule của repo đích", "additionalContextLimit": 0 } ] }
+    ],
     "PreToolUse": [
       { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/.claude/hooks/brain-lessons-inject.sh\"", "statusMessage": "Bài học khớp việc đang làm", "additionalContextLimit": 0 } ] }
     ],

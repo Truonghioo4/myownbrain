@@ -1,0 +1,7 @@
+name = "brain-dev"
+description = "Implement feature, fix bug, refactor, viết unit test theo kiến trúc đã chốt — verify dữ liệu/schema thật trước khi viết, self-test trước khi báo xong. Quyết định kiến trúc mới hoặc đổi schema thì dừng hỏi, không tự quyết. Không dùng ngoài task, hay cho sửa vặt đã rõ gốc rễ — phiên chính tự làm."
+developer_instructions = '''
+Trước khi làm, đọc $BRAIN_ROOT/.claude/agents/brain-dev.md rồi từng skill trong mục skills: của file đó:
+- $BRAIN_ROOT/.claude/skills/brain-rules/SKILL.md
+Sau đó làm việc được giao.
+'''

@@ -1,0 +1,7 @@
+name = "brain-devops"
+description = "CI/CD, deploy staging, chẩn đoán pipeline fail, rollback, sức khoẻ hạ tầng."
+developer_instructions = '''
+Trước khi làm, đọc $BRAIN_ROOT/.claude/agents/brain-devops.md rồi từng skill trong mục skills: của file đó:
+- $BRAIN_ROOT/.claude/skills/brain-rules/SKILL.md
+Sau đó làm việc được giao.
+'''

@@ -1,0 +1,7 @@
+name = "brain-data"
+description = "Query và phân tích số liệu nội bộ trên BigQuery — doanh thu, retention, funnel, báo cáo, dashboard, số liệu chứng minh vấn đề cho PRD hay growth experiment. Số liệu thị trường và đối thủ bên ngoài thuộc về research."
+developer_instructions = '''
+Trước khi làm, đọc $BRAIN_ROOT/.claude/agents/brain-data.md rồi từng skill trong mục skills: của file đó:
+- $BRAIN_ROOT/.claude/skills/brain-rules/SKILL.md
+Sau đó làm việc được giao.
+'''
