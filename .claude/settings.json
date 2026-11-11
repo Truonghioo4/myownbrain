@@ -48,16 +48,6 @@
         ]
       },
       {
-        "matcher": "Edit|Write|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/bun-run.sh\" \"$CLAUDE_PROJECT_DIR/.claude/skills/read-guard/gate.ts\"",
-            "timeout": 15
-          }
-        ]
-      },
-      {
         "matcher": "Edit|Write|NotebookEdit|Read",
         "hooks": [
           {
@@ -84,18 +74,6 @@
             "type": "command",
             "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-rules-inject.sh\"",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/bun-run.sh\" \"$CLAUDE_PROJECT_DIR/.claude/skills/read-guard/gate.ts\" --track",
-            "timeout": 15
           }
         ]
       }

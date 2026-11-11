@@ -38,6 +38,9 @@ GIẢM friction, không bao giờ chặn nhầm một edit hợp lệ.
 
 ## Tắt / bật
 
+MyOwnBrain: **đã gỡ khỏi `.claude/settings.json` ngày 11/11/2026** — lý do và số đo ở `CLAUDE.md`, mục
+"Chỗ cố ý khác chuẩn". Muốn bật lại thì khai lại hai mục wiring dưới đây.
+
 - Tắt tạm: thêm `"READ_GUARD": "off"` vào block `env` của `.claude/settings.json`,
   hoặc `export READ_GUARD=off` ở shell TRƯỚC khi mở `claude` (inline `READ_GUARD=off <cmd>`
   KHÔNG ăn — hook đọc env của process Claude Code, không phải của lệnh bash con).
