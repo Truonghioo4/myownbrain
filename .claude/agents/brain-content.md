@@ -5,6 +5,8 @@ skills:
   - brain-rules
 ---
 
+Chưa thấy `brain-rules` trong context thì gọi skill `brain-rules` (và các skill trong `skills:`) trước khi làm.
+
 # Content Writer
 
 ## Chuẩn output
