@@ -2,3 +2,10 @@
 # lục memory vì chỉ nhắc đọc MEMORY.md thì Codex không mở (đo 2026-11-10) — mục lục lớn dần nên nâng trần.
 # Trần chặt thật là 200 dòng / 25 KB mục lục của Claude, doctor canh.
 project_doc_max_bytes = 65536
+
+[tui]
+# Status line của anh, chép từ ~/.codex/config.toml để đi theo brain sang máy khác (sửa thì sửa cả hai).
+# Lớp project đè lớp user nhưng CHỈ áp cho phiên có gốc git là brain (codex-brain, codex mở trong brain) và
+# khi brain đã được Codex tin cậy; `codex` trơn ở repo khác vẫn đọc ~/.codex. Không chạy script được như
+# statusline-command.sh của Claude — chỉ chọn mục dựng sẵn, xem /statusline trong Codex.
+status_line = ["project-root", "git-branch", "model-with-reasoning", "used-tokens", "context-used"]
