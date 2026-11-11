@@ -16,6 +16,9 @@ không lọc thì kho này vô ích.
 - [ ] Đọc `memory_summary.md`, `MEMORY.md`, `rollout_summaries/` trong kho, báo anh Codex rút ra gì
 - [ ] Đánh dấu thứ đáng đưa vào brain → `/brain-memory` (có duyệt) hoặc `/brain-lesson`
 - [ ] Anh chốt: bật nạp (`use_memories = true`), giữ chỉ ghi, hay tắt hẳn
+- [ ] Cùng lúc chốt `brain-session-capture` trong `.codex/hooks.json`: giữ memory Codex thì hook này
+  thừa với phiên Codex (không ai đọc `knowledge/inbox/`, đo 11/11); tắt memory Codex thì giữ làm nguồn
+  cho bước chưng cất
 
 ## Context
 - `CODEX_HOME` thật (Orca): `~/Library/Application Support/orca/codex-accounts/d8e34340-aedc-42c6-b615-2fe5988eea20/home`
