@@ -8,8 +8,7 @@ description: PreToolUse hook chặn Edit/Write/NotebookEdit một file ĐANG T�
 Vá **friction #1** của harness-retro (top 3 tuần liền): agent sửa file "quen tay"
 (`MEMORY.md`, `SKILL.md`, `settings.json`, file vừa tạo bằng Bash/heredoc) mà quên Read
 → runtime trả `"File has not been read yet"` → mất 1-2 round-trip. Rule prose trong
-`.claude/CLAUDE.md` đã chạm trần hiệu lực nên nâng thành guard cứng (bài học của
-[constitutional-gate](../constitutional-gate/SKILL.md)).
+`.claude/CLAUDE.md` đã chạm trần hiệu lực nên nâng thành guard cứng.
 
 ## Cơ chế
 
