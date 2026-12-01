@@ -53,16 +53,6 @@
         ]
       },
       {
-        "matcher": "Bash|mcp__codegraph__.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-rules-inject.sh\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
         "matcher": "Agent|Task",
         "hooks": [
           {

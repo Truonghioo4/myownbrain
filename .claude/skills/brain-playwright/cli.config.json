@@ -3,11 +3,11 @@
     "browserName": "chromium",
     "launchOptions": {
       "headless": true,
-      "channel": "chrome",
+      "channel": "chrome-for-testing",
       "args": ["--disable-blink-features=AutomationControlled"]
     },
     "contextOptions": {
-      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
       "storageState": "__BRAIN_ROOT__/vault/auth.json",
       "viewport": { "width": 1440, "height": 900 },
       "permissions": ["local-network-access"]
