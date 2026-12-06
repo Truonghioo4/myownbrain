@@ -1,0 +1,35 @@
+<article class="gac-card gac-front{{#Image}} gac-with-image{{/Image}}">
+<!-- prompt -->
+  <hr class="gac-divider">
+  <p class="gac-hint" lang="vi">{{Hint}}</p>
+</div>
+</article>
+<script>
+(() => {
+  const card = document.querySelector(".gac-front");
+  if (!card || card.dataset.tapFlip) return;
+
+  window.gacRenderedSide = "front";
+  card.dataset.tapFlip = "enabled";
+  const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const reveal = appleMobile ? null
+    : typeof window.showAnswer === "function" ? () => window.showAnswer()
+    : typeof window.pycmd === "function" ? () => window.pycmd("ans")
+    : null;
+  if (!reveal) return;
+
+  card.classList.add("gac-can-flip");
+  let flipping = false;
+
+  card.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || flipping
+        || event.target.closest(".gac-audio, a, button, input, textarea, select, [role='button']")
+        || window.getSelection()?.toString()) return;
+
+    flipping = true;
+    reveal();
+    setTimeout(() => { flipping = false; }, 300);
+  });
+})();
+</script>

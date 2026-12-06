@@ -1,0 +1,127 @@
+.card {
+  margin: 0;
+  padding: 12px 8px 22px;
+  background: #e8eef5;
+  color: #102a49;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: left;
+}
+.gac-card, .gac-card * { box-sizing: border-box; }
+.gac-card {
+  --surface: #f7fbff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: 25px;
+  background: var(--surface);
+  color: #102a49;
+  color-scheme: light;
+  box-shadow: 0 13px 23px rgba(55, 107, 159, .18);
+  overflow-wrap: anywhere;
+}
+.gac-back { --surface: #fcfdff; box-shadow: 0 13px 23px rgba(55, 107, 159, .13); }
+.gac-hero { position: absolute; inset: 0 0 auto; height: 240px; pointer-events: none; }
+.gac-hero img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.gac-hero::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, rgba(247, 251, 255, .77) 72%, var(--surface) 91%);
+  content: "";
+}
+.gac-back .gac-hero img { opacity: .57; }
+.gac-back .gac-hero::after {
+  background: linear-gradient(to bottom, transparent 38%, rgba(252, 253, 255, .83) 68%, var(--surface) 88%);
+}
+.gac-body { position: relative; padding: 26px 26px 27px; }
+.gac-with-image .gac-body { padding-top: 159px; }
+.gac-card p { margin: 0; }
+.gac-kind {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 4px 11px;
+  border: 1px solid #d8e8fb;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .78);
+  color: #29598a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+.gac-expression { font-size: 23px; font-weight: 650; letter-spacing: -.45px; line-height: 30px; }
+.gac-pronunciation { display: flex; align-items: center; gap: 13px; margin-top: 7px; min-height: 26px; }
+.gac-ipa { min-width: 0; max-width: 250px; color: #3e5873; font-size: 13px; line-height: 17px; }
+.gac-audio, .gac-audio * { -webkit-tap-highlight-color: transparent; }
+.gac-audio {
+  position: relative;
+  flex: 0 0 26px;
+  height: 26px;
+  border: 1px solid #c5ddf6;
+  border-radius: 50%;
+  background: #ebf4ff;
+}
+.gac-audio :is(.replay-button, .soundLink) {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  inset: -8px -10px -12px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  place-items: center;
+  border-radius: 50%;
+}
+.gac-audio :is(.replay-button, .soundLink) svg { width: 16px; height: 16px; opacity: 0; }
+.gac-speaker { position: absolute; inset: 4px; color: #24588d; pointer-events: none; }
+.gac-speaker::before {
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 9px;
+  height: 11px;
+  background: currentColor;
+  clip-path: polygon(0 30%, 37% 30%, 88% 0, 88% 100%, 37% 70%, 0 70%);
+  content: "";
+}
+.gac-speaker::after {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  width: 5px;
+  height: 9px;
+  border-right: 1.4px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+.gac-divider { height: 0; margin: 13px 0; border: 0; border-top: 1px solid #d8e7f5; scroll-margin-top: 12px; }
+.gac-hint { color: #385b7b; font-size: 14px; line-height: 20px; }
+.gac-meaning { padding: 11px 16px; border-radius: 15px; background: linear-gradient(120deg, #e5f2ff, #edf4ff); }
+.gac-label { color: #29598a; font-size: 10px; font-weight: 700; letter-spacing: .95px; line-height: 14px; text-transform: uppercase; }
+.gac-card .gac-translation { margin-top: 4px; font-size: 19px; font-weight: 700; letter-spacing: -.2px; line-height: 25px; }
+.gac-example { margin-top: 13px; padding-left: 12px; border-left: 2px solid #a6cef4; }
+.gac-card .gac-example-en { margin-top: 5px; color: #1e3d5f; font-size: 14px; line-height: 20px; }
+.gac-card .gac-example-vi { margin-top: 5px; color: #4a617b; font-size: 13px; line-height: 19px; }
+.gac-example-en strong { color: #1f60ad; }
+@media (max-width: 340px) {
+  .gac-body { padding-right: 20px; padding-left: 20px; }
+}
+
+.gac-can-flip { cursor: pointer; }
+.gac-back.gac-turn-in {
+  --gac-flip-angle: -28deg;
+  animation: gac-flip-in 140ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gac-back.gac-turn-in {
+    --gac-flip-angle: -15deg;
+    animation-duration: 100ms;
+  }
+}
+@keyframes gac-flip-in {
+  from { transform: perspective(1000px) rotateY(var(--gac-flip-angle)); }
+  to { transform: none; }
+}

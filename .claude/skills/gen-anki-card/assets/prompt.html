@@ -1,0 +1,24 @@
+{{#Image}}<div class="gac-hero">{{Image}}</div>{{/Image}}
+<div class="gac-body">
+  {{#PartOfSpeech}}<span class="gac-kind">{{PartOfSpeech}}</span>{{/PartOfSpeech}}
+  <div class="gac-expression" lang="en">{{Expression}}</div>
+  <div class="gac-pronunciation">
+    {{#IPA}}<span class="gac-ipa">{{IPA}}</span>{{/IPA}}
+    <span class="gac-audio">{{#Audio}}{{Audio}}{{/Audio}}{{^Audio}}{{tts en_US:Expression}}{{/Audio}}<span class="gac-speaker" aria-hidden="true"></span></span>
+  </div>
+<script>
+(() => {
+  for (const audio of document.querySelectorAll(".gac-audio:not([data-audio-ready])")) {
+    audio.dataset.audioReady = "true";
+    audio.addEventListener("pointerdown", (event) => event.stopPropagation());
+    audio.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (link && link.getAttribute("href") === "#") {
+        if (!link.hasAttribute("onclick") && !event.defaultPrevented) return;
+        event.preventDefault();
+      }
+      event.stopPropagation();
+    });
+  }
+})();
+</script>

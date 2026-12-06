@@ -1,0 +1,23 @@
+<article class="gac-card gac-back{{#Image}} gac-with-image{{/Image}}">
+<!-- prompt -->
+  <hr id="answer" class="gac-divider">
+  <section class="gac-meaning" lang="vi">
+    <p class="gac-label">Nghĩa tiếng Việt</p>
+    <p class="gac-translation">{{Vietnamese}}</p>
+  </section>
+  {{#Example}}<section class="gac-example">
+    <p class="gac-label" lang="vi">Ví dụ</p>
+    <p class="gac-example-en" lang="en">{{Example}}</p>
+    {{#ExampleVietnamese}}<p class="gac-example-vi" lang="vi">{{ExampleVietnamese}}</p>{{/ExampleVietnamese}}
+  </section>{{/Example}}
+</div>
+</article>
+<script>
+(() => {
+  const card = document.querySelector(".gac-back:not([data-gac-entered])");
+  if (!card) return;
+  card.dataset.gacEntered = "true";
+  if (window.gacRenderedSide !== "back") card.classList.add("gac-turn-in");
+  window.gacRenderedSide = "back";
+})();
+</script>
