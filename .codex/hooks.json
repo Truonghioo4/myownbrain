@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "zsh \"${BRAIN_ROOT:-$(git rev-parse --show-toplevel)}/tools/codex-memory-hook.sh\"", "statusMessage": "Nạp memory brain" } ] }
+    ]
+  }
+}

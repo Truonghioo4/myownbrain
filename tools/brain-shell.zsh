@@ -11,7 +11,7 @@
 #
 # "$@" của claude-brain đứng TRƯỚC --add-dir: cờ đó nhận nhiều giá trị, đối số đứng sau nó bị coi là thư mục
 # (đo được: prompt bị nuốt, claude -p báo thiếu input). Codex thì cờ toàn cục phải đứng trước lệnh con.
-# BRAIN_SHELL_DRY=1: in lệnh sẽ chạy, mỗi đối số một dòng — tools/brain-shell.test.sh dùng.
+# BRAIN_SHELL_DRY=1: in lệnh sẽ chạy, mỗi đối số một dòng (để soát tay).
 
 export BRAIN_ROOT=${${(%):-%x}:A:h:h}
 

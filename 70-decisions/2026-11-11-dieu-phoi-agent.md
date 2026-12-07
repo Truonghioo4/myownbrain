@@ -40,7 +40,7 @@ Báo cáo `50-learning/research/reports/Điều phối đa agent cho brain.md` �
 ## Review
 
 - **Review date**: 2027-02-11
-- **Đo lại**: 2026-12-09, chạy lại `tools/agent-metrics/` (README có lệnh).
+- **Đo lại**: huỷ (07/12/2026, anh chốt — brain giờ chủ yếu để research); `tools/agent-metrics/` đã xoá, lấy lại bằng git nếu cần.
 - **Mốc đo 11/11** (để so sánh):
   - Tỷ lệ chi phí flow/fix: 47% (46,8%) tổng chi phí phiên tương tác.
   - Trung vị 113 lượt anh mỗi lần flow/fix.

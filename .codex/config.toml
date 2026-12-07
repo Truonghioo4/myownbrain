@@ -1,6 +1,5 @@
-# Trần Codex nạp cho cả chuỗi AGENTS.md (mặc định 32 KiB, vượt là cắt từ cuối im lặng). AGENTS.md chép mục
-# lục memory vì chỉ nhắc đọc MEMORY.md thì Codex không mở (đo 2026-11-10) — mục lục lớn dần nên nâng trần.
-# Trần chặt thật là 200 dòng / 25 KB mục lục của Claude, doctor canh.
+# Trần Codex nạp cho cả chuỗi AGENTS.md (mặc định 32 KiB, vượt là cắt từ cuối im lặng). Mục lục memory
+# không nằm ở đây mà nạp qua hook SessionStart (.codex/hooks.json).
 project_doc_max_bytes = 65536
 
 [tui]
