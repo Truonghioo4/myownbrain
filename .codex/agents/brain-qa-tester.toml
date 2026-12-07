@@ -1,4 +1,3 @@
-# SINH: tools/codex-agents-sync.sh — đừng sửa tay
 name = "brain-qa-tester"
 description = "Chạy test — manual hoặc automation (Playwright/E2E), verify fix, báo PASS/FAIL kèm bằng chứng."
 developer_instructions = '''

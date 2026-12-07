@@ -35,68 +35,6 @@
       "Bash(sudo:*)"
     ]
   },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write|NotebookEdit|Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-rules-inject.sh\"",
-            "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-lessons-inject.sh\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Agent|Task",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-agent-gate.sh\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-session-capture.sh\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-session-capture.sh\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "zsh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/brain-subagent-log.sh\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  },
   "mcpServers": {},
   "keys_file": "private/keys.json"
 }

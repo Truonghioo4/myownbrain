@@ -11,9 +11,8 @@ Dừng ở **commit**. Không push — đó là cổng riêng (`rules` §3). Com
 và nhánh trong câu hỏi. Chủ brain đã nói rõ "commit và push" từ đầu lượt thì khỏi hỏi, đó đã là cái gật.
 **Repo brain** thì khỏi hỏi push: `tools/brain-sync.sh` tự đẩy trong vòng 1 tiếng (`rules` §3).
 
-**Một ngoại lệ, hẹp:** bài học (`knowledge/lessons/`) và memory (`memory/`) thì **commit xong push
-luôn**, không chờ. Chủ brain quyết ngày 2026-09-24, lý do ở skill `lesson` §Commit và push. Ngoại
-lệ chỉ gồm hai thư mục đó — lượt nào đụng cả code lẫn bài học thì tách commit, đừng để `git push`
+**Một ngoại lệ, hẹp:** memory (`memory/`) thì **commit xong push luôn**, không chờ. Chủ brain quyết
+ngày 2026-09-24. Ngoại lệ chỉ gồm thư mục đó — lượt nào đụng cả code lẫn memory thì tách commit, đừng để `git push`
 đẩy kèm code chưa được duyệt.
 
 ## 1. Soát trước khi hỏi

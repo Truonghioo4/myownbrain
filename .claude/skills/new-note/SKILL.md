@@ -23,7 +23,6 @@ description: Có note nhưng không biết folder nào — Claude route giùm d�
    - **Mô tả người** (history, communication style, role) → `90-reference/people/<name>.md`
      - Nếu file tồn tại: append section mới với date heading
    - **Project context** → `30-projects/<name>.md`
-   - **Bẫy kỹ thuật** đã tốn công gỡ → STOP, redirect sang `/brain-lesson` (vào `knowledge/lessons/`)
    - **Điều Claude phải nhớ** (sở thích, cách làm việc) → STOP, redirect sang `/brain-memory`
    - **Retro / bài đọc** → `50-learning/<slug>.md`
    - **How-to dài** → `60-guides/<slug>.md`

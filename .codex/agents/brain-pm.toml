@@ -1,4 +1,3 @@
-# SINH: tools/codex-agents-sync.sh — đừng sửa tay
 name = "brain-pm"
 description = "Viết PRD, user story Given/When/Then, acceptance criteria, break-down feature thành task, định nghĩa success metric."
 developer_instructions = '''

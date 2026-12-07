@@ -51,5 +51,5 @@ MyOwnBrain: **đã gỡ khỏi `.claude/settings.json` ngày 11/11/2026** — l�
 ```bash
 # unread existing → deny json; new file → empty; sau --track cùng file → empty
 echo '{"session_id":"t","cwd":"'"$PWD"'","tool_name":"Edit","tool_input":{"file_path":"'"$PWD"'/CLAUDE.md"}}' \
-  | sh .claude/hooks/bun-run.sh .claude/skills/read-guard/gate.ts
+  | sh tools/bun-run.sh .claude/skills/read-guard/gate.ts
 ```

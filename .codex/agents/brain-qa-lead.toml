@@ -1,4 +1,3 @@
-# SINH: tools/codex-agents-sync.sh — đừng sửa tay
 name = "brain-qa-lead"
 description = "Thiết kế bộ test case đầy đủ (happy path, edge, error, phân quyền) và chọn tập regression cần chạy lại theo acceptance criteria — chỉ thiết kế, không tự chạy; chạy tay hay automation đều giao qa-tester."
 developer_instructions = '''
