@@ -9,7 +9,6 @@ Git đồng bộ SOUL, memory và skills. Mỗi Orca local cấp UUID riêng và
    ```sh
    python3 tools/orca-bots-link.py
    python3 tools/orca-bots-link.py --apply
-   python3 tools/orca-bots-check.py
    ```
 
 Lần chạy đầu in các link dự kiến. Với `--apply`, script giữ nguyên ID của từng bot local, chuyển home cũ vào thư mục backup mà script in ra, rồi trỏ home sang repo. Script đặt `SOUL.md` ở chế độ chỉ đọc vì Git không giữ quyền này khi clone. Khi chạy lại, repo đã nối được nhận diện theo link và ID.
