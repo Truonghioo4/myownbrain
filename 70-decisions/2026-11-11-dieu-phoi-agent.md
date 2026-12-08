@@ -8,6 +8,9 @@ review_date: 2027-02-11
 
 # Decision: Giữ agent teams, giới hạn flow/fix cho task, dùng luật bậc cho việc khác
 
+> **Đã thay một phần (08/12/2026):** luật bậc L0–L4 và `agent-topology.md` bị bỏ; nay chỉ dùng subagent khi
+> anh yêu cầu — xem [[2026-12-08-chi-dung-subagent-khi-anh-yeu-cau]].
+
 ## Context
 
 Báo cáo `50-learning/research/reports/Điều phối đa agent cho brain.md` đo 109 phiên tương tác (05/10–11/11/2026): brain-flow/fix chỉ chiếm 14% số phiên nhưng ngốn 46,8% chi phí. Báo cáo đề xuất tắt agent teams vì spawn có `name` thành teammate và mất `skills:`. Kế hoạch AGENT-ORCH (Task 1–7) đã sửa các chỗ chạy sai và dựng luật; Task 8 chốt quyết định và mốc đo.
