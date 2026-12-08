@@ -15,6 +15,13 @@ mắt mới không có trần vòng (một phiên chạy 6 vòng × 2 reviewer).
 - `CLAUDE.md` §Riêng Claude Code và `AGENTS.md`: chỉ dùng subagent khi anh yêu cầu. Gọi `/brain-flow`,
   `/brain-fix` tính là yêu cầu. Ngoại lệ `web-fetch` để đọc URL.
 
+- `orcabots-orchestrator` §1: việc phụ sang phiên khác, subagent chỉ khi anh yêu cầu.
+
+## Giữ nguyên (anh chốt)
+
+- Plugin superpowers bật global: tin `CLAUDE.md` đè được hook "MUST invoke skill"; xem lại khi đo.
+- Agent teams (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, `teammateMode: auto`): không tự gọi agent, giữ để dùng khi anh cần.
+
 ## Đánh đổi
 
 - Đọc khối lớn sẽ đổ thẳng vào context phiên chính, phiên dài hơn, compact sớm hơn.
