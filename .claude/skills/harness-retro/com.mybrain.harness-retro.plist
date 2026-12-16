@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.mybrain.harness-retro</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__HOME__/.local/bin/claude</string>
+        <string>--model</string>
+        <string>claude-opus-4-8</string>
+        <string>--dangerously-skip-permissions</string>
+        <string>-p</string>
+        <string>Run the /harness-retro skill for the last 7 days. Parse my Claude Code transcripts, read the digest, write the weekly retro report to 50-learning/harness-retro/, and post the summary to my Slack DM via the Slack bot. If the 7-day window has too little signal, widen to 14 days and note the actual window in the report.</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>0</integer>
+        <key>Hour</key>
+        <integer>18</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>WorkingDirectory</key>
+    <string>__HOME__/my-brain</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__HOME__/.bun/bin:__HOME__/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>__HOME__</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/harness-retro.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/harness-retro.err</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+</dict>
+</plist>
