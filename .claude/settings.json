@@ -20,21 +20,11 @@
       "WebFetch",
       "AskUserQuestion",
       "Skill",
-      "Monitor",
-      "Edit(.claude/skills/**)",
-      "Bash(mkdir:*)",
-      "Bash(bun:*)",
-      "Bash(git status)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)",
-      "Bash(ls:*)",
-      "Bash(cat:*)"
+      "Monitor"
     ],
     "deny": [
       "Bash(rm -rf *)",
       "Bash(sudo:*)"
     ]
-  },
-  "mcpServers": {},
-  "keys_file": "private/keys.json"
+  }
 }
