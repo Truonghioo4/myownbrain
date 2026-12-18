@@ -14,7 +14,8 @@ Brain là một workspace riêng, **không cài vào** `~/.claude`, `~/.codex`, 
 | `CLAUDE.md` · `AGENTS.md` | Luật làm việc cho Claude Code · bản viết tay cho Codex (luật chung giống nhau, sửa thì sửa cả hai) |
 | `.agents/skills/` | Toàn bộ skill (37), dùng chung cho Claude và Codex. Skill riêng của brain mang tiền tố `brain-` (10 cái) |
 | `.agents/agents/` | 9 vai `brain-*` (dev, qa-tester, reviewer, pm…), mỗi file chỉ phần riêng của vai |
-| `.claude/` | `skills` và `agents` là **symlink** tới `.agents/`; `rules/` (rule tự nạp); `settings.json` |
+| `.agents/rules/` | Rule tự nạp mọi phiên (`memory-protocol.md`). Claude đọc qua symlink `.claude/rules`, Codex qua hook `SessionStart` |
+| `.claude/` | `skills`, `agents`, `rules` là **symlink** tới `.agents/`; `settings.json` |
 | `.codex/` | `config.toml`, `hooks.json` (nạp rule + memory đầu phiên), định nghĩa vai `agents/*.toml` |
 | `memory/` | Auto memory: `MEMORY.md` là mục lục, mỗi file một mẩu. Ghi qua skill `brain-memory` |
 | `private/` | Kho secret `keys.json` + script `get-keys`. **Gitignore**, chỉ track khuôn và script |
