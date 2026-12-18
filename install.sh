@@ -74,15 +74,23 @@ case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "  ⚠️  ~/.local/bin ch�
 chmod +x "$SRC"/.claude/skills/brain-*/scripts/* "$SRC"/tools/*.sh "$SRC"/private/get-keys 2>/dev/null || true
 
 # 5. playwright-cli — config toàn cục là symlink tới bản gốc duy nhất $SRC/.playwright/cli.config.json
-#    (cũng là config project khi cwd là brain). KHÔNG ghi đè file thật máy đang dùng.
+#    (cũng là config project khi cwd là brain). Máy có config riêng thì THAY luôn, không sao lưu (anh chốt
+#    18/12/2026): mọi máy một config.
 mkdir -p "$HOME/.playwright/out"
 pw="$HOME/.playwright/cli.config.json"
 if [ -L "$pw" ] && [ "${pw:A}" = "$SRC/.playwright/cli.config.json" ]; then
   echo "~/.playwright/cli.config.json đã trỏ vào brain"
-elif [ -e "$pw" ] || [ -L "$pw" ]; then
-  echo "  ⚠️  ~/.playwright/cli.config.json là file riêng của máy, không đụng. Muốn dùng bản của brain: ln -sfn $SRC_TILDE/.playwright/cli.config.json ~/.playwright/cli.config.json"
 else
-  ln -s "$SRC/.playwright/cli.config.json" "$pw"; echo "~/.playwright/cli.config.json -> $SRC/.playwright/cli.config.json"
+  { [ -e "$pw" ] || [ -L "$pw" ]; } && echo "thay ~/.playwright/cli.config.json cũ của máy (không sao lưu)"
+  ln -sfn "$SRC/.playwright/cli.config.json" "$pw"; echo "~/.playwright/cli.config.json -> $SRC/.playwright/cli.config.json"
+fi
+#    Config bắt buộc channel chrome-for-testing: thiếu bản CfT đúng theo version CLI thì `open` lỗi. Có CLI thì tự
+#    cài (đã có thì xong ngay, không tải lại); chưa có CLI thì chỉ nhắc — Playwright là tuỳ chọn.
+if command -v playwright-cli >/dev/null 2>&1; then
+  if playwright-cli install-browser chromium >/dev/null 2>&1; then echo "Chrome for Testing: sẵn sàng"
+  else echo "  ⚠️  cài Chrome for Testing lỗi — chạy tay: playwright-cli install-browser chromium"; fi
+else
+  echo "chưa có playwright-cli (chỉ cần khi test UI): npm i -g @playwright/cli, rồi chạy lại install.sh"
 fi
 
 # 6. Auto-sync (tools/brain-sync.sh) KHÔNG tự cài: nó tự commit + push mọi thay đổi từ máy này mỗi giờ — chủ máy

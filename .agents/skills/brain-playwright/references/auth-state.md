@@ -6,7 +6,7 @@ luồng (`SKILL.md` §Phiên đăng nhập).
 | File | Vai trò |
 |---|---|
 | `$BRAIN_ROOT/.playwright/cli.config.json` | **Bản gốc duy nhất.** CLI đọc nó qua symlink toàn cục, và đọc thêm lần nữa như config project khi cwd là brain (y hệt nên vô hại). Chỉ khai thứ khác mặc định: `browserName: chromium` + `channel: 'chrome-for-testing'` (mặc định là `chrome` hệ thống), `userAgent` Chrome thường, viewport 1440×900, timeout 90s/15s. **`browserName` bắt buộc đi kèm `channel`**: `mergeConfig` của CLI xoá `channel` khi `browserName` khác `chromium`, kể cả khi bỏ trống → rơi về Chrome hệ thống (đo 18/12/2026, 0.1.27). `headless: true` và cờ `--disable-blink-features=AutomationControlled` là mặc định của CLI nên không khai. **Không có `storageState`**: session thường mở ra sạch. Được track trong git, không chứa đường dẫn hay secret |
-| `~/.playwright/cli.config.json` | **Symlink** tới file trên (`install.sh` tạo nếu máy chưa có config; có file thật riêng thì không đụng). Sửa config thì sửa file trong brain |
+| `~/.playwright/cli.config.json` | **Symlink** tới file trên. `install.sh` tạo, máy có file riêng thì thay luôn (không sao lưu), rồi `playwright-cli install-browser chromium`. Sửa config thì sửa file trong brain |
 | `$BRAIN_ROOT/.playwright/profiles/<tk>/` | Nguồn đăng nhập duy nhất: profile Chrome theo tài khoản, tự lưu cookie. Bảng tài khoản ở `README.md` cùng thư mục. Thư mục profile bị `.gitignore` chặn |
 | `$BRAIN_ROOT/private/auth-<tk>.json` | **Tạm**, chỉ cho test đa luồng: `state-save` từ profile ngay trước khi chạy, xoá khi xong. Path tuyệt đối, nằm trong `private/` (gitignore) |
 | `~/.playwright/out/` | snapshot, trace, video, `storage-state-*.json` mặc định |
