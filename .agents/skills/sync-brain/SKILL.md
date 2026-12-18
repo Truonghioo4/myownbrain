@@ -1,81 +1,36 @@
 ---
 name: sync-brain
-description: Manual sync brain folder — chạy tools/sync.sh, hiển thị status, check log, suggest auto-sync
+description: Đồng bộ brain với GitHub ngay — chạy tools/brain-sync.sh (commit + pull + push), đọc log, báo kết quả; cài lịch tự sync mỗi giờ nếu máy chưa có. Use when the user says "sync brain", "/sync-brain", "đẩy brain lên", "đồng bộ brain", hoặc trước khi đổi máy.
 ---
 
 # /sync-brain
 
-> **MyOwnBrain:** brain ở `~/Workspaces/MyOwnBrain`, auto-sync 1 tiếng bằng `tools/brain-sync.sh`
-> (LaunchAgent `com.truongnd1.brain-sync`, không có `tools/sync.sh`, không `-X theirs` — conflict giữ cả
-> hai bản). Ở đây skill này làm: `bash tools/brain-sync.sh` (sync ngay) → `tail -5
-> ~/Library/Logs/brain-sync.log` → `git status -sb` → `git log --oneline -3`. Log có `stall`/`notify`
-> thì đọc dòng đó cho anh. Chưa cài lịch thì `bash tools/brain-sync.sh install`. Bỏ qua các bước 3–8
-> và mục Notes bên dưới.
+Brain là repo **GitHub public** `Truonghioo4/myownbrain` (nhánh `master`). Việc sync do
+`tools/brain-sync.sh` làm: commit thay đổi, kéo bản remote về, đẩy lên — một lượt.
 
 ## Khi nào dùng
 
-- Trước khi switch máy (sync state lên cloud).
-- Sau khi vừa pull brain từ máy khác (verify pull đầy đủ).
-- Khi nghi sync stale (đã 1 ngày chưa sync, hoặc nghi conflict).
+- Trước khi đổi máy, hoặc vừa sang máy khác và muốn kéo bản mới nhất.
+- Máy chưa cài lịch tự sync (commit nằm lại local).
+- Nghi sync bị kẹt (log có `stall`).
 
 ## Quy trình
 
-1. Verify đang ở brain folder: check `CLAUDE.md` + `ABOUT-ME.md` tồn tại.
-   - Nếu không: hỏi path, default `~/my-brain`. `cd` vào.
-2. Check git remote: `git remote -v`.
-   - Nếu không có `origin`: in "Chưa có remote — đọc 60-guides/sync-setup.md để setup GitHub/GitLab private repo". Exit.
-3. Check `tools/sync.sh` exists + executable:
-   - Nếu không: in "tools/sync.sh không tồn tại — đọc 60-guides/sync-setup.md section 'Phương án A' để tạo". Exit.
-   - Nếu không executable: `chmod +x tools/sync.sh`.
-4. Run sync:
-   ```bash
-   bash tools/sync.sh
-   ```
-   Capture stdout + stderr + exit code.
-5. Show kết quả:
-   - Exit code 0: in "Sync OK"
-   - Exit code != 0: dump full output + last 20 lines `tools/sync.log` (nếu có)
-6. Verify post-sync:
-   ```bash
-   git log --oneline -3
-   git status
-   ```
-7. Show last sync time từ `tools/sync.log` mtime.
-8. Nếu đây là lần đầu (sync.log không tồn tại trước khi chạy):
-   - Suggest "Setup auto-sync 30 phút — đọc 60-guides/sync-setup.md section 'Phương án A'"
+1. Đứng ở thư mục brain (`$BRAIN_ROOT`). Có thao tác git đang dở (rebase, merge) thì dừng, báo anh.
+2. Chạy một lượt: `bash tools/brain-sync.sh`
+3. Đọc kết quả: `tail -5 ~/Library/Logs/brain-sync.log` · `git status -sb` · `git log --oneline -3`.
+   Dòng log có `stall` hay `notify` thì đọc nguyên dòng đó cho anh — đó là việc cần người xử lý.
+4. Máy chưa có lịch tự sync (`launchctl list | grep brain-sync` rỗng): nói rõ, đề nghị
+   `bash tools/brain-sync.sh install` (LaunchAgent chạy mỗi giờ) — cài là việc của anh quyết.
 
-## Output
+## Script tự lo những gì
 
-```
-=== /sync-brain — ~/my-brain ===
+- **Giữ ở máy, không đẩy:** file giống secret, file quá 20MB, memory sai khuôn (`tools/memory-format.sh`).
+  Có file bị giữ thì cả cụm `memory/` chờ theo, tới khi sửa xong.
+- **Conflict:** giữ bản máy này, bản remote lưu cạnh thành `<file>.conflict-<host>-<giờ>.bak` — xem rồi gộp tay.
+- **Không chạy** khi repo đang dở rebase/merge hay không ở nhánh `master`: ghi `stall` vào log rồi thoát.
 
-Remote: origin → <url>
-Pull: <N commits | nothing>
-Local commits pushed: <N>
-Conflict: <none | resolved with theirs | manual needed>
+## Lưu ý
 
-Last 3 commits:
-  abc1234  message
-  def5678  message
-  ghi9abc  message
-
-Last sync: <ISO timestamp from log mtime>
-Status: OK
-```
-
-## Troubleshooting
-
-| Symptom | Action |
-|---|---|
-| `Permission denied (publickey)` | `gh auth status` / setup SSH key cho GitHub/GitLab |
-| `refusing to merge unrelated histories` | First-time sync: `git pull origin main --allow-unrelated-histories -X theirs` |
-| `Your branch and 'origin/main' have diverged` | Mở `tools/sync.log`, conflict resolve thủ công |
-| `nothing to commit, working tree clean` + remote behind | Bình thường — pull only, no push |
-
-## Notes
-
-- `sync.sh` default merge `-X theirs` khi conflict — remote thắng. KHÔNG dùng `-X ours`.
-- Sync 2-chiều: commit local changes (nếu có) → pull → push.
-- KHÔNG run sync nếu đang giữa rebase / merge conflict — fix conflict trước.
-- Auto-sync (launchd / cron) chạy mỗi 30 phút — manual `/sync-brain` chỉ khi muốn ngay.
-- Verify pre-sync: KHÔNG có credential trong staged files. `sync.sh` `git add -A` tất cả — nếu chủ brain vô tình tạo file `.env` ở root sẽ bị commit.
+- Mọi file không bị `.gitignore` chặn sẽ lên GitHub public. Soát trước khi sync nếu vừa tạo file lạ ở gốc brain.
+- Lỗi xác thực khi push: `gh auth status`.

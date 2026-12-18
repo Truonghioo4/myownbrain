@@ -4,7 +4,7 @@
 # Dùng:  bash tools/brain-sync.sh            chạy một lượt
 #        bash tools/brain-sync.sh install    cài / cài lại LaunchAgent com.truongnd1.brain-sync
 # Log:   ~/Library/Logs/brain-sync.log, một dòng mỗi lượt. Việc cần người xử lý → notification macOS.
-# Cần:   git (credential osxkeychain), zsh cho format.sh của doctor. Không đọc secret nào.
+# Cần:   git (credential osxkeychain), zsh cho tools/memory-format.sh. Không đọc secret nào.
 # Bash thay vì Bun: launchd không có PATH của shell, script chỉ gọi git.
 #
 # Khuôn theo một prompt mẫu (04/11/2026), chỉnh cho brain này:
