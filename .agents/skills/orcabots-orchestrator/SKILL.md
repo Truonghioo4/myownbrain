@@ -1,6 +1,6 @@
 ---
 name: orcabots-orchestrator
-description: Use when anh muốn một ticket (BOOK-xxx, COURSE-xxx) do đội bot Orca làm thay vì subagent trong phiên, hỏi đội bot làm gì tiếp, hoặc nối lại flow bot đang dở — feature lẫn sửa bug (skill tự phân loại). Vietnamese triggers - flow bot, giao bot, làm BOOK-xxx bằng bot, đội bot làm ticket, đội bot sửa bug, fix bằng bot, chạy flow bot, bot làm gì tiếp, tiếp tục flow, nhắn thẳng bot, nhờ Aomine/Midorima không qua flow.
+description: Use when anh muốn một ticket do đội bot Orca làm thay vì subagent trong phiên, hỏi đội bot làm gì tiếp, hoặc nối lại flow bot đang dở — feature lẫn sửa bug (skill tự phân loại). Vietnamese triggers - flow bot, giao bot, làm ticket bằng bot, đội bot làm ticket, đội bot sửa bug, fix bằng bot, chạy flow bot, bot làm gì tiếp, tiếp tục flow, nhắn thẳng bot, nhờ Aomine/Midorima không qua flow.
 argument-hint: [mã ticket, hoặc "làm gì tiếp"]
 ---
 
@@ -14,7 +14,7 @@ Phiên này **điều phối thay anh**: gửi việc, chuyển câu hỏi cho a
 
 Kho ticket: thư mục feature `tickets/<app>/<slug>/` trong brain (slug tiếng Anh, không mã ticket) giữ thứ lâu dài: `README.md`, BRIEF/PRD/SRS/SPEC, `DESIGN.md`, `VERIFY.md`, `FEEDBACK.md`, `parts/<tên-phần>.md`. Đồ tạm ở `<worktree>/.run/` (không commit, mất theo worktree), mỗi vai một file, mục mới nhất ở đầu: `log.md` (điều phối) · `dev.md` (tiến độ, việc kỹ thuật, gốc rễ, `## Round n`) · `test-cases.md` · `test.md` (`## Verify bug`, `## Check n · commit · PASS|FAIL|BLOCKED`) · `review.md` (`## Round n`). Phần xhigh: `dev-<tên-phần>.md`… Thân thư `--body-file` và ảnh chụp để `$TMPDIR`, xoá sau khi dùng. File chỉ tạo khi có nội dung, chọn theo `Level` chốt ở cổng (áp cả feat lẫn fix): `low` chỉ có `BRIEF.md` + dòng `INDEX.md` (trạng thái, kết quả, MR ở INDEX; không README, không VERIFY; SHA-256 và mốc khác ghi `.run/log.md`) và `.run/dev.md`; `medium`/`high` thêm `README.md` (tạo khi qua cổng) và `VERIFY.md`. Mọi thư giao bot ghi hai dòng `Ticket dir: <tuyệt đối>` và `Run dir: <worktree>/.run/`.
 
-`README.md` một trang (<4KB), `status` chỉ điều phối đổi (kèm dòng `tickets/<app>/INDEX.md`, không tự ghi Workspace): `todo` → `in-progress` → `done` (kèm `mr`), hoặc `on-hold` / `cancelled` kèm `reason`. Khuôn README, cách dừng, làm tiếp theo từng bước, huỷ: [reference, Trạng thái ticket](reference.md#trạng-thái-ticket); đọc trước khi đổi `status`.
+`README.md` một trang (<4KB), `status` chỉ điều phối đổi (kèm dòng `tickets/<app>/INDEX.md`): `todo` → `in-progress` → `done` (kèm `mr`), hoặc `on-hold` / `cancelled` kèm `reason`. Khuôn README, cách dừng, làm tiếp theo từng bước, huỷ: [reference, Trạng thái ticket](reference.md#trạng-thái-ticket); đọc trước khi đổi `status`.
 
 ## Mức
 
@@ -43,7 +43,7 @@ Momoi (BA), Aomine (Dev), Midorima (Tester), Akashi (Reviewer), Murasakibara (De
 
 0. **Trần cho mọi vòng trả lại**: gốc rễ bị trả lại, soát spec còn gap, lệch HEAD phải kiểm lại, BLOCKED lặp lại: tối đa 2 lần, lần thứ 3 hỏi anh bằng `AskUserQuestion`.
 
-1. **Phiên điều phối**: mỗi ticket một phiên mới; chỉ làm flow, việc phụ (prototype, Workspace, số liệu, đo đạc) sang phiên khác; subagent chỉ khi anh yêu cầu. Compact ở mỗi cổng, sau khi ghi `README.md`.
+1. **Phiên điều phối**: mỗi ticket một phiên mới; chỉ làm flow, việc phụ (prototype, số liệu, đo đạc) sang phiên khác; subagent chỉ khi anh yêu cầu. Compact ở mỗi cổng, sau khi ghi `README.md`.
 2. **Chat bot**: `--chat new` cho Momoi, Aomine mỗi ticket, mỗi phần, khi chat im quá 1 giờ, kèm `Ticket dir:`, `Run dir:` và đường dẫn spec; auto-compact (`autoCompactWindow` 200k; Momoi 400k) chỉ là lưới an toàn. Thư trỏ đường dẫn, không dán nội dung. Vòng sửa ở tiếp chat code của phần (chat Midorima, Akashi: SOUL Aomine).
 3. **Chốt trước khi code**: phần chỉ giao code khi docs đã duyệt (SHA-256 theo §3 ghi ở `README.md`; low: `.run/log.md`), prototype đã chốt, PO đã duyệt, mọi `Q-xx` đã trả lời. Docs nằm ở brain, không commit vào nhánh app. Đổi yêu cầu khi đang code → gom "Pending docs changes", xử ở 4b.
 4. **Thư**: chỉ gửi khi người nhận phải làm gì; tin để nắm gộp vào thư kế. Câu cần anh chốt đi bằng thư orchestration (điều phối không thấy item Needs you).
@@ -77,7 +77,7 @@ Bot paused hoặc item `needs_you` treo thì báo anh trước, chưa giao việ
 
 ## 0b. Phân loại
 
-Chỉ hai loại `feat` và `fix`; refactor, chore, nâng API version không nêu hành vi sai nên đi `feat`. Tự xếp từ ticket (`brain-workspace`), không rõ mới hỏi anh bằng `AskUserQuestion`:
+Chỉ hai loại `feat` và `fix`; refactor, chore, nâng API version không nêu hành vi sai nên đi `feat`. Tự xếp từ nội dung ticket anh giao, không rõ mới hỏi anh bằng `AskUserQuestion`:
 - **fix**: hành vi hiện có sai — bước tái hiện, expected/actual, "lỗi", "không chạy", "bug".
 - **feat**: thêm, đổi hành vi — "thêm", "cho phép", "đổi thành", hoặc không nêu hành vi sai.
 - Cả hai, hoặc thiếu dữ kiện → hỏi anh.
@@ -152,4 +152,4 @@ Anh đổi AC giữa lúc code: gửi Aomine ngay một dòng `Pending docs chan
 
 ## 6. Chỉ khi anh bảo
 
-Chưa bảo thì dừng ở commit local: không push, MR (kể cả soạn), deploy, ghi Workspace. Production không bot nào đụng. Anh bảo thì làm theo [reference, Chỉ khi anh bảo](reference.md#chỉ-khi-anh-bảo).
+Chưa bảo thì dừng ở commit local: không push, PR (kể cả soạn), deploy. Production không bot nào đụng. Anh bảo thì làm theo [reference, Chỉ khi anh bảo](reference.md#chỉ-khi-anh-bảo).
