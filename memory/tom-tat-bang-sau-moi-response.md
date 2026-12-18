@@ -17,4 +17,4 @@ tốn công và dễ bỏ sót; một bảng cho thấy ngay đang đứng ở �
 **Áp dụng thế nào:** Bảng đứng cuối response, gọn, mỗi dòng một hạng mục kèm trạng thái.
 Nội dung bám việc đang làm — thường là: đã làm gì · kết quả · **đã kiểm chứng hay mới suy
 luận** · còn gì treo. Bảng không thay phần diễn giải phía trên, chỉ tóm lại nó. Cột phân
-biệt "đo được" với "suy ra" giữ đúng tinh thần [[L-1789026578-doi-chung-am-khi-verify]].
+biệt "đo được" với "suy ra" giữ đúng tinh thần `brain-rules` §11 (bằng chứng phải phân biệt được đúng với sai).

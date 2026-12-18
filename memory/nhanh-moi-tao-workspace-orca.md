@@ -15,4 +15,4 @@ Mọi việc cần nhánh mới (kể cả khi giao dev trong flow) đều làm 
 **Áp dụng thế nào:**
 - Tạo workspace trước khi giao dev hay tự sửa code; prompt của dev ghi rõ đường dẫn workspace và cấm đụng repo chính.
 - Orca slug hoá tên nhánh (feat/x → feat-x): đổi lại bằng `git branch -m`.
-- Dựng đủ workspace trước khi giao: node_modules, .env gitignored, codegraph init --yes, marker .flow-active trong workspace. Bẫy dựng node_modules: [[orca-worktree-node-modules]].
+- Dựng đủ workspace trước khi giao: node_modules, .env gitignored, codegraph init --yes, marker .flow-active trong workspace.
