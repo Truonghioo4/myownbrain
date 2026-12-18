@@ -386,12 +386,12 @@ v1 có hai vòng lồng nhau (5 trong, 3 ngoài) → xấu nhất 25 lượt g�
 
 ## Bước 6 — Bàn giao
 
-**Không phải "ship".** Chủ brain không có quyền merge master hay deploy production (`rules` §3) —
-quy trình kết thúc ở **MR sẵn sàng cho người có quyền bấm**.
+**Không phải "ship".** Merge vào master và deploy production luôn là cổng (`rules` §3 — repo của anh thì
+phải được anh duyệt, repo của người khác thì không làm) — quy trình kết thúc ở **MR sẵn sàng để bấm merge**.
 
 - [ ] **Push nhánh rồi mở MR — điều phối tự làm, đây không phải cổng.** `rules` §3 xếp *"push
-      nhánh feature lên remote, tạo MR"* vào cột **làm được**; cổng nằm ở **merge**, và nút đó
-      không thuộc về chủ brain.
+      nhánh feature, tạo PR/MR"* vào cột **tự làm**; cổng nằm ở **merge**, và nút đó chỉ được bấm
+      sau khi người có quyền duyệt.
 
       ```
       cd <worktree>                                           # phiên claude-brain có cwd là brain: về worktree của ticket

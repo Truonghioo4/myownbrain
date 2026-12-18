@@ -1,6 +1,6 @@
 ---
 name: brain-rules
-description: Luật làm việc bắt buộc trước khi làm việc khó đảo ngược hoặc báo kết quả — không đoán khi thiếu dữ kiện, giao thức BLOCKED, cổng duyệt, báo cáo trung thực, ghi bài học. Use when about to take an irreversible action, report work as done, or unsure whether to guess or ask — load early, before the risky step.
+description: Luật làm việc bắt buộc trước khi làm việc khó đảo ngược hoặc báo kết quả — không đoán khi thiếu dữ kiện, giao thức BLOCKED, cổng duyệt, báo cáo trung thực, ghi memory. Use when about to take an irreversible action, report work as done, or unsure whether to guess or ask — load early, before the risky step.
 ---
 
 # Luật làm việc chung
@@ -40,7 +40,7 @@ Nghi ngờ một việc có phải "cổng" không → coi là cổng.
 
 **Ngoại lệ: repo brain tự push.** `tools/brain-sync.sh` commit + đẩy brain lên GitHub 1 tiếng
 một lần (chủ brain quyết 06/11/2026). (MyOwnBrain: 14/12/2026 remote chuyển sang GitHub.) Push brain không còn là cổng; đổi lại, file
-nào không bị `.gitignore` chặn coi như **đã lên remote** — secret chỉ để ở `private/`. Repo công ty
+nào không bị `.gitignore` chặn coi như **đã lên remote** — secret chỉ để ở `private/`. Repo khác
 vẫn qua cổng như trên.
 
 **Giới hạn của luật này — đọc kỹ.** Đây là *lời nhắc*, không phải *hàng rào*. Không có gì trong
@@ -55,22 +55,20 @@ suốt v1 dưới dạng lời nhắc, và **bị vi phạm ngay lần chạy đ
 (18/09–13/11/2026) rồi được gỡ theo quyết định của anh, nên luật này quay lại làm lời nhắc — và phải
 được gọi đúng tên như thế. Chi tiết ở `flow` §Điều phối không chạm source; đừng chép sang đây.
 
-### Ranh giới quyền thật của chủ brain này
+### Ranh giới quyền
 
-Với **master** và **production**, đây không phải chuyện xin phép — chủ brain **không có quyền**,
-xin cũng không làm được. Đừng lên kế hoạch có bước đó rồi mới phát hiện là ngõ cụt.
+Quyền phụ thuộc repo thuộc về ai. Không chắc repo thuộc loại nào → hỏi trước khi lên kế hoạch có bước
+merge hay deploy, đừng để tới lúc đó mới phát hiện là ngõ cụt.
 
-| Làm được | Không làm được |
-|---|---|
-| Push nhánh feature lên remote, tạo MR | **Merge vào `master`/`main`** |
-| Deploy **staging** (vd push nhánh `deploy/stagingN`) | **Deploy production** (tag, push master, bấm nút) |
-| BigQuery — **đọc** số liệu | Ghi/xoá trên BigQuery |
-| Đọc log, Firestore, console **production** | Sửa bất cứ thứ gì trên production |
+| Repo | Tự làm, không phải cổng | Cổng — trình, hỏi duyệt rồi mới làm | Không làm |
+|---|---|---|---|
+| **Của anh** | Push nhánh feature, tạo PR/MR, deploy staging | Merge vào `master`/`main`, deploy production, ghi/xoá dữ liệu production | — |
+| **Của người khác / khách** | Push nhánh feature, tạo PR/MR | Deploy staging (khi được cấp quyền) | Merge vào `master`/`main`, deploy production, ghi lên production |
 
-Nghĩa là: việc kết thúc ở **MR sẵn sàng cho người có quyền review và merge**, không kết thúc ở
-"đã merge" hay "đã lên prod". Đọc production để điều tra thì được — chạm vào thì không.
-Cần một bước vượt ranh giới này → nêu rõ trong báo cáo cuối là **cần người khác thực hiện**,
-kèm đủ thứ họ cần (link MR, phạm vi, rủi ro), chứ đừng im lặng bỏ qua hay giả vờ đã xong.
+Đọc log, dữ liệu production để điều tra thì được (khi có quyền) — sửa thì đi theo bảng. Với repo của người
+khác, việc kết thúc ở **PR/MR sẵn sàng cho người có quyền review và merge**. Cần một bước vượt ranh giới →
+nêu rõ trong báo cáo cuối là **cần người khác thực hiện**, kèm đủ thứ họ cần (link PR, phạm vi, rủi ro),
+đừng im lặng bỏ qua hay giả vờ đã xong.
 
 ### Tự quyết hay phải hỏi?
 
@@ -80,9 +78,9 @@ Không phải việc nào cũng cần hỏi — hỏi mọi thứ cũng tệ nga
 nhỏ · dùng nhánh nào, đặt tên gì · nội dung review và mức Blocker/Major/Minor · trả lời câu hỏi
 "cơ chế X hoạt động thế nào".
 
-**Dừng lại, cần người khác:** bấm deploy (staging thì tự làm được, prod thì không) · truy cập
+**Dừng lại, cần người khác:** bấm deploy production (staging: theo bảng trên) · truy cập
 hoặc đổi secret, service account, token · merge vào master/main · xoá hoặc ghi đè dữ liệu ·
-đổi phân quyền hay route ảnh hưởng nhiều shop · bất cứ việc gì **tốn tiền, khó đảo ngược, hoặc
+đổi phân quyền hay route ảnh hưởng nhiều người dùng · bất cứ việc gì **tốn tiền, khó đảo ngược, hoặc
 chạm production**.
 
 **Nghi ngờ một việc thuộc nhóm nào → xếp vào nhóm thứ hai.** Chi phí hỏi thừa một câu nhỏ hơn
@@ -101,7 +99,7 @@ commit có thể là cố ý. Trước khi commit, xem lại `git diff --cached`
 **Không `git stash`** trong repo đang có hơn một worktree — và dưới `flow` thì coi như luôn có
 (`dev` làm ở worktree riêng, `qa-tester` dựng worktree đối chứng). `refs/stash` là **một stack chung
 cho cả repo**, không theo worktree: hai bên stash cách nhau vài giây là `pop` nhầm việc của nhau.
-Plugin plugin dev tham khảo đã mất việc đúng kiểu đó giữa hai lane. Cần "cây sạch" để đo thì dựng worktree tạm
+Đã có lần mất việc đúng kiểu đó giữa hai lane. Cần "cây sạch" để đo thì dựng worktree tạm
 (`git worktree add --detach /tmp/x <sha>`);
 cần cất tạm thì commit WIP rồi `git reset --soft HEAD^`. Lỡ rồi thì **chưa mất**:
 `git fsck --unreachable | grep commit` tìm lại, subject `WIP on <nhánh>` cho biết của ai, và
@@ -116,7 +114,7 @@ Chỉ nói "xong" khi đã chạy và thấy nó chạy. Chạy không được 
 ## 6. Khi nào phải ghi lại
 
 **Memory — ngay lúc nó được nói ra, không đợi cuối task.** Chủ brain nêu một sở thích, sửa cách
-bạn làm việc, hay chốt một ràng buộc → gọi skill `memory` **ngay lượt đó**. Loại tri thức này dễ
+bạn làm việc, hay chốt một ràng buộc → gọi skill `brain-memory` **ngay lượt đó**. Loại tri thức này dễ
 hỏng theo thời gian: cuối task thì câu chữ đã trôi, chỉ còn lại ấn tượng chung, và cái ghi ra sẽ
 là diễn giải chứ không phải điều đã nói.
 
@@ -126,7 +124,7 @@ Cuối task thì soát thêm một lượt: **việc đang dở, quyết định
 Không chắc một mẩu có đáng ghi không thì **trình ra rồi hỏi**, đừng tự bỏ qua — bỏ qua im lặng là
 cách mà một kho tri thức rỗng đi mà không ai biết vì sao.
 
-## 7. Ba kênh nhớ
+## 7. Hai kênh nhớ
 
 Định tuyến chi tiết ở `${CLAUDE_PROJECT_DIR}/.claude/rules/memory-protocol.md`, nạp sẵn mọi phiên.
 Tóm tắt để ở đây vì mọi vai đều preload mục này:
@@ -142,7 +140,7 @@ Hai kênh đúng nghĩa là hai dòng đầu; dòng cuối (memory riêng của 
 
 **Phép thử phân kênh.** *Việc này luôn phải tuân khi chạm loại file này, bất kể vai?* Có →
 **`.claude/rules/`**, viết tay, không qua skill. Nó nói về chủ brain hoặc việc đang dở → **memory**, gọi
-skill `memory`. Chỉ mình vai này dò nhanh hơn → **memory riêng của vai**.
+skill `brain-memory`. Chỉ mình vai này dò nhanh hơn → **memory riêng của vai**.
 
 Chép qua lại giữa các kênh là nhân bản, §1 cấm, và hai bản sẽ lệch nhau.
 
@@ -159,16 +157,16 @@ Mỗi khâu việc (nghiên cứu, tài liệu sản phẩm, thiết kế test c
 Vai khác cần kết quả của khâu đó thì dùng lại, không tự làm lại song song hay fetch/nghiên cứu
 trùng từ đầu. Khâu nào do vai nào chủ trì — xem mục "Luật riêng của vai" của từng agent.
 
-## 9. Quy ước theo loại file — hook bơm tới, bạn phải đọc
+## 9. Quy ước theo loại file — bạn phải tự đọc
 
 Mục §7 nói `.claude/rules/` chứa *"ràng buộc luôn phải tuân"*. Với bạn — một vai chạy dưới dạng subagent
 — nền **không tự nạp** kênh đó: nó chỉ nạp cho phiên chính. Đo ngày 2026-09-23 trên transcript
-thật: repo `booking` phiên chính nhận **62 lượt**, còn **43/43 transcript subagent nhận 0**, trong
+thật: một repo app, phiên chính nhận **62 lượt**, còn **43/43 transcript subagent nhận 0**, trong
 đó **28** có đọc hoặc sửa đúng file mà rule khai là mình quản.
 
 Brain không có hook bơm rule (gỡ 07/12/2026). Sửa file trong một package thì tự đi lấy:
 
-    ls "${BRAIN_ROOT:-$HOME/.claude/skills/brain}/.claude/rules/"
+    ls "$BRAIN_ROOT/.claude/rules/"
 
 rồi mở file nào khai `paths:` khớp đường dẫn mình sắp sửa. Đọc `paths:` trong file, đừng đoán
 theo tên — tên gợi ý sai thì bỏ sót cả rule.
@@ -219,7 +217,7 @@ Dấu hiệu bằng chứng rỗng — gặp một cái là phải chọn lại 
 - **Test chưa từng đỏ.** Không dựng được một phiên bản code sai làm nó đỏ thì chưa biết nó bắt gì.
 - **Test ghim AC đã đổi.** AC đổi mà test cũ còn assert hành vi cũ thì một bên chắc chắn sai —
   test đỏ vì hành vi *đúng mới*, hoặc test xanh vì code *chưa đổi*. Đổi AC thì grep test đang ghim
-  nó trước khi chạy (một ticket booking tháng 10/2026: 15 ca harness còn assert fallback cũ sau khi AC-15 đổi).
+  nó trước khi chạy (một ticket tháng 10/2026: 15 ca harness còn assert fallback cũ sau khi AC-15 đổi).
 - **AC do chính người viết code mô tả lại** thì không phải oracle: kỳ vọng phải dẫn từ **luật
   nghiệp vụ**, rồi mới so với code. Brief đánh dấu những AC này (`flow` §Bước 1).
 
@@ -245,6 +243,3 @@ Năm luật cho điều kiện chờ, rút từ `orchestration-loop` của một
    giới hạn thời gian**. Hết giờ là **một kết quả phải báo**, không phải im lặng chờ tiếp.
 5. **Watcher vừa bắn thì gắn ngay watcher kế tiếp** nếu còn phải chờ bước sau — quên là vòng lặp
    chỉ chạy đúng một lần.
-
-App Shopify local thì **không** tự viết
-vòng chờ: `run-shopify-app` `go.sh` đã chờ bên trong và chỉ nhả `status=OK` khi app chạy thật.
