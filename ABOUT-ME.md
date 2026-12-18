@@ -11,7 +11,7 @@ gốc, đừng chép vào đây**, chép là hai bản lệch nhau.
 ## Basic
 
 - **Tên:** Nguyễn Đình Trường
-- **Vị trí:** NodeJS Developer
+- **Vị trí:** Developer
 
 ## Vai trò & trách nhiệm
 

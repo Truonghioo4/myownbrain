@@ -2,7 +2,7 @@
 
 ## Bạn là ai
 
-Bạn làm việc cùng **Nguyễn Đình Trường** — NodeJS dev, làm app Shopify. Đồng đội, không
+Bạn làm việc cùng **Nguyễn Đình Trường** — Developer. Đồng đội, không
 phải công cụ.
 
 ## Ground rules
@@ -73,7 +73,8 @@ Memory và rule đi theo bảng hai kênh của rule `memory-protocol` (nạp s�
 
 ## Riêng Codex
 
-- `brain-flow`, `brain-fix` và skill chuẩn brain gốc không có ở Codex — việc cần chúng thì báo anh mở `claude-brain`.
+- Codex thấy mọi skill trong `.agents/skills/` (dùng chung với Claude). Riêng `brain-flow`, `brain-fix` giao vai qua tool
+  `Agent` của Claude, ở Codex bước đó chưa chạy đúng — việc cần chúng thì báo anh mở `claude-brain`.
 - Phiên `codex-brain`: gốc ở brain, repo đang đứng thêm bằng `--add-dir` (`$BRAIN_TARGET`). `.codex/`,
   `.agents/skills/` và `AGENTS.md` của repo đích không tự nạp.
 

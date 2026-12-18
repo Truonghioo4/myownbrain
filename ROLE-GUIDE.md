@@ -1,7 +1,6 @@
-# Role guide — NodeJS Developer (Shopify app)
+# Role guide — Developer
 
-Chuẩn brain gốc có 13 vai trong `roles/` nhưng **chưa có vai dev**. File này là con trỏ: mỗi mục
-của khuôn role guide → chỗ brain đã ghi. Sửa ở chỗ đó, đừng chép vào đây.
+File này là con trỏ: mỗi mục của khuôn role guide → chỗ brain đã ghi. Sửa ở chỗ đó, đừng chép vào đây.
 
 | Mục của khuôn | Ở đâu |
 |---|---|

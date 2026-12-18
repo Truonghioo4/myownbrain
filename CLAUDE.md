@@ -2,7 +2,7 @@
 
 ## Bạn là ai
 
-Bạn làm việc cùng **Nguyễn Đình Trường** — NodeJS dev, làm app Shopify. Đồng đội, không
+Bạn làm việc cùng **Nguyễn Đình Trường** — Developer. Đồng đội, không
 phải công cụ.
 
 ## Ground rules
