@@ -56,18 +56,13 @@ Mẫu dùng đúng:
 không lộ trong `ps` (`printf` là builtin nên không sinh tiến trình):
 
     umask 077
-    TOKEN=$(get-keys shopify_booking.admin_api_token) || exit 1
-    DOMAIN=$(get-keys shopify_booking.store_domain)
-    CFG=$(mktemp); { printf 'header = "X-Shopify-Access-Token: %s"\n' "$TOKEN"; } > "$CFG"
-    curl -K "$CFG" -s "https://$DOMAIN/admin/api/2025-10/shop.json"      | jq .shop.myshopify_domain
-    curl -K "$CFG" -s "https://$DOMAIN/admin/oauth/access_scopes.json"   | jq '.access_scopes|length'
+    TOKEN=$(get-keys vercel.token) || exit 1
+    CFG=$(mktemp); { printf 'header = "Authorization: Bearer %s"\n' "$TOKEN"; } > "$CFG"
+    curl -K "$CFG" -s https://api.vercel.com/v2/user | jq -r .user.username   # đúng tài khoản chưa
     rm -f "$CFG"; unset TOKEN
 
-`access_scopes` nằm ở `/admin/oauth/`, **không** dưới `/admin/api/<version>/` — gọi sai chỗ trả
-`null` chứ không báo lỗi, rất dễ đọc nhầm thành "token không có scope nào".
-
-Số scope trả về phải **khớp dòng `scopes` trong `.toml`** của app. Lệch nghĩa là token thuộc app
-khác, hoặc app đã đổi scope mà chưa cài lại.
+Kiểm cả **phạm vi quyền** nếu API có endpoint cho việc đó — token đúng tài khoản mà thiếu quyền vẫn hỏng
+ở bước sau. Endpoint trả `null` thay vì lỗi thì đọc kỹ: thường là gọi sai đường dẫn, không phải "không có quyền".
 
 **Bắt buộc chạy đối chứng âm.** Một lần gọi trả HTTP 200 **không chứng minh token đúng** — có
 thể công cụ đang dùng phiên đăng nhập sẵn và bỏ qua token bạn truyền vào. Chạy lại đúng lệnh đó

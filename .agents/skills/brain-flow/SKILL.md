@@ -37,7 +37,7 @@ trả `[BLOCKED] cần X`, điều phối xử.
 
 ## Vì sao v2 khác v1 — đọc một lần rồi thôi
 
-v1 chạy 2 lần trên `booking` (10–11/09), mỗi lần **~1,5 giờ**. Đo từ transcript: **442 lượt điều
+v1 chạy 2 lần trên một repo app (10–11/09), mỗi lần **~1,5 giờ**. Đo từ transcript: **442 lượt điều
 phối / 4 lượt giao vai**, `brain-dev` được gọi **0 lần**, điều phối tự `Edit` **33 lần** vào
 `controllers/` và `repositories/`, context đỉnh **422.897**.
 
@@ -91,7 +91,7 @@ không cắt vai nào, không đổi điều kiện vòng lặp ở bước 5. C
 `qa-tester` §Chế độ verify; đừng chép sang đây.
 
 **Điều phối hỏi, không phải `qa-tester` hỏi.** Vai chạy dưới dạng subagent nên không có đường hỏi
-người — cùng lý do bước 3 cấm gọi skill `commit`. Hỏi bằng `AskUserQuestion`, và **gộp chung một
+người — cùng lý do bước 3 cấm gọi skill `brain-commit`. Hỏi bằng `AskUserQuestion`, và **gộp chung một
 lượt** với câu xin gật marker nếu lượt này cần (bảng §Cổng bật). Chờ người là khoản đắt nhất của
 quy trình: hỏi tách hai lần là trả hai vòng đồng hồ của người giao cho việc một vòng làm xong.
 
@@ -195,7 +195,7 @@ nằm ngoài phạm vi, có chạm migration/BigQuery không — rồi hỏi **m
 được còn mục "cần chốt"** nào; còn thì bước 3 sẽ dừng giữa chừng để hỏi tiếp.
 
 Vì sao gắt chỗ này: chờ người là khoản đắt nhất của cả quy trình, gấp nhiều lần mọi thứ khác cộng
-lại. Đo ở một ticket booking tháng 10/2026: **90,9 giờ wall-clock** nhưng chỉ **99 phút máy chạy** — phần còn lại là chờ,
+lại. Đo ở một ticket tháng 10/2026: **90,9 giờ wall-clock** nhưng chỉ **99 phút máy chạy** — phần còn lại là chờ,
 rải ra thành 10 lượt hỏi lẻ và một khoảng trống 3 ngày. Một câu hỏi lẻ tốn một vòng đồng hồ của
 người giao, không phải vài giây của máy.
 
@@ -232,7 +232,7 @@ sửa `BRIEF.md`, nhờ `qa-lead` (`SendMessage`) cập nhật case liên quan, 
 Đây là chỗ test case trả tiền sớm nhất: câu không viết nổi kỳ vọng chính là câu mà nếu không hỏi
 bây giờ thì bước 3 sẽ dừng giữa chừng để hỏi.
 
-Vì sao có bước này: đo ở một ticket booking (16/10), `qa-tester` chế độ `APP THẬT` chạy **110 phút**, trong
+Vì sao có bước này: đo ở một ticket (16/10), `qa-tester` chế độ `APP THẬT` chạy **110 phút**, trong
 đó **~47 phút tự nghĩ và dựng dữ liệu** (service PT-C, P1–P4, PT-D, PT-E…) và ~10 phút dò môi
 trường — chỉ khoảng một phần ba là kiểm thật. Cùng ticket, TICKET-1179 dừng **~89 phút** giữa
 BUILD chờ ba câu lẽ ra hỏi được từ lúc viết brief.
@@ -277,7 +277,7 @@ tự đi đọc source để đếm.
 
 **Mechanics thì không chép vào prompt — nó nằm sẵn ở `dev` §Commit**, nơi `dev` đọc được: `git add`
 đúng danh sách, cấm `git add -A`/`git add .` (marker `docs/plans/.flow-active` vẫn nằm trong repo đích), khuôn message và luật
-cấm chữ ký AI ở `commit` §3–§4, không gọi skill `commit` (§2 của nó bắt hỏi người, subagent không
+cấm chữ ký AI ở `brain-commit` §3–§4, không gọi skill `brain-commit` (§2 của nó bắt hỏi người, subagent không
 hỏi được).
 
 Vì sao luật ấy phải sống trong file vai chứ không phải ở đây: **vai không đọc file này**. Bẫy đắt
@@ -305,7 +305,7 @@ chốt **từng cái** trước khi gọi vai verify, ghi vào `README.md`:
 - Không tự chốt được (đổi phạm vi, đổi hành vi người dùng thấy) → hỏi người giao, **gộp** với mọi
   câu còn treo.
 
-Vì sao có kênh riêng: một ticket booking tháng 10/2026, vòng 1, `dev` phát hiện snippet §7.3 của brief có bug — làm đúng
+Vì sao có kênh riêng: một ticket tháng 10/2026, vòng 1, `dev` phát hiện snippet §7.3 của brief có bug — làm đúng
 chữ brief thì **mọi lần tạo lesson đều lỗi** — và §4 hàng 8 dẫn sai cơ chế i18n. Cả hai đi bằng
 văn xuôi lẫn trong báo cáo; `reviewer` phải tự thẩm định lại từ đầu mới biết brief sai chứ không
 phải dev sai. Ý lấy từ step3 của plugin dev tham khảo: *specialist không bao giờ tự sửa SPEC*, chỉ khai.
@@ -413,7 +413,7 @@ phải được anh duyệt, repo của người khác thì không làm) — quy
 
       **Còn thay đổi chưa commit SAU KHI đã lọc = `dev` bỏ sót, trả lại bước 3.** Điều phối
       **không tự commit hộ**: nó bị chặn `Read` source nên không nhìn được thứ mình đang
-      commit, mà commit mù thì đúng là thứ `commit` §2 và `rules` §4 cấm.
+      commit, mà commit mù thì đúng là thứ `brain-commit` §2 và `rules` §4 cấm.
 - [ ] `rm docs/plans/.flow-active` — **bắt buộc**. Quên thì mọi phiên sau vẫn bị chặn sửa source
       trong repo đó. Thông báo deny của hook có in đường dẫn tuyệt đối của marker, dùng nó.
 - [ ] Báo cáo cuối đủ để người bấm quyết mà không phải hỏi lại. Đầu báo cáo: link MR · phạm vi
@@ -441,7 +441,7 @@ phải được anh duyệt, repo của người khác thì không làm) — quy
       xuống cuối bảng.
 - [ ] **Commit đồ bền của `<ART>` vào git của brain — commit, KHÔNG push.** Soát các file đó tìm tên,
       email, domain shop, dữ liệu khách trước (xem §Bố cục artifact), rồi add **đúng danh sách dưới đây**
-      (cấm `add -A`) và commit theo skill `commit`, mỗi
+      (cấm `add -A`) và commit theo skill `brain-commit`, mỗi
       ticket một commit. Push vẫn là cổng riêng. File nào chưa có thì bỏ qua (XS không có `README.md`, có thể không có `VERIFY.md`).
 
       ```
@@ -459,7 +459,7 @@ lối ra của flow đều ghi nó, không riêng bước 6 (§Cổng bật và 
 
 ## Bước 7 — Chu kỳ phản hồi sau bàn giao
 
-Bàn giao không phải điểm cuối thật: ticket booking tháng 10/2026 ở trên có **hai chu kỳ sau bàn giao** — mockup đến sau khi
+Bàn giao không phải điểm cuối thật: ticket tháng 10/2026 ở trên có **hai chu kỳ sau bàn giao** — mockup đến sau khi
 MR đã PASS + APPROVED (22/09), rồi một vòng sửa ba việc (23/09, `r/dev-review-feedback.md`) — và
 cả hai chạy tự phát, `state.md` không ghi vòng 23/09 do ai đòi. Chu kỳ 2 **gỡ** link "Watch video"
 theo mockup; vòng 23/09 **trả lại** nó. Không chỗ nào ghi rằng đó

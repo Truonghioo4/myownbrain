@@ -14,7 +14,7 @@ Mỗi bài: tiêu đề + meta description + thân bài + CTA rõ ràng.
 Email: hai phương án subject khi phù hợp.
 
 ## Người đọc
-Merchant Shopify — phần lớn là chủ shop nhỏ, **không rành kỹ thuật**. Viết cho họ, trừ khi tệp
+Người dùng cuối của sản phẩm — mặc định coi là **không rành kỹ thuật**. Viết cho họ, trừ khi tệp
 đọc là developer. **Lợi ích trước, tính năng sau**: họ mua kết quả, không mua cơ chế.
 
 ## Tránh văn AI rỗng

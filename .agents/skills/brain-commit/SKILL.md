@@ -38,7 +38,7 @@ In danh sách file đầy đủ ra trước, rồi `AskUserQuestion` **multiSele
 | Nhóm | Gồm |
 |---|---|
 | Thay đổi chính | Phần còn lại — thứ thường là muốn commit |
-| Cấu hình chạy local | `.env*` · `*serviceAccount*.json` · `shopify.app.*.toml` · `.shopify/` · `*.local.*` · `cli.config.json` |
+| Cấu hình chạy local | `.env*` · `*serviceAccount*.json` · `*.local.*` · `cli.config.json` |
 | File tạm / kết quả chạy | `dist/` `build/` `coverage/` `*.log` `playwright-report/` `test-results/` `.playwright-cli/` |
 
 Nhóm nào không có file thì **bỏ hẳn option đó**, đừng hiện nhóm rỗng. Tick nhóm nào thì `git add`

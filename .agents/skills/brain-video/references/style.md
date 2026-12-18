@@ -98,13 +98,13 @@ cảnh cứ 1,5–2,5 s có một thay đổi.
 ## Vật thể kể chuyện (từ pilot webhook)
 
 Khi chủ đề có **người dùng thật, dịch vụ bên ngoài, app của mình, thời hạn**, dựng bằng vật thể thay vì
-chỉ icon: người xem nhận ra ngay "đây là điện thoại khách", "đây là Shopify", "đây là app". Dùng chung màu
+chỉ icon: người xem nhận ra ngay "đây là điện thoại khách", "đây là dịch vụ bên ngoài", "đây là app". Dùng chung màu
 của kênh, không thêm hex mới.
 
 | Vật thể | Sinh / markup | Helper | Ghi chú dọc (sân khấu 1080×690) |
 |---|---|---|---|
 | Điện thoại + thông báo | `fx.py phone --id s1-ph --notif "Tiêu đề\|Dòng phụ" … [--icon thumbs-up] [--bad N] [--newest-top]` | `notify(id-nK, at)` · `shove(id-nK, at)` | Mặc định x 310, y 15, 460×660. Thông báo id `s1-ph-n1`… `--icon` đổi icon trong ô xanh cho đúng nghĩa (mặc định là lịch). Xếp từ trên xuống: chỉ `notify`. `--newest-top`: cái mới chen lên trên → `shove()` các cái cũ **cùng lúc** `notify()` cái mới (đẩy sai chỗ là `check` báo chồng chữ) |
-| Cửa sổ | `<div class="win doc\|glass" id style="left;top;width;height">` + `<div class="wbar"><i></i><i></i><i></i><b>tên</b></div><div class="body"><div class="row">…</div><div class="row mono">…</div></div>` | `pop` | `.doc` sáng = dịch vụ bên ngoài (Shopify, Stripe); `.glass` tối = app của mình. Thanh là `.wbar` — **đừng** dùng `.bar` (đó là thanh tiến trình, `position:absolute`) |
+| Cửa sổ | `<div class="win doc\|glass" id style="left;top;width;height">` + `<div class="wbar"><i></i><i></i><i></i><b>tên</b></div><div class="body"><div class="row">…</div><div class="row mono">…</div></div>` | `pop` | `.doc` sáng = dịch vụ bên ngoài (vd Stripe); `.glass` tối = app của mình. Thanh là `.wbar` — **đừng** dùng `.bar` (đó là thanh tiến trình, `position:absolute`) |
 | Gói tin | `<div class="packet [ok\|bad\|key]" id data-overlap-ok style="left;top">orders/create</div>` | `travel(sel, at, dx, dy, d)` | Đặt ở đầu dây, `travel` chạy dọc dây rồi tan vào đích; gọi lại lần nữa cho "gửi lại" |
 | Vòng đếm | `fx.py timer --id s2-t --size 150 --secs 5` | `countdown(sel, at, d, n)` · `timerEnd(sel, at, "bad"\|"ok")` | **d ≥ 0,4 × n** (mỗi số hiện ≥ 0,4 s, ngắn hơn `check` báo không kịp đọc). Thời gian nén là minh hoạ — số trên màn phải là số thật |
 | Cổng kiểm | `<div class="gate" id style="left;top;height:140px">` đặt ngang dây | `scan(sel, at, "ok"\|"bad")` | Chữ ký, quyền, rate limit: gói tin đi xuyên qua |

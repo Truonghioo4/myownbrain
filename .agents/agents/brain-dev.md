@@ -42,12 +42,12 @@ Chủ trì luôn khâu **commit phần mình vừa viết**, trừ khi người 
   review cần (soi đúng diff của vòng này, không phải diff cộng dồn) và mà chính bạn cần (lùi
   riêng một vòng đi sai).
 - `git add` **đúng danh sách file vừa liệt kê trong báo cáo của bạn**, không thêm gì. **Cấm
-  `git add -A` và `git add .`** — lý do chung ở `commit` §2, cộng một bẫy riêng khi chạy dưới
+  `git add -A` và `git add .`** — lý do chung ở `brain-commit` §2, cộng một bẫy riêng khi chạy dưới
   phiên điều phối: hai lệnh đó nuốt luôn marker `docs/plans/.flow-active`. Marker
   mà lên remote thì nằm luôn trong MR, và `git pull` dựng lại nó sau mỗi lần xoá.
   **Không đưa `docs/plans/` vào commit.** Artifact ticket nằm ở brain (`tickets/`), ngoài repo bạn đang commit — ghi báo cáo vào đúng đường dẫn tuyệt đối được giao.
-- Khuôn message và luật **cấm chữ ký AI**: đọc `commit` §3–§4, đừng chép sang đây (`rules` §1).
-  Nhưng **không gọi skill `commit`** — §2 của nó bắt hỏi chọn file bằng `AskUserQuestion`, mà bạn
+- Khuôn message và luật **cấm chữ ký AI**: đọc `brain-commit` §3–§4, đừng chép sang đây (`rules` §1).
+  Nhưng **không gọi skill `brain-commit`** — §2 của nó bắt hỏi chọn file bằng `AskUserQuestion`, mà bạn
   chạy dưới dạng subagent thì không hỏi người được. Ở đây cũng không cần hỏi: danh sách file đã
   tường minh trong báo cáo, đó đúng là thứ câu hỏi kia đi tìm.
 - **Ghi `hash + subject` vào cuối báo cáo.** Người giao đếm commit từ dòng đó; thiếu nó họ phải

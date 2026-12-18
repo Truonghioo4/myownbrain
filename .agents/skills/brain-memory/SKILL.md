@@ -118,7 +118,7 @@ Nền không có `AskUserQuestion` (Codex): chỉ in khuôn `[CHỜ DUYỆT]` r�
    Phép *Xoá* thì `git rm` file đó — `MEMORY.md` vẫn phải vào **cùng** commit, tách ra là có một
    commit mục lục trỏ vào file không tồn tại. Phép *Không làm gì* thì không có gì để commit.
 
-   Khuôn message và luật **cấm chữ ký AI** nằm ở skill `commit` §3–§4. Đọc ở đó, đừng chép sang
+   Khuôn message và luật **cấm chữ ký AI** nằm ở skill `brain-commit` §3–§4. Đọc ở đó, đừng chép sang
    đây. Bước chọn nhóm file của skill đó **không áp dụng** ở đây: tập file đã biết chính xác là
    các file trên, không có gì để hỏi.
 

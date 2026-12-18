@@ -12,7 +12,7 @@ private/*
 !private/keys.example.json
 !private/get-keys
 # .playwright/: config playwright-cli của brain và bảng tài khoản profiles/README.md được track;
-# thư mục profile Chrome (cookie Shopify/Google, đọc lại được vì Playwright dùng mock keychain) thì KHÔNG.
+# thư mục profile Chrome (cookie đăng nhập, đọc lại được vì Playwright dùng mock keychain) thì KHÔNG.
 .playwright/profiles/*
 !.playwright/profiles/README.md
 # vault/ cũ (gộp vào private/ ngày 18/12/2026): giữ dòng chặn cho máy chưa chuyển xong,
@@ -89,11 +89,6 @@ tickets/**
 !tickets/*/*/parts/
 !tickets/*/*/parts/*.md
 
-# design: phụ thuộc cục bộ của shoot.mjs
-.agents/skills/brain-design/scripts/node_modules/
-
-# --- design: bản .md kéo từ shopify.dev (API Terms cấm commit bản chép) ---
-.agents/skills/brain-design/references/sources/.cache/
 
 # --- chuẩn brain gốc: state của Claude Code và của skill trong .claude/ ---
 .claude/cache/

@@ -20,7 +20,7 @@ Viết như sắp bị hai người khó tính review chéo — không câu nào
 ## Cách làm
 - Audit đối thủ phải fetch **hết** các bậc giá và tính năng, không dừng ở trang chủ.
   Trang chủ nói cái họ muốn bán; trang pricing nói cái họ thật sự có.
-- **Pain point thật nằm ở review 1–2 sao** trên Shopify App Store, và ở forum — không nằm ở
+- **Pain point thật nằm ở review 1–2 sao** trên app store/marketplace, và ở forum — không nằm ở
   trang marketing. Đọc cả phần developer trả lời review, nó lộ ra chỗ họ yếu.
 - Feature matrix so với app của mình tương ứng, không so chung chung.
 

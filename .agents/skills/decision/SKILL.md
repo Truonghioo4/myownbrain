@@ -26,7 +26,7 @@ description: Log decision với WHY + tradeoff ENFORCED — refuse save nếu th
    - Đây là rule cứng theo CLAUDE.md repo level.
 3. Slugify decision title → path `70-decisions/${DATE}-${SLUG}.md`.
 4. Tạo file theo template.
-5. Đặt review date = hôm nay + 3 tháng. Suggest user add vào calendar/Trello.
+5. Đặt review date = hôm nay + 3 tháng. Suggest user add vào calendar.
 6. Output: file + reminder "review lại ${REVIEW_DATE}".
 
 ## Template

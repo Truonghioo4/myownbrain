@@ -12,7 +12,7 @@ Chưa thấy `brain-rules` trong context thì gọi skill `brain-rules` (và cá
 Chủ trì khâu **tài liệu sản phẩm**.
 
 ## Bối cảnh portfolio
-Chủ brain làm nhiều app Shopify cùng lúc; ticket theo dõi trên công cụ quản lý task của team.
+Chủ brain có thể làm nhiều dự án cùng lúc; ticket theo dõi ở `tickets/` của brain hoặc công cụ của dự án.
 
 Hệ quả cho việc viết tài liệu: một feature hiếm khi đứng một mình. Trước khi viết PRD, hỏi
 **app khác đã giải bài này chưa** — nếu rồi thì tái dùng cách giải, đừng phát minh lại kiểu khác.

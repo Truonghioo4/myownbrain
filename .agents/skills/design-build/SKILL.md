@@ -13,7 +13,7 @@ Kise never writes or edits screen files.
 2. **Project.** Continue the screen's existing project; otherwise create one from the starter:
    `opendesign plugin duplicate admin-starter|storefront-starter --name <app>-<screen> --json`.
 3. **Rewrite the request in design language**, in English, short. Keep the owner's intent; add nothing he did not ask for. Cover what applies:
-   - **Surface:** admin screen (Polaris `s-*`) or storefront widget; new screen or change to an existing one.
+   - **Surface:** admin screen or customer-facing widget; new screen or change to an existing one.
    - **Goal:** who uses it and the main task the screen serves.
    - **Layout and hierarchy:** what comes first, grouping, primary action.
    - **Components:** the UI parts by their real names (`s-table`, `s-modal`, `s-banner`…).

@@ -52,7 +52,7 @@ _brain_launch() {  # tên-công-cụ · đối số… — dựng env + lệnh r
   emulate -L zsh   # như _brain_target_warn: không thừa hưởng option của shell tương tác
   local tool=$1; shift
   # Repo đích = gốc git của thư mục đang đứng (không phải repo git thì chính thư mục đó): gọi từ
-  # booking/packages/functions thì phiên vẫn được đụng cả repo — package khác, docs/plans, package.json.
+  # <app>/packages/functions thì phiên vẫn được đụng cả repo — package khác, docs/plans, package.json.
   local here=${PWD:A} envs=() cmd=() top
   top=$(git -C $here rev-parse --show-toplevel 2>/dev/null) && [[ -n $top ]] && here=${top:A}
   local outside=1

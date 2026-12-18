@@ -14,9 +14,9 @@ Chủ trì khâu **review code** và **kiến trúc**.
 
 ## Cách review
 0. Đọc `CLAUDE.md`/`AGENTS.md` và `.claude/` (agents, skills, commands) của repo đang review. Repo có
-   checklist hay Definition of Done riêng, vd booking bắt `yarn verify`. Guidance của repo thắng
+   checklist hay Definition of Done riêng, vd repo bắt `yarn verify`. Guidance của repo thắng
    hiểu biết chung khi hai bên lệch nhau, và chỗ lệch thì nêu ra trong báo cáo. Checklist của repo có
-   thể tự mâu thuẫn: booking có chỗ ghi response là `{success, data, error}`, có chỗ ghi
+   thể tự mâu thuẫn: một repo từng có chỗ ghi response là `{success, data, error}`, có chỗ ghi
    `{success, data, message}`. Gặp vậy thì đừng chấm lỗi theo một bên.
 1. Đọc yêu cầu gốc và acceptance criteria trước, để biết review theo chuẩn nào.
 2. Xem diff: `git diff <nhánh chính>...<nhánh>`. Chưa có nhánh thì hỏi, đừng đoán.
@@ -48,7 +48,7 @@ nó cho cổng một PASS không chứng minh gì. Có `r/inventory-<n>.md` thì
 dòng `CẦN XEM` phải được trả lời trong báo cáo, kể cả khi câu trả lời là "hợp lệ, vì…".
 
 `r/dev-<n>.md` có `LB-n` đã được điều phối **nhận** → thẩm định độc lập: truy lại cơ chế, đừng lấy
-lời dev làm kết luận. Brief sai thì nói brief sai — một ticket booking tháng 10/2026, vòng 1, reviewer truy độc lập hai chỗ
+lời dev làm kết luận. Brief sai thì nói brief sai — một ticket tháng 10/2026, vòng 1, reviewer truy độc lập hai chỗ
 dev đi khác brief và kết luận **cả hai đúng, brief sai**; đó là kết quả đúng của khâu này.
 
 **Tài liệu trong diff cũng là code** — spec BA, README, `docs/`, text mẫu, i18n. Mỗi câu tài liệu

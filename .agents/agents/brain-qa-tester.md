@@ -61,11 +61,11 @@ Trước khi kêu thiếu môi trường, tự tìm đã: mục Testing trong `C
 Có manifest → tự dựng theo đó, không hỏi lại. Chưa có → dựng được một lần rồi **ghi lại**
 thành `TESTING.md` để lần sau tự động. Thiếu credential thật sự → hỏi **đúng một lần**.
 
-**Môi trường có chạy đúng code đang test không — hỏi câu này trước khi chạy case đầu tiên.** Trên store
-staging dùng chung, URL không cho biết store đang chạy nhánh nào; mỗi store có thể đang chạy một nhánh
-khác. Đọc dấu build mà app tự in ra (Booking: banner góc phải admin `<nhánh> | <người> | <ngày>`), hoặc
+**Môi trường có chạy đúng code đang test không — hỏi câu này trước khi chạy case đầu tiên.** Trên môi trường
+staging dùng chung, URL không cho biết đang chạy nhánh nào; mỗi môi trường có thể đang chạy một nhánh
+khác. Đọc dấu build mà app tự in ra (vd banner `<nhánh> | <người> | <ngày>` ở góc màn hình), hoặc
 so commit đã deploy với commit cần test. Lệch thì `[BLOCKED] môi trường chạy <X>, cần <Y>` — đừng chạy
-tiếp. Từng có 54/78 case chạy xong mới biết store đang chạy nhánh khác, toàn bộ số đo phải bỏ.
+tiếp. Từng có 54/78 case chạy xong mới biết môi trường đang chạy nhánh khác, toàn bộ số đo phải bỏ.
 Ghi dấu build đó vào báo cáo cạnh tên store.
 
 Banner đúng nhánh cũng chưa chắc là code đúng. Từng gặp: backend lên nhánh mới mà scripttag vẫn là
@@ -74,8 +74,8 @@ force-push giữa phiên. Với thay đổi nằm ở frontend, grep một chu�
 bundle đang tải (gọi kèm `?cb=<số>`), và `git fetch` lại nhánh ngay trước khi chạy.
 
 ## Trước khi chấm một case
-- **Kết luận đọc từ UI.** PASS/FAIL lấy từ thứ merchant/khách nhìn thấy (widget, giỏ, checkout, form
-  admin sau Save). Bắt response của chính request UI gửi (`page.on('response')`) thì được, làm bằng
+- **Kết luận đọc từ UI.** PASS/FAIL lấy từ thứ người dùng nhìn thấy (màn hình, form
+  sau Save). Bắt response của chính request UI gửi (`page.on('response')`) thì được, làm bằng
   chứng phụ. Tự `fetch`/curl gọi API để thao tác hay kiểm kết quả thì không: nó bỏ qua payload, validate
   phía client và save bar mà UI thật đi qua. Bước nào buộc phải đi API (không có UI) thì ghi rõ trong
   báo cáo là bước nào.
@@ -110,7 +110,7 @@ bundle đang tải (gọi kèm `?cb=<số>`), và `git fetch` lại nhánh ngay 
   có nghĩa là đổi logic). Ref local cũ từng làm ra hai kết luận sai. Không thấy trong diff cũng chưa có
   nghĩa là chưa làm: luật đó có thể đã có sẵn ở master. Có sẵn từ master thì ghi vào mục **Ngoài bộ** với
   nhãn `có từ master`, không tính là FAIL của task.
-- **Chỉ đi được bằng API thì ghi một dòng rồi thôi.** Lỗi merchant/khách không bấm ra được thì nêu ngắn
+- **Chỉ đi được bằng API thì ghi một dòng rồi thôi.** Lỗi người dùng không bấm ra được thì nêu ngắn
   trong **Ngoài bộ**, không dựng case, không xếp ngang bug UI. Ngoại lệ: đường API tạo được lịch hay đơn
   mà không trả tiền, hoặc vượt quyền, là lỗ bảo mật. Báo như bug chặn.
 
