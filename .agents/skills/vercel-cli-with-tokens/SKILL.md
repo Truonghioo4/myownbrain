@@ -15,11 +15,11 @@ Deploy and manage projects on Vercel using the CLI with token-based authenticati
 
 ## Step 1: Load the token
 
-MyOwnBrain: token nằm ở `vault/`, key `vercel.token` (skill `brain-secrets`). Không tìm trong `.env`, không `printenv`, không in giá trị.
+MyOwnBrain: token nằm ở `private/keys.json`, key `vercel.token` (skill `brain-secrets`). Không tìm trong `.env`, không `printenv`, không in giá trị.
 Mỗi lệnh Bash là một shell mới, nên nạp token ngay trong lệnh cần nó:
 
 ```bash
-export VERCEL_TOKEN=$(get-secret vercel.token) || { echo "[BLOCKED] chưa cấu hình vercel.token"; exit 1; }
+export VERCEL_TOKEN=$(get-keys vercel.token) || { echo "[BLOCKED] chưa cấu hình vercel.token"; exit 1; }
 bunx vercel@latest whoami </dev/null
 ```
 
@@ -55,7 +55,7 @@ Note: `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` must be set together — setting o
 ## CLI Setup
 
 MyOwnBrain: không cài toàn cục. Mọi lệnh `vercel ...` bên dưới chạy là `bunx vercel@latest ... </dev/null`. Riêng `env add` nhận giá trị qua pipe thì
-bỏ `</dev/null`; giá trị bí mật lấy từ `get-secret`, không gõ thẳng vào lệnh.
+bỏ `</dev/null`; giá trị bí mật lấy từ `get-keys`, không gõ thẳng vào lệnh.
 
 ## Deploying a Project
 
@@ -247,7 +247,7 @@ vercel domains add <domain> <project> --scope <team-slug>
 If the CLI fails with `Authentication required`:
 - The token may be expired or invalid.
 - Verify: `vercel whoami` (uses `VERCEL_TOKEN` from environment).
-- Ask the user to create a new one at vercel.com/account/tokens and put it in `vault/` (tokens start with `vcp_`).
+- Ask the user to create a new one at vercel.com/account/tokens and put it in `private/keys.json` (tokens start with `vcp_`).
 
 ### Wrong team
 

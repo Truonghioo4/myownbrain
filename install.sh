@@ -1,9 +1,9 @@
 #!/bin/zsh
-# install.sh — nối brain cho máy này theo cách BRAIN-ONLY (2026-11-10, tickets/MyOwnBrain/BRAIN-ONLY):
+# install.sh — nối brain cho máy này theo cách BRAIN-ONLY (từ 2026-11-10):
 # brain KHÔNG cài vào ~/.claude, ~/.codex, ~/.agents. Phiên có brain mở bằng `claude-brain` (Claude) / `codex-brain`
 # (Codex) từ repo nào cũng được — gốc phiên là brain, repo đang đứng thêm vào bằng --add-dir
 # (tools/brain-shell.zsh). Gõ `claude`/`codex` trơn là phiên sạch. Mọi thứ còn lại brain tự cấp ở cấp
-# dự án, đã commit: .claude/rules -> ../rules, .claude/settings.json, .agents/skills/,
+# dự án, đã commit: .claude/rules/, .claude/settings.json, .agents/skills/,
 # AGENTS.md (viết tay). Chạy: zsh <repo>/install.sh — chạy lại bao lần cũng được.
 set -e
 setopt null_glob
@@ -27,7 +27,7 @@ fi
 # 2. Phiên trơn KHÔNG tự ghi auto memory ra kho riêng ngoài brain (chủ brain chốt 2026-11-10). Brain
 #    bật lại cho chính nó ở .claude/settings.json (autoMemoryEnabled + autoMemoryDirectory). Có cả
 #    settings của ~/.claude lẫn của CLAUDE_CONFIG_DIR (profile Orca là một file riêng).
-#    jq cũng là thứ get-secret cần — máy mới thiếu thì cài luôn, đừng để cả bước settings lặng lẽ bị bỏ.
+#    jq cũng là thứ get-keys cần — máy mới thiếu thì cài luôn, đừng để cả bước settings lặng lẽ bị bỏ.
 command -v jq >/dev/null 2>&1 || { command -v brew >/dev/null 2>&1 && brew install jq || true; }
 if ! command -v jq >/dev/null 2>&1; then
   echo "bỏ qua settings: thiếu jq (brew install jq). Đặt tay \"autoMemoryEnabled\": false ở ~/.claude/settings.json,"
@@ -60,46 +60,18 @@ else
   fi
 fi
 
-# 3. Dọn bản cài toàn cục cũ (trước BRAIN-ONLY). Sót lại là nạp hai lần trong phiên claude-brain/codex-brain, và phiên
-#    trơn vẫn dính brain. Chỉ gỡ thứ trỏ vào CHÍNH repo này; thư mục thật và thứ của chủ khác không đụng.
-#    Link chết (đích đã dời, vd rules/ → .claude/rules ngày 10/11) thì ${l:A} trả lại chính link, không
-#    khớp $SRC — so thêm đích đọc bằng readlink (đo 11/11 trên máy thứ hai: ~/.claude/rules sót lại).
-for l in "$HOME/.claude/skills/brain" "$HOME/.claude/rules"; do
-  [ -L "$l" ] || continue
-  lt=$(readlink "$l"); [[ $lt == /* ]] || lt=${l:h}/$lt; lt=${lt:a}
-  if [[ ${l:A} == $SRC || ${l:A} == $SRC/* || $lt == $SRC || $lt == $SRC/* ]]; then rm "$l"; echo "gỡ link cũ $l"; fi
-done
-for l in "$HOME"/.agents/skills/brain-*; do
-  if [ -L "$l" ] && { [ ! -e "$l" ] || [[ ${l:A} == $SRC/* ]]; }; then rm "$l"; echo "gỡ link cũ $l"; fi
-done
-#    Hook brain đăng ký cũ trong hooks.json cá nhân. Bản cũ luôn NỐI vào cuối mỗi sự kiện, nên gỡ không
-#    làm lệch chỉ số của hook chủ khác (trust của Codex khoá theo chỉ số <file>:<event>:<i>:<j>).
-if command -v jq >/dev/null 2>&1; then
-  hjs=("$HOME/.codex/hooks.json"); [[ -n ${CODEX_HOME:-} ]] && hjs+=("$CODEX_HOME/hooks.json")
-  for hj in "${(u)hjs[@]}"; do
-    [ -f "$hj" ] && grep -qF "$SRC/hooks/" "$hj" || continue
-    cp "$hj" "$hj.bak-brain"
-    jq --arg p "$SRC/hooks/" '.hooks |= (with_entries(.value |= map(select(((.hooks // []) | map(.command // "") | map(contains($p)) | any) | not))) | with_entries(select(.value | length > 0)))' \
-      "$hj" > "$hj.tmp" && mv "$hj.tmp" "$hj"
-    echo "gỡ hook brain cũ khỏi $hj (sao lưu: $hj.bak-brain)"
-  done
-fi
-if grep -qxF "export BRAIN_ROOT=\"$SRC\"" "$HOME/.zshenv" 2>/dev/null; then
-  sed -i '' "\|^export BRAIN_ROOT=\"$SRC\"\$|d" "$HOME/.zshenv"; echo "gỡ BRAIN_ROOT khỏi ~/.zshenv (brain-shell.zsh đặt)"
-fi
-CFG="$HOME/.codex/config.toml"
-if [ -f "$CFG" ] && grep -q '# >>> brain:rules' "$CFG" 2>/dev/null; then
-  cp "$CFG" "$CFG.bak-brain"
-  awk '/^# >>> brain:.claude/rules/{s=1} !s{print} /^# <<< brain:.claude/rules/{s=0}' "$CFG" > "$CFG.tmp" && mv "$CFG.tmp" "$CFG"
-  echo "gỡ khối brain-rules khỏi $CFG (bản cài rất cũ ghi nhầm vào config.toml)"
-fi
-
-
+# 3. get-keys vào PATH — script nằm trong private/ (có trong git), kho keys.json thì không đi theo clone:
+#    dựng theo private/README.md.
+mkdir -p "$HOME/.local/bin"
+ln -sfn "$SRC/private/get-keys" "$HOME/.local/bin/get-keys"
+echo "~/.local/bin/get-keys -> $SRC/private/get-keys"
+[ -e "$SRC/private/keys.json" ] || echo "thiếu private/keys.json: dựng theo private/README.md"
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "  ⚠️  ~/.local/bin chưa nằm trong PATH" ;; esac
 
 # 4. Script của skill phải chạy được (git giữ bit exec, nhưng clone bằng zip thì không)
 # Chỉ script, KHÔNG phải mọi file trong tools/ — file dữ liệu (vd .json) mà gắn bit thực thi
 # cho nó không hỏng gì nhưng mỗi lần chạy install.sh lại đẻ một diff giả trong `git status`.
-chmod +x "$SRC"/.claude/skills/brain-*/scripts/* "$SRC"/tools/*.sh 2>/dev/null || true
+chmod +x "$SRC"/.claude/skills/brain-*/scripts/* "$SRC"/tools/*.sh "$SRC"/private/get-keys 2>/dev/null || true
 
 # 5. playwright-cli — config global, KHÔNG ghi đè file đang dùng.
 #    Đường dẫn trong config phải TUYỆT ĐỐI: CLI resolve theo cwd chứ không theo file config,
@@ -108,11 +80,10 @@ mkdir -p "$HOME/.playwright/out"
 if [ ! -e "$HOME/.playwright/cli.config.json" ]; then
   sed "s|__BRAIN_ROOT__|$SRC|g" "$SRC/.claude/skills/brain-playwright/cli.config.json" > "$HOME/.playwright/cli.config.json"
   chmod 600 "$HOME/.playwright/cli.config.json"
-  echo "tạo ~/.playwright/cli.config.json (storageState → $SRC/vault/auth.json)"
+  echo "tạo ~/.playwright/cli.config.json"
 fi
-[ -e "$SRC/vault/auth.json" ] || echo "thiếu vault/auth.json: đăng nhập tay rồi 'playwright-cli state-save' (.claude/skills/brain-playwright/references/auth-state.md)"
 
-# 7. Auto-sync (tools/brain-sync.sh) KHÔNG tự cài: nó tự commit + push mọi thay đổi từ máy này mỗi giờ — chủ máy
+# 6. Auto-sync (tools/brain-sync.sh) KHÔNG tự cài: nó tự commit + push mọi thay đổi từ máy này mỗi giờ — chủ máy
 #    quyết. Chưa cài thì commit ở máy này nằm lại local (đo 11/11/2026: máy thứ hai ahead 3 mà tưởng đã lên remote).
 [ -f "$HOME/Library/LaunchAgents/com.truongnd1.brain-sync.plist" ] \
   || echo "  ⚠️  chưa bật auto-sync: commit ở máy này không tự lên remote. Bật: bash $SRC_TILDE/tools/brain-sync.sh install"

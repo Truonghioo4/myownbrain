@@ -25,7 +25,7 @@ Scan 3 nguồn (last 7 days mtime) — MyOwnBrain: mọi project, mọi home c�
 |---|---|---|
 | `50-learning/audits/YYYY-MM-DD-session-audit.md` | Sanitized report (no secrets) — strengths, weaknesses, workflow insights | YES |
 | `private/audits/YYYY-MM-DD-session-audit-FULL.md` | Full report gồm leak details (file path + line + matched pattern, KHÔNG ghi giá trị token) | NO (gitignored) |
-| Self-DM Slack của anh (`slack.user_id` trong vault) | Tóm tắt 5 dòng + link 2 file trên — **trình anh duyệt trước khi gửi** (cổng của skill `brain-slack` — MyOwnBrain: đổi tên từ `slack-team4` ngày 13/11/2026) | — |
+| Self-DM Slack của anh (`slack.user_id` trong `private/keys.json`) | Tóm tắt 5 dòng + link 2 file trên — **trình anh duyệt trước khi gửi** (cổng của skill `brain-slack` — MyOwnBrain: đổi tên từ `slack-team4` ngày 13/11/2026) | — |
 
 Leak handling: **chỉ report + flag P0**. Không auto-redact, không auto-rotate. Anh tự rotate (skill `secrets` §Nếu lỡ để lộ).
 
@@ -54,7 +54,7 @@ Leak handling: **chỉ report + flag P0**. Không auto-redact, không auto-rotat
    - `private/audits/YYYY-MM-DD-session-audit-FULL.md` — same content + section "🔴 LEAK FINDINGS" liệt kê từng finding (file, line, pattern, severity). Cuối file: rotation checklist.
 
 5. **Self-DM Slack của anh** — soạn tóm tắt dưới đây, **trình anh duyệt**, gật rồi mới gửi bằng
-   `bun .claude/skills/audit-sessions/scripts/notify-slack.ts -` (token và user id lấy từ vault).
+   `bun .claude/skills/audit-sessions/scripts/notify-slack.ts -` (token và user id lấy qua `get-keys`).
    Chạy headless không có người duyệt thì **bỏ qua bước này**, chỉ ghi 2 file report:
    ```
    🔍 Weekly session audit (YYYY-MM-DD)
@@ -82,7 +82,7 @@ Plist gọi `run-audit.sh` (Bun + ulimit wrapper) → wrapper invoke `claude -p 
 ## Privacy & safety
 
 - Manifest tạm trong `/tmp/` — xoá sau khi audit xong
-- KHÔNG bao giờ log giá trị thật của token trong console, vault, hoặc Slack
+- KHÔNG bao giờ log giá trị thật của token trong console, `private/`, hoặc Slack
 - Leak snippet luôn redact 80% → giữ prefix `xoxb-1234…` đủ để chủ brain biết key gì, không đủ để abuse
 - `private/audits/` đã gitignored (verify trong `.gitignore`)
 

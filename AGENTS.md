@@ -49,8 +49,7 @@ Câu ngắn, gạch đầu dòng hơn đoạn dài. Mở bằng sự kiện, đ�
 
 ## Bảo mật và cổng duyệt
 
-- Secret thật ở `vault/` (gitignore), lấy bằng `get-secret` — skill `brain-secrets`.
-  `private/keys.json` sinh từ vault bằng `tools/sync-private-keys.sh`, đừng sửa tay.
+- Secret thật ở `private/keys.json` (gitignore), lấy bằng `get-keys` — skill `brain-secrets`.
 - Không dán credential vào chat, không commit `.env` hay `private/*`, không log token.
 - Brain tự đẩy lên GitHub (repo private `Truonghioo4/myownbrain`) mỗi giờ (`tools/brain-sync.sh`):
   file nào trong brain không gitignore thì coi như đã push.

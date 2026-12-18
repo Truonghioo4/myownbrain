@@ -49,8 +49,7 @@ Câu ngắn, gạch đầu dòng hơn đoạn dài. Mở bằng sự kiện, đ�
 
 ## Bảo mật và cổng duyệt
 
-- Secret thật ở `vault/` (gitignore), lấy bằng `get-secret` — skill `brain-secrets`.
-  `private/keys.json` sinh từ vault bằng `tools/sync-private-keys.sh`, đừng sửa tay.
+- Secret thật ở `private/keys.json` (gitignore), lấy bằng `get-keys` — skill `brain-secrets`.
 - Không dán credential vào chat, không commit `.env` hay `private/*`, không log token.
 - Brain tự đẩy lên GitHub (repo **public** `Truonghioo4/myownbrain`) mỗi giờ (`tools/brain-sync.sh`):
   file nào trong brain không gitignore thì coi như đã public.
@@ -119,10 +118,10 @@ Ghi chú cho người bảo trì — Claude Code bỏ khối comment này trư�
 Bản gốc viết cho máy và tài khoản của chủ brain. Mỗi chỗ chỉnh có dòng `MyOwnBrain:` ngay tại file.
 
 - `audit-sessions`, `harness-retro` — quét transcript ở `~/.claude` **và** home từng profile Orca
-  (Codex cũng vậy); Slack chỉ gửi vào self-DM của anh, token lấy từ vault, **trình duyệt trước khi
+  (Codex cũng vậy); Slack chỉ gửi vào self-DM của anh, token lấy qua `get-keys`, **trình duyệt trước khi
   gửi**; `harness-retro` bỏ phiên của `slack-bot-assistant` (bot chiếm ~85% số phiên).
 - `extract-wisdom` — commit bằng `/brain-commit`, không tự push.
-- `audit-skills` — mặc định quét cả `skills/` của brain, bỏ qua `vault/`.
+- `audit-skills` — mặc định quét cả `skills/` của brain, bỏ qua `private/`.
 - `sync-brain`, `60-guides/sync-setup.md` — auto-sync 1 tiếng bằng `tools/brain-sync.sh` (LaunchAgent
   `com.truongnd1.brain-sync`), từ 04/11/2026. Khác prompt mẫu: 1 tiếng thay
   30 phút (anh chọn, vẫn dưới mốc 3 tiếng đã đo), nhánh master, giữ `.gitignore` của brain, conflict
@@ -130,5 +129,5 @@ Bản gốc viết cho máy và tài khoản của chủ brain. Mỗi chỗ ch�
   ignore lên GitHub trong vòng 1 tiếng** (remote là GitHub từ 14/12/2026) — push
   brain hết qua cổng.
 - `new-note`, `inbox-promote`, `50-learning/README.md` — điều Claude phải nhớ chuyển sang `/brain-memory`, không để trong sổ tay.
-- `private/README.md`, `.env.example` — nguồn thật là `vault/`; `private/keys.json` chỉ là bản sinh.
+- `private/README.md`, `.env.example` — kho thật là `private/keys.json`, đọc bằng `get-keys` (gộp từ `vault/` 18/12/2026).
 -->

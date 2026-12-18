@@ -68,7 +68,7 @@ Hết. Không có phần thứ ba.
 
 `type`: `feat` `fix` `refactor` `chore` `docs` `test` `perf` `style`
 
-    fix(playwright): điền storefront password từ vault thay vì bắt đăng nhập tay
+    fix(playwright): điền storefront password từ get-keys thay vì bắt đăng nhập tay
 
 Không kể quá trình ("thử X rồi đổi sang Y"), không liệt kê file đã sửa — diff đã nói rồi.
 

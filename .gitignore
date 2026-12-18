@@ -2,16 +2,22 @@
 # Brain chỉ ghi CÁCH LẤY secret, không bao giờ chứa giá trị.
 # Mọi thứ dưới đây chặn secret lọt vào một lần lỡ tay `git add -A`.
 
-# --- vault: nằm trong thư mục này nhưng KHÔNG thuộc repo ---
+# --- private/: secret thật của brain, nằm trong thư mục này nhưng KHÔNG thuộc repo ---
 # Chặn cả thư mục, không dựa vào việc tên file khớp pattern bên dưới —
 # `playwright-shopify-state.json` từng không khớp pattern nào cả.
-# HỆ QUẢ: clone repo này ở máy khác sẽ KHÔNG có vault. Xem README.
-/vault/
-# private/ là thư mục secret của chuẩn brain gốc. Brain giữ secret ở vault/, nhưng skill của
-# chuẩn (audit-sessions…) tìm key ở private/. Chỉ ship hai file mẫu.
+# HỆ QUẢ: clone repo này ở máy khác sẽ KHÔNG có keys.json. Xem private/README.md.
+# Chỉ ship README, khuôn key và script get-keys (không chứa giá trị nào).
 private/*
 !private/README.md
 !private/keys.example.json
+!private/get-keys
+# .playwright/: config playwright-cli của brain và bảng tài khoản profiles/README.md được track;
+# thư mục profile Chrome (cookie Shopify/Google, đọc lại được vì Playwright dùng mock keychain) thì KHÔNG.
+.playwright/profiles/*
+!.playwright/profiles/README.md
+# vault/ cũ (gộp vào private/ ngày 18/12/2026): giữ dòng chặn cho máy chưa chuyển xong,
+# đừng xoá — brain-sync tự commit, bỏ dòng này là vault thật lên GitHub public.
+/vault/
 
 # --- credential: tuyệt đối không commit ---
 secrets.json
@@ -84,19 +90,19 @@ tickets/**
 !tickets/*/*/parts/*.md
 
 # design: phụ thuộc cục bộ của shoot.mjs
-.claude/skills/brain-design/scripts/node_modules/
+.agents/skills/brain-design/scripts/node_modules/
 
 # --- design: bản .md kéo từ shopify.dev (API Terms cấm commit bản chép) ---
-.claude/skills/brain-design/references/sources/.cache/
+.agents/skills/brain-design/references/sources/.cache/
 
 # --- chuẩn brain gốc: state của Claude Code và của skill trong .claude/ ---
 .claude/cache/
 .claude/logs/
 .claude/sessions/
 .claude/.tmp/
-.claude/skills/*/.seen/
-.claude/skills/*/.digest*.json
-.claude/skills/*/.manifest.json
+.agents/skills/*/.seen/
+.agents/skills/*/.digest*.json
+.agents/skills/*/.manifest.json
 # Trạng thái chạy Claude Code tự ghi — khối `# claude-code-runtime` của .git/info/exclude chỉ có ở máy
 # đã chạy nó, clone mới thiếu khối đó thì brain-sync `git add -A` nuốt hết.
 **/.claude/scheduled_tasks.lock

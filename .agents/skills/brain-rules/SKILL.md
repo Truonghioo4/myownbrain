@@ -40,7 +40,7 @@ Nghi ngờ một việc có phải "cổng" không → coi là cổng.
 
 **Ngoại lệ: repo brain tự push.** `tools/brain-sync.sh` commit + đẩy brain lên GitHub 1 tiếng
 một lần (chủ brain quyết 06/11/2026). (MyOwnBrain: 14/12/2026 remote chuyển sang GitHub.) Push brain không còn là cổng; đổi lại, file
-nào không bị `.gitignore` chặn coi như **đã lên remote** — secret chỉ để ở `vault/`. Repo công ty
+nào không bị `.gitignore` chặn coi như **đã lên remote** — secret chỉ để ở `private/`. Repo công ty
 vẫn qua cổng như trên.
 
 **Giới hạn của luật này — đọc kỹ.** Đây là *lời nhắc*, không phải *hàng rào*. Không có gì trong

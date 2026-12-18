@@ -1,10 +1,10 @@
 #!/bin/bash
-# get-secret <path>     — in giá trị của key, không xuống dòng thừa. Ví dụ: get-secret slack.bot_token
-# get-secret --list     — liệt kê key nào đã điền / còn trống (KHÔNG in giá trị)
+# get-keys <path>     — in giá trị của key, không xuống dòng thừa. Ví dụ: get-keys slack.bot_token
+# get-keys --list     — liệt kê key nào đã điền / còn trống (KHÔNG in giá trị)
 # Exit 0 = có giá trị · 1 = chưa điền hoặc không tồn tại · 2 = lỗi cấu hình
 set -uo pipefail
 
-# Tu tim vault theo vi tri that cua script (chiu duoc symlink va doi ten thu muc).
+# Tu tim keys.json theo vi tri that cua script (chiu duoc symlink va doi ten thu muc).
 SELF="${BASH_SOURCE[0]:-$0}"
 while [ -L "$SELF" ]; do
   LINK=$(readlink "$SELF")
@@ -15,16 +15,16 @@ while [ -L "$SELF" ]; do
 done
 SELF_DIR="$(cd "$(dirname "$SELF")" && pwd)"
 
-FILE="${SECRETS_FILE:-$SELF_DIR/secrets.json}"
+FILE="${SECRETS_FILE:-$SELF_DIR/keys.json}"
 
 if [ ! -f "$FILE" ]; then
-  echo "get-secret: không thấy $FILE" >&2
+  echo "get-keys: không thấy $FILE" >&2
   exit 2
 fi
 
 # Lưu ý: `jq empty` exit 0 kể cả khi parse lỗi (jq 1.6 macOS). `jq -e .` mới đúng: 4 = hỏng.
 if ! jq -e . "$FILE" >/dev/null 2>&1; then
-  echo "get-secret: $FILE sai cú pháp JSON — mở bằng 'secrets' và sửa" >&2
+  echo "get-keys: $FILE sai cú pháp JSON — sửa tay private/keys.json" >&2
   exit 2
 fi
 
@@ -41,7 +41,7 @@ case "${1:-}" in
     exit 0
     ;;
   "")
-    echo "dùng: get-secret <nhóm.key>   |   get-secret --list" >&2
+    echo "dùng: get-keys <nhóm.key>   |   get-keys --list" >&2
     exit 2
     ;;
 esac

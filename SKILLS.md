@@ -5,14 +5,14 @@ Hai nguồn, gọi khác nhau. Mô tả đầy đủ và điều kiện kích ho
 
 ## Skill của brain — `/brain-<tên>` (Codex: `$brain-<tên>`)
 
-Thư mục `.claude/skills/brain-*` (cấp dự án của brain, cạnh skill chuẩn), có trong phiên `claude-brain`/`codex-brain`
+Thư mục `.agents/skills/brain-*` (cấp dự án của brain, cạnh skill chuẩn; `.claude/skills` là symlink tới đây), có trong phiên `claude-brain`/`codex-brain`
 mở từ **mọi repo** (`tools/brain-shell.zsh`).
 
 | Nhóm | Skill | Dùng khi |
 |---|---|---|
 | Giữ brain | `memory` | Ghi điều về chủ brain hoặc việc dở (có cổng duyệt) |
 | | `rules` | Trước việc khó đảo ngược hoặc trước khi báo xong |
-| | `secrets` | Lấy token từ `vault/` |
+| | `secrets` | Lấy token từ `private/keys.json` |
 | | `commit` | Commit hai dòng, không chữ ký AI, hỏi trước khi push |
 | Làm code | `flow` | Giao task nhiều vai |
 | | `fix` | Sửa bug nhiều vai, điều tra gốc rễ trước |
@@ -21,11 +21,11 @@ mở từ **mọi repo** (`tools/brain-shell.zsh`).
 | Công cụ | `gws` | Gmail, Drive, Calendar, Docs, Sheets (gửi mail phải được duyệt) |
 | Khác | `video` | Video giải thích kỹ thuật |
 
-Vai agent (`brain-dev`, `brain-qa-tester`, `brain-reviewer`, …) ở `agents/`.
+Vai agent (`brain-dev`, `brain-qa-tester`, `brain-reviewer`, …) ở `.agents/agents/` (`.claude/agents` là symlink tới đây).
 
 ## Skill của chuẩn brain gốc — `/<tên>`
 
-Thư mục `.claude/skills/`. Skill dự án, **chỉ có khi mở phiên trong thư mục brain**.
+Cũng ở `.agents/skills/`. Skill dự án, **chỉ có khi mở phiên trong thư mục brain**.
 
 | Nhóm | Skill | Dùng khi |
 |---|---|---|

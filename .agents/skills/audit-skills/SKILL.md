@@ -33,7 +33,7 @@ Bảng findings theo severity (HIGH / MEDIUM / LOW) với file path, line number
 
 ## Rules
 
-- Exclude `node_modules/`, `.git/`, `__pycache__/`, `vault/` (kho secret thật — không bao giờ quét hay in ra), `.claude/skills/brain-design/references/sources/`
+- Exclude `node_modules/`, `.git/`, `__pycache__/`, `private/` (kho secret thật — không bao giờ quét hay in ra), `.claude/skills/brain-design/references/sources/`
 - Không sửa file — chỉ báo cáo
 - Nếu không tìm thấy issue nào: báo PASS
 

@@ -1,7 +1,7 @@
 ---
 name: brain-playwright
-description: Lái trình duyệt và viết/chạy E2E cho app Shopify bằng playwright-cli — Shopify Admin nhúng, storefront widget, auth state có sẵn trong vault, báo pass/fail kèm bằng chứng. Dùng skill này thay cho claude-in-chrome cho mọi thao tác trình duyệt trên app và store Shopify. Vietnamese triggers - mở trang, click, điền form, chụp màn hình, test giao diện, test trên trình duyệt, chạy E2E, kiểm tra storefront, kiểm tra Shopify Admin. Use when the user asks to open a page, click, fill a form, screenshot, or run browser/UI/E2E tests. Not for browsing the public web or reading docs — that is claude-in-chrome.
-allowed-tools: Read, Glob, Grep, Write, Edit, Bash(playwright-cli:*), Bash(npx:*), Bash(npm:*), Bash(get-secret:*)
+description: Lái trình duyệt và viết/chạy E2E cho app Shopify bằng playwright-cli — Shopify Admin nhúng, storefront widget, auth state có sẵn trong `private/`, báo pass/fail kèm bằng chứng. Dùng skill này thay cho claude-in-chrome cho mọi thao tác trình duyệt trên app và store Shopify. Vietnamese triggers - mở trang, click, điền form, chụp màn hình, test giao diện, test trên trình duyệt, chạy E2E, kiểm tra storefront, kiểm tra Shopify Admin. Use when the user asks to open a page, click, fill a form, screenshot, or run browser/UI/E2E tests. Not for browsing the public web or reading docs — that is claude-in-chrome.
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(playwright-cli:*), Bash(npx:*), Bash(npm:*), Bash(get-keys:*)
 ---
 
 # Playwright cho app Shopify
@@ -22,7 +22,7 @@ chế độ headless. Shopify lúc có lúc không đưa traffic qua Cloudflare 
 `server: cloudflare` + `cf-ray`; lúc đi thẳng là `server: envoy`). Trong đợt đó UA `HeadlessChrome`
 nhận 403 `cf-mitigated: challenge`, UA `Chrome/<ver>` nhận 200 kể cả khi headless. Vì vậy config có
 `contextOptions.userAgent` = UA Chrome thường — **khi cập nhật `@playwright/cli` / Chrome for Testing lên version mới thì sửa số trong
-`~/.playwright/cli.config.json` và `cli.config.json` của skill này** (đang là 159). Kẹt "Just a
+`~/.playwright/cli.config.json` và `cli.config.json` của skill này** (đang là 160). Kẹt "Just a
 moment…" thì đọc header trước: `cf-mitigated: challenge` = lỗi UA, không phải hỏng phiên.
 
 Thử theo thứ tự này, dừng ở bước đầu tiên qua được:
@@ -42,7 +42,8 @@ Firefox headless từng là bước đầu (qua ở ba vai ngày 24/09/2026); t�
 **App nhúng chạy localhost** (`shopify app dev --use-localhost`): Chrome chặn admin.shopify.com gọi vào
 localhost (`net::ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS`). Cấp quyền cho đúng origin admin:
 `ctx.grantPermissions(['local-network-access'], { origin: 'https://admin.shopify.com' })`; config
-playwright-cli đã có `contextOptions.permissions: ['local-network-access']`.
+playwright-cli **không** còn `contextOptions.permissions` (bỏ 18/12/2026, anh thôi làm Shopify) — cần thì
+thêm lại `"permissions": ["local-network-access"]` vào `contextOptions`.
 
 Storefront không dính, cứ headless.
 
@@ -83,26 +84,44 @@ Không thấy thư mục trên nghĩa là **chưa cài CLI**, không phải mấ
 
 ## Phiên đăng nhập
 
-MyOwnBrain: 13/11/2026 chuyển từ một file `vault/auth.json` sang **profile theo tài khoản** — anh có
-nhiều tài khoản Shopify và cần chuyển qua lại.
+MyOwnBrain: 18/12/2026 anh chốt **không dùng `auth.json` nữa**. Config không còn `storageState`:
+session thường (không `--profile`) mở ra sạch, không cookie. Đăng nhập chỉ đi qua profile, theo ba nhánh:
 
-**Mỗi tài khoản Shopify một profile Chrome** ở `$BRAIN_ROOT/vault/profiles/<tk>/`, tên session trùng
-tên thư mục. Bảng tài khoản → store: `vault/profiles/README.md`. Chuyển tài khoản = mở session khác:
+**Mỗi tài khoản một profile Chrome** ở `$BRAIN_ROOT/.playwright/profiles/<tk>/`, tên session trùng tên
+thư mục. Bảng tài khoản: `.playwright/profiles/README.md`.
 
-    playwright-cli -s=<tk> open --profile=$BRAIN_ROOT/vault/profiles/<tk> <url>
-    playwright-cli -s=<tk> close
+1. **Test đơn luồng → dùng thẳng profile.**
 
-- Profile tự lưu cookie Shopify vừa xoay vòng, **không phải `state-save`**. Session admin nằm ở
-  cookie `_merchant_essential`, giá trị đổi và hạn được đẩy lùi sau mỗi lần dùng (đo 13/11/2026),
-  nên file state chụp lần trước cũ đi ngay sau phiên kế tiếp.
+       playwright-cli -s=<tk> open --profile=$BRAIN_ROOT/.playwright/profiles/<tk> <url>
+       playwright-cli -s=<tk> close
+
+2. **Profile chưa có, hoặc mở ra thấy trang login → mở `--headed` để anh đăng nhập tay.** Không tự
+   điền mật khẩu đăng nhập, không chờ đoán: báo anh, chờ anh xác nhận đã đăng nhập rồi mới `close`.
+   Profile mới thì thêm một dòng vào bảng trong `.playwright/profiles/README.md`.
+
+       playwright-cli -s=<tk> open --headed --profile=$BRAIN_ROOT/.playwright/profiles/<tk> <url-login>
+
+3. **Test đa luồng → lấy storageState từ profile ngay trước khi chạy, rồi nạp vào từng luồng.** Một
+   profile chỉ mở được ở một session, nên các luồng song song phải là session thường nạp cùng file state:
+
+       S=$BRAIN_ROOT/private/auth-<tk>.json
+       playwright-cli -s=<tk> open --profile=$BRAIN_ROOT/.playwright/profiles/<tk> <url>   # kiểm còn đăng nhập
+       playwright-cli -s=<tk> state-save "$S" && chmod 600 "$S" && jq -e . "$S" >/dev/null   # daemon ghi 644
+       jq '.cookies|length' "$S"                                                     # 0 = profile đã đăng xuất → nhánh 2
+       playwright-cli -s=<tk> close                                                  # nhả profile
+       playwright-cli -s=<tk>-1 open <url> && playwright-cli -s=<tk>-1 state-load "$S"   # luồng 1
+       playwright-cli -s=<tk>-2 open <url> && playwright-cli -s=<tk>-2 state-load "$S"   # luồng 2 …
+       # xong: đóng các session rồi rm -f "$S"
+
+   Bộ E2E `@playwright/test` chạy song song thì trỏ `use.storageState` vào cùng file đó. File nằm trong
+   `private/` (gitignore, path **tuyệt đối**), chỉ sống trong một lần chạy — xoá khi xong, lần sau xuất lại.
+
+- Profile tự lưu cookie vừa xoay vòng, còn file state thì không: Shopify Admin giữ phiên ở cookie
+  `_merchant_essential`, giá trị đổi và hạn được đẩy lùi sau mỗi lần dùng (đo 13/11/2026), nên file
+  state chụp lần trước cũ đi ngay sau phiên kế tiếp. Đó là lý do file state chỉ xuất ngay trước khi dùng.
 - Nhiều tài khoản mở cùng lúc được; **một profile chỉ một session** — session thứ hai báo
   `Browser is already in use`.
-- Tài khoản mới hoặc profile hết session: trang login kẹt Cloudflare ở headless → mở lại `--headed`,
-  để anh đăng nhập tay, rồi `close`. Thêm một dòng vào bảng trong `vault/profiles/README.md`.
-- Cần cùng một tài khoản ở nhiều session song song, hoặc chạy E2E: `state-save` từ session profile
-  ra `vault/auth-<tk>.json` **ngay trước khi dùng**, rồi mở session thường và `state-load` file đó.
-- Session thường (không `--profile`) vẫn tự nạp `vault/auth.json` qua `cli.config.json`. Profile
-  **không** nạp file này (đo: profile mới có 0 cookie).
+- Profile **không** nạp storageState từ config (đo: profile mới có 0 cookie).
 - Không dùng `--persistent`: cũng là profile nhưng thư mục nằm trong
   `~/Library/Caches/ms-playwright/daemon/…`, dễ bị dọn và khó tìm.
 - MyOwnBrain: 14/11/2026 — **đừng mở profile này bằng Chrome thường** (`open -na "Google Chrome"
@@ -111,14 +130,14 @@ tên thư mục. Bảng tài khoản → store: `vault/profiles/README.md`. Chuy
 
 **Hai loại mật khẩu, đừng gộp làm một.**
 
-Vault **không có** email/mật khẩu đăng nhập **Admin** — gặp trang login Admin thì để user đăng
+`private/keys.json` **không có** email/mật khẩu đăng nhập **Admin** — gặp trang login Admin thì để user đăng
 nhập tay trong session profile của tài khoản đó.
 
-Vault **có** mật khẩu **Password protection của storefront**, key `<nhóm>.storefront_password`
+`private/keys.json` **có** mật khẩu **Password protection của storefront**, key `<nhóm>.storefront_password`
 (nhóm nào ứng với store nào: skill `brain-secrets`). Gặp cổng này thì tự lấy và tự điền, không
 bắt user làm tay:
 
-    PW=$(get-secret shopify_booking.storefront_password) || exit 1
+    PW=$(get-keys shopify_booking.storefront_password) || exit 1
 
 Cổng này có **hai giao diện khác nhau tuỳ đường đi tới** — đã verify cả hai trên `truong-store-2`:
 
@@ -156,8 +175,8 @@ xếp chồng, `saveSession` không lưu state, `config-print` in kèm markdown)
 ## Viết test
 
 - Ưu tiên luồng **public/storefront** trước — admin nhúng cần OAuth, khó tự động hơn nhiều.
-  Cần đăng nhập admin thì dùng `storageState` trong vault — xuất từ profile của tài khoản ngay
-  trước khi chạy (§Phiên đăng nhập) — đừng viết bước login vào test.
+  Cần đăng nhập admin thì `use.storageState` = `private/auth-<tk>.json` xuất từ profile ngay trước
+  khi chạy, xoá khi xong (§Phiên đăng nhập, nhánh 3) — đừng viết bước login vào test.
   Với app booking: khách đặt lịch trên product page (chọn service → chọn ngày → chọn slot → điền
   form → submit → thấy xác nhận).
 - App nhúng nằm trong iframe, phải vào frame mới click được:

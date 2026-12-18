@@ -3,16 +3,16 @@
  * notify-slack.ts — Gửi tóm tắt audit vào self-DM Slack của CHỦ BRAIN bằng user token của chính họ.
  *
  * MyOwnBrain: bản chuẩn gửi vào DM của chủ brain (US59J9CRM) bằng key ở ~/Desktop/sources/ceo-brain.
- * Ở đây token và user id lấy từ vault qua `get-secret` (skill `secrets`), không đọc private/.
+ * Ở đây token và user id lấy qua `get-keys` (skill `secrets`), không đọc thẳng private/keys.json.
  *
  * Usage: bun notify-slack.ts "<text>"
  * Or:    echo "<text>" | bun notify-slack.ts -
  */
 
 function secret(key: string): string {
-  const r = Bun.spawnSync(["get-secret", key]);
+  const r = Bun.spawnSync(["get-keys", key]);
   const v = r.stdout.toString().trim();
-  if (r.exitCode !== 0 || !v) throw new Error(`[BLOCKED] chưa cấu hình ${key} (get-secret exit ${r.exitCode})`);
+  if (r.exitCode !== 0 || !v) throw new Error(`[BLOCKED] chưa cấu hình ${key} (get-keys exit ${r.exitCode})`);
   return v;
 }
 

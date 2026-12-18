@@ -1,20 +1,39 @@
 {
-  "_comment": "Example credentials file. Copy to keys.json and fill in real values. NEVER commit keys.json.",
-  "openai": {
-    "api_key": "sk-...",
-    "last_rotated": "2026-01-01"
-  },
-  "anthropic": {
-    "api_key": "sk-ant-...",
-    "last_rotated": "2026-01-01"
-  },
+  "_readme": [
+    "BAN MAU - nam trong git. KHONG dien token vao file nay.",
+    "Dung kho: xem private/README.md, chep thanh private/keys.json roi moi dien.",
+    "Doc bang: get-keys slack.personal_access_token",
+    "Liet ke key da dien: get-keys --list"
+  ],
   "slack": {
-    "bot_token": "xoxb-...",
-    "user_token": "xoxp-...",
-    "last_rotated": "2026-01-01"
+    "_hint": "api.slack.com/apps -> chon app -> OAuth & Permissions. user_id la ID Slack cua chinh minh (dang U0...).",
+    "bot_token": "",
+    "app_token": "",
+    "personal_access_token": "",
+    "user_id": ""
   },
   "google": {
-    "workspace_email": "you@example.com",
-    "service_account_file": "private/sa-default.json"
+    "_hint": "Google Cloud API key cho autoTranslateV2 (packages/functions/.env: GOOGLE_TRANSLATE_API_KEY). Console -> APIs & Services -> Credentials",
+    "translate_api_key": ""
+  },
+  "figma": {
+    "_hint": "figma.com -> Settings -> Security -> Personal access tokens. Header: X-Figma-Token",
+    "personal_access_token": ""
+  },
+  "other": {
+    "_hint": "Them key moi o day, hoac tao nhom moi cung cap voi 'other'"
+  },
+  "telegram": {
+    "bot_token": "",
+    "user_id": ""
+  },
+  "telegram_english": {
+    "_hint": "Bot English Coach, tao bang @BotFather; dung boi ~/Workspaces/english-coach",
+    "bot_token": ""
+  },
+  "datpmt": {
+    "_hint": "Tai khoan ca nhan english.datpmt.com - english-coach chi doc de, khong goi API cham (ton credit)",
+    "email": "",
+    "password": ""
   }
 }
