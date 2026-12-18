@@ -1,4 +1,3 @@
-- [Tra cứu Shopify: ba nguồn bắt buộc](tra-cuu-shopify-ba-nguon.md) — plugin trong máy + shopify.dev + community, không trả lời từ trí nhớ
 - [Tóm tắt bằng bảng sau mỗi response](tom-tat-bang-sau-moi-response.md) — kết mỗi câu trả lời bằng bảng trạng thái, tách rõ đo được với suy ra
 - [Hỏi quyết định bằng AskUserQuestion](hoi-quyet-dinh-bang-askuserquestion.md) — từng câu một, dựng thành cổng bấm được; mỗi câu 3–4 option thật
 - [Ưu tiên làm thẳng hơn gọi dàn vai](uu-tien-lam-thang-hon-goi-dan-vai.md) — bug nhỏ đã rõ gốc rễ thì tự làm, flow nhiều vai để dành cho schema/auth/nhiều shop
