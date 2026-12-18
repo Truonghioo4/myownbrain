@@ -81,8 +81,8 @@ mất token**. Cần `jq` (`brew install jq`). Lệnh dựng và cách chuyển 
 
 ### 4. Trình duyệt — tuỳ chọn, chỉ khi cần test UI
 
-Cài `@playwright/cli` (`npm i -g @playwright/cli`). `install.sh` tự dựng
-`~/.playwright/cli.config.json` từ `.claude/skills/brain-playwright/cli.config.json` **nếu chưa có** —
+Cài `@playwright/cli` (`npm i -g @playwright/cli`). `install.sh` cho
+`~/.playwright/cli.config.json` thành symlink tới bản gốc duy nhất `.playwright/cli.config.json` **nếu chưa có** —
 không ghi đè file đang dùng. Đăng nhập đi qua profile Chrome trong `.playwright/profiles/` (gitignore, không đi theo clone):
 máy mới mở profile `--headed` rồi đăng nhập tay. Bẫy:
 `.claude/skills/brain-playwright/references/auth-state.md`.

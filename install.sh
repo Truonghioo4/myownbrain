@@ -73,14 +73,16 @@ case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "  ⚠️  ~/.local/bin ch�
 # cho nó không hỏng gì nhưng mỗi lần chạy install.sh lại đẻ một diff giả trong `git status`.
 chmod +x "$SRC"/.claude/skills/brain-*/scripts/* "$SRC"/tools/*.sh "$SRC"/private/get-keys 2>/dev/null || true
 
-# 5. playwright-cli — config global, KHÔNG ghi đè file đang dùng.
-#    Đường dẫn trong config phải TUYỆT ĐỐI: CLI resolve theo cwd chứ không theo file config,
-#    ghi tương đối là chạy ở thư mục khác sẽ trỏ sai chỗ mà không báo lỗi.
+# 5. playwright-cli — config toàn cục là symlink tới bản gốc duy nhất $SRC/.playwright/cli.config.json
+#    (cũng là config project khi cwd là brain). KHÔNG ghi đè file thật máy đang dùng.
 mkdir -p "$HOME/.playwright/out"
-if [ ! -e "$HOME/.playwright/cli.config.json" ]; then
-  sed "s|__BRAIN_ROOT__|$SRC|g" "$SRC/.claude/skills/brain-playwright/cli.config.json" > "$HOME/.playwright/cli.config.json"
-  chmod 600 "$HOME/.playwright/cli.config.json"
-  echo "tạo ~/.playwright/cli.config.json"
+pw="$HOME/.playwright/cli.config.json"
+if [ -L "$pw" ] && [ "${pw:A}" = "$SRC/.playwright/cli.config.json" ]; then
+  echo "~/.playwright/cli.config.json đã trỏ vào brain"
+elif [ -e "$pw" ] || [ -L "$pw" ]; then
+  echo "  ⚠️  ~/.playwright/cli.config.json là file riêng của máy, không đụng. Muốn dùng bản của brain: ln -sfn $SRC_TILDE/.playwright/cli.config.json ~/.playwright/cli.config.json"
+else
+  ln -s "$SRC/.playwright/cli.config.json" "$pw"; echo "~/.playwright/cli.config.json -> $SRC/.playwright/cli.config.json"
 fi
 
 # 6. Auto-sync (tools/brain-sync.sh) KHÔNG tự cài: nó tự commit + push mọi thay đổi từ máy này mỗi giờ — chủ máy

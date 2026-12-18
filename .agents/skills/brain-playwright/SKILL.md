@@ -22,7 +22,7 @@ chế độ headless. Shopify lúc có lúc không đưa traffic qua Cloudflare 
 `server: cloudflare` + `cf-ray`; lúc đi thẳng là `server: envoy`). Trong đợt đó UA `HeadlessChrome`
 nhận 403 `cf-mitigated: challenge`, UA `Chrome/<ver>` nhận 200 kể cả khi headless. Vì vậy config có
 `contextOptions.userAgent` = UA Chrome thường — **khi cập nhật `@playwright/cli` / Chrome for Testing lên version mới thì sửa số trong
-`~/.playwright/cli.config.json` và `cli.config.json` của skill này** (đang là 160). Kẹt "Just a
+`$BRAIN_ROOT/.playwright/cli.config.json`** — bản gốc duy nhất, `~/.playwright/cli.config.json` là symlink tới nó (đang là 160). Kẹt "Just a
 moment…" thì đọc header trước: `cf-mitigated: challenge` = lỗi UA, không phải hỏng phiên.
 
 Thử theo thứ tự này, dừng ở bước đầu tiên qua được:
