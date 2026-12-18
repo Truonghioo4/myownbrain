@@ -10,7 +10,7 @@ R=${0:A:h:h}
 umask 077
 chmod 700 $R/private
 
-jq '{slack, gitlab, shopify_booking, shopify_course}
+jq '{slack, shopify_booking, shopify_course}
     | map_values(with_entries(select((.key | startswith("_") | not) and .value != "" and .value != null)))
     | .slack.user_token = .slack.personal_access_token
     | . + {_comment: "Sinh từ vault bằng tools/sync-private-keys.sh — đừng sửa tay, đừng commit."}' \

@@ -39,7 +39,7 @@ vị trí thật của chính nó, chịu được symlink và đổi tên thư 
 
 Mẫu dùng đúng:
 
-    TOKEN=$(get-secret gitlab.token) || { echo "[BLOCKED] chưa cấu hình gitlab.token"; exit 1; }
+    TOKEN=$(get-secret vercel.token) || { echo "[BLOCKED] chưa cấu hình vercel.token"; exit 1; }
 
 ## Bốn luật
 

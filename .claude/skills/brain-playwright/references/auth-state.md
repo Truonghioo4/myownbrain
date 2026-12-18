@@ -6,7 +6,7 @@ Mọi thứ nằm **global**, chạy từ bất kỳ cwd nào:
 |---|---|
 | `~/.playwright/cli.config.json` | CLI tự đọc (sau default, trước config project/env/flag). Chromium `channel: 'chrome-for-testing'` (Chrome for Testing) kèm cờ `--disable-blink-features=AutomationControlled`, `headless: true`, `storageState` đường dẫn **tuyệt đối**. `install.sh` của brain tạo từ `.claude/skills/brain-playwright/cli.config.json` nếu file chưa có — **không ghi đè** file đang dùng |
 | `$BRAIN_ROOT/vault/profiles/<tk>/` | **nguồn chính từ 13/11/2026**: profile Chrome của từng tài khoản Shopify, tự lưu cookie. Mở bằng `-s=<tk> open --profile=…`. Bảng tài khoản → store ở `README.md` cùng thư mục |
-| `$BRAIN_ROOT/vault/auth.json` | cho session thường (isolated) và vai chạy song song. **Bắt buộc phải tồn tại**: thiếu file thì mọi session thường báo `Error reading storage state` và không mở được. Từ 13/11/2026 xuất từ profile `truongnd1` (store truong-store-2) — chết thì làm mới: `-s=truongnd1 open --profile=…/truongnd1` → vào admin → `state-save $BRAIN_ROOT/vault/auth.json` → `close`. Nằm trong vault → `chmod 600`, bị `.gitignore` chặn, **không đi theo clone** |
+| `$BRAIN_ROOT/vault/auth.json` | cho session thường (isolated) và vai chạy song song. **Bắt buộc phải tồn tại**: thiếu file thì mọi session thường báo `Error reading storage state` và không mở được. Xuất từ một profile trong `vault/profiles/` — chết thì làm mới: `-s=<tk> open --profile=…/<tk>` → vào admin → `state-save $BRAIN_ROOT/vault/auth.json` → `close`. Nằm trong vault → `chmod 600`, bị `.gitignore` chặn, **không đi theo clone** |
 | `~/.playwright/out/` | snapshot, trace, video, `storage-state-*.json` mặc định |
 
 Secret (email, mật khẩu, token) **chỉ lấy qua `get-secret`**, xem skill `brain-secrets`. Không có
