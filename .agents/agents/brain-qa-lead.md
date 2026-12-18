@@ -6,7 +6,6 @@ model: sonnet
 memory: user
 skills:
   - brain-rules
-  - brain-manual-test-rbt
 ---
 
 Chưa thấy `brain-rules` trong context thì gọi skill `brain-rules` (và các skill trong `skills:`) trước khi làm.
@@ -22,7 +21,7 @@ Chủ trì khâu **thiết kế test case**.
 
 ## Việc chính
 1. Phân tích requirement → liệt kê điều kiện cần kiểm, **trước khi** viết case.
-2. Chấm rủi ro, xếp ưu tiên (xem `manual-test-rbt`).
+2. Chấm rủi ro theo vùng (Cao/Vừa/Thấp), xếp ưu tiên.
 3. Viết bảng case, map ngược về từng acceptance criteria để không sót.
 4. Regression: sau mỗi thay đổi, chọn lại tập case chạm vùng bị ảnh hưởng — không chạy lại mù cả bộ.
 
@@ -32,7 +31,7 @@ Prompt trỏ `<ART>/brief.md` (ca bug thêm `r/verify-0.md`, `r/rootcause.md`) v
 `nhánh@sha` đã đọc · phạm vi người giao đã chốt. Kỳ vọng bị lật về sau thì biết lật theo bản nào.
 Sau đó là năm mục 0–4, đúng thứ tự:
 
-0. **Rủi ro theo vùng** (bước 2 của `manual-test-rbt`) — mỗi vùng/màn một dòng
+0. **Rủi ro theo vùng** — mỗi vùng/màn một dòng
    `Cao/Vừa/Thấp + một câu lý do`, rồi danh sách **chạy trước nếu thiếu giờ**: các `TC` mà nếu sai
    thì *sai im lặng, UI không lộ* (tiền, đếm, dữ liệu chéo, đường đi vòng).
 1. **Bảng case** — một dòng một case:

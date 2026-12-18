@@ -109,7 +109,7 @@ Ghi chú cho người bảo trì — Claude Code bỏ khối comment này trư�
 - Gỡ hẳn `constitutional-gate` (hook và skill) và hook `flow-guard` (13/11/2026, anh chốt). Gate chưa
   từng gọi được verifier (không có key OpenAI, cố ý vì nó gửi nội dung lệnh ra ngoài): 22/22 lượt bắt
   rơi vào ASK, gần hết là xoá file nháp hay script sửa chuỗi bị bắt nhầm. Bản cũ còn trong git.
-- Gỡ hook `read-guard` khỏi `.claude/settings.json` (11/11/2026), skill vẫn giữ: Claude Code tự chặn
+- Gỡ hook `read-guard` khỏi `.claude/settings.json` (11/11/2026), xoá hẳn skill 18/12/2026: Claude Code tự chặn
   Edit/Write file chưa Read, còn read-guard chỉ tính Read nên chặn cả file vừa Write. Đo 14 ngày: 108
   lần chặn, 88 oan (file đã Write/Edit trong phiên), 20 trùng với runtime, 0 lần có ích riêng.
 
@@ -117,17 +117,14 @@ Ghi chú cho người bảo trì — Claude Code bỏ khối comment này trư�
 
 Bản gốc viết cho máy và tài khoản của chủ brain. Mỗi chỗ chỉnh có dòng `MyOwnBrain:` ngay tại file.
 
-- `audit-sessions`, `harness-retro` — quét transcript ở `~/.claude` **và** home từng profile Orca
-  (Codex cũng vậy); Slack chỉ gửi vào self-DM của anh, token lấy qua `get-keys`, **trình duyệt trước khi
-  gửi**; `harness-retro` bỏ phiên của `slack-bot-assistant` (bot chiếm ~85% số phiên).
-- `extract-wisdom` — commit bằng `/brain-commit`, không tự push.
-- `audit-skills` — mặc định quét cả `skills/` của brain, bỏ qua `private/`.
+- `harness-retro` — quét transcript ở `~/.claude` **và** home từng profile Orca (Codex cũng vậy);
+  không gửi Slack; bỏ phiên của `slack-bot-assistant` (bot chiếm ~85% số phiên).
 - `sync-brain`, `60-guides/sync-setup.md` — auto-sync 1 tiếng bằng `tools/brain-sync.sh` (LaunchAgent
   `com.truongnd1.brain-sync`), từ 04/11/2026. Khác prompt mẫu: 1 tiếng thay
   30 phút (anh chọn, vẫn dưới mốc 3 tiếng đã đo), nhánh master, giữ `.gitignore` của brain, conflict
   giữ cả hai bản thay `-X theirs`, file dính secret/sai khuôn giữ ở máy. Hệ quả: **mọi file không
   ignore lên GitHub trong vòng 1 tiếng** (remote là GitHub từ 14/12/2026) — push
   brain hết qua cổng.
-- `new-note`, `inbox-promote`, `50-learning/README.md` — điều Claude phải nhớ chuyển sang `/brain-memory`, không để trong sổ tay.
+- `inbox-promote`, `50-learning/README.md` — điều Claude phải nhớ chuyển sang `/brain-memory`, không để trong sổ tay.
 - `private/README.md`, `.env.example` — kho thật là `private/keys.json`, đọc bằng `get-keys` (gộp từ `vault/` 18/12/2026).
 -->

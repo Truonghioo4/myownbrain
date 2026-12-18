@@ -9,7 +9,7 @@
 #
 # Khuôn theo một prompt mẫu (04/11/2026), chỉnh cho brain này:
 # - Nhánh master. Không thêm ignore — .gitignore của brain đã quyết thứ gì lên git.
-# - Pattern secret lấy từ audit-sessions/scripts/scan-leaks.ts; `sk-` trần của prompt khớp cả "task-".
+# - Pattern secret chép từ scan-leaks.ts của skill audit-sessions (đã gỡ 18/12/2026); `sk-` trần của prompt khớp cả "task-".
 # - File dính secret, sai khuôn (`format.sh`) hay quá 20MB: giữ ở máy, commit phần còn lại. File giữ là nửa
 #   của cặp đổi tên → giữ cả cặp; chạm memory/ → giữ cả cụm memory/ (kèm nửa ngoài của cặp vượt biên).
 # - Phiên khác đang rebase/merge/stage dở: bỏ lượt, không abort hộ.

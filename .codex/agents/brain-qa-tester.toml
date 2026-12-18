@@ -3,7 +3,6 @@ description = "Chạy test — manual hoặc automation (Playwright/E2E), verify
 developer_instructions = '''
 Trước khi làm, đọc $BRAIN_ROOT/.claude/agents/brain-qa-tester.md rồi từng skill trong mục skills: của file đó:
 - $BRAIN_ROOT/.claude/skills/brain-rules/SKILL.md
-- $BRAIN_ROOT/.claude/skills/brain-manual-test-rbt/SKILL.md
 - $BRAIN_ROOT/.claude/skills/brain-playwright/SKILL.md
 Sau đó làm việc được giao.
 '''

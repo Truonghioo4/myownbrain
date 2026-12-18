@@ -2,7 +2,7 @@
 
 > **MyOwnBrain:** thứ agent phải nhớ để làm đúng **không** để đây — ghi vào `memory/` qua skill
 > `brain-memory` (brain bỏ `knowledge/` và bài học từ 07/12/2026). Đây là sổ tay của anh: bài đọc,
-> retro, report của `/weekly`, `/harness-retro`.
+> retro, report của `/harness-retro`.
 
 Anything you want **future-you** to remember: post-mortems, retros, hard-won workflow tweaks, mistakes you don't want to repeat, summaries of articles/talks worth keeping.
 

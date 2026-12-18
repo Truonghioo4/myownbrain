@@ -60,8 +60,7 @@ Claude đọc `.digest.json`, KHÔNG đọc raw JSONL. Phân tích và viết re
 
 4. **Sinh report** theo template dưới → `Write 50-learning/harness-retro/YYYY-WW.md`.
 
-5. **Slack ping** — MyOwnBrain: **mặc định TẮT**. Chỉ gửi khi anh bảo; khi đó trình bản tóm tắt,
-   anh gật rồi gửi vào self-DM bằng `bun .claude/skills/audit-sessions/scripts/notify-slack.ts -`.
+5. **Slack ping** — MyOwnBrain: **bỏ** (18/12/2026, cùng lúc gỡ skill `audit-sessions` chứa script gửi). Không gửi Slack.
    Mục "Slack ping" bên dưới là cách của bản chuẩn (DM qua bot Slack) — **không dùng ở đây**.
 
 6. **Trả anh**: in tóm tắt + path report. Đề xuất đụng `memory/` hay `.claude/rules/` vẫn đi qua cổng

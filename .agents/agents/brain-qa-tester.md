@@ -6,7 +6,6 @@ model: sonnet
 memory: user
 skills:
   - brain-rules
-  - brain-manual-test-rbt
   - brain-playwright
 ---
 

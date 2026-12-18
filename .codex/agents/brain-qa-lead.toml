@@ -3,6 +3,5 @@ description = "Thiết kế bộ test case đầy đủ (happy path, edge, error
 developer_instructions = '''
 Trước khi làm, đọc $BRAIN_ROOT/.claude/agents/brain-qa-lead.md rồi từng skill trong mục skills: của file đó:
 - $BRAIN_ROOT/.claude/skills/brain-rules/SKILL.md
-- $BRAIN_ROOT/.claude/skills/brain-manual-test-rbt/SKILL.md
 Sau đó làm việc được giao.
 '''

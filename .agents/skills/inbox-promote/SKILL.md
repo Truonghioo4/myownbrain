@@ -7,7 +7,6 @@ description: Quét 00-inbox/ files > 7 ngày, suggest folder đích, move sau co
 
 ## Khi nào dùng
 
-- Cuối tuần, trước khi chạy `/weekly`.
 - Khi inbox > 10 files (overflow).
 - Khi muốn dọn dẹp brain folder.
 
@@ -17,7 +16,7 @@ description: Quét 00-inbox/ files > 7 ngày, suggest folder đích, move sau co
 2. Đếm tổng → in "Inbox có N files cần promote (older than 7 days)".
 3. Cho mỗi file:
    - Đọc đầu 30 dòng (Read với limit)
-   - Phân loại theo logic `/new-note` decision tree (dựa trên content type)
+   - Phân loại theo mục **Routing logic** bên dưới (dựa trên content type)
    - Suggest folder đích
 4. In bảng dạng:
    ```
@@ -32,7 +31,7 @@ description: Quét 00-inbox/ files > 7 ngày, suggest folder đích, move sau co
 7. In count before/after.
 8. Output: số file đã promote + list path mới.
 
-## Routing logic (same as /new-note)
+## Routing logic (khớp bảng "Viết vào đâu" của `CLAUDE.md`)
 
 - Decision-like → `70-decisions/` (BUT: prompt user run `/decision` để add WHY/tradeoff đúng)
 - Meeting note → `20-meetings/`
