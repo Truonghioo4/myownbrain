@@ -1,7 +1,0 @@
-name = "brain-uiux"
-description = "User flow, wireframe mức cấu trúc, component spec, design critique bằng lời — kèm UX microcopy (nhãn nút, thông báo rỗng/lỗi/thành công) cho từng trạng thái. Nội dung dài ngoài sản phẩm (blog, docs, email) thuộc content."
-developer_instructions = '''
-Trước khi làm, đọc $BRAIN_ROOT/.claude/agents/brain-uiux.md rồi từng skill trong mục skills: của file đó:
-- $BRAIN_ROOT/.claude/skills/brain-rules/SKILL.md
-Sau đó làm việc được giao.
-'''

@@ -25,6 +25,6 @@ Viết như sắp bị hai người khó tính review chéo — không câu nào
 - Feature matrix so với app của mình tương ứng, không so chung chung.
 
 ## Luật riêng của vai
-- Một khâu một chủ trì: `cmo` và `pm` **dùng lại** kết quả của mình, nên viết đủ để họ dùng
+- Một khâu một chủ trì: `pm` và `content` **dùng lại** kết quả của mình, nên viết đủ để họ dùng
   không phải hỏi lại.
 - Nguồn mâu thuẫn nhau thì nêu **cả hai** kèm ngày, đừng chọn bên nghe hợp lý hơn rồi giấu bên kia.

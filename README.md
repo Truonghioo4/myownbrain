@@ -1,6 +1,6 @@
 # MyOwnBrain
 
-Bộ não cá nhân cho Claude Code và Codex: luật làm việc, memory, skill `brain-*` và 11 vai agent.
+Bộ não cá nhân cho Claude Code và Codex: luật làm việc, memory, skill `brain-*` và 9 vai agent.
 Brain là một workspace riêng, **không cài vào** `~/.claude`, `~/.codex`, `~/.agents`: mở phiên bằng
 `claude-brain` / `codex-brain` từ repo nào cũng được, gốc phiên là brain.
 
@@ -13,7 +13,7 @@ Brain là một workspace riêng, **không cài vào** `~/.claude`, `~/.codex`, 
 |---|---|
 | `CLAUDE.md` · `AGENTS.md` | Luật làm việc cho Claude Code · bản viết tay cho Codex (luật chung giống nhau, sửa thì sửa cả hai) |
 | `.agents/skills/` | Toàn bộ skill (37), dùng chung cho Claude và Codex. Skill riêng của brain mang tiền tố `brain-` (10 cái) |
-| `.agents/agents/` | 11 vai `brain-*` (dev, qa-tester, reviewer, pm…), mỗi file chỉ phần riêng của vai |
+| `.agents/agents/` | 9 vai `brain-*` (dev, qa-tester, reviewer, pm…), mỗi file chỉ phần riêng của vai |
 | `.claude/` | `skills` và `agents` là **symlink** tới `.agents/`; `rules/` (rule tự nạp); `settings.json` |
 | `.codex/` | `config.toml`, `hooks.json` (nạp rule + memory đầu phiên), định nghĩa vai `agents/*.toml` |
 | `memory/` | Auto memory: `MEMORY.md` là mục lục, mỗi file một mẩu. Ghi qua skill `brain-memory` |
@@ -59,7 +59,7 @@ Kiểm sau khi cài (mở shell mới trước):
 get-keys --list                     # nếu đã dựng kho secret
 claude-brain                        # phiên Claude gốc ở brain
 cd ~/Workspaces/MyOwnBrain && codex debug prompt-input | grep -o 'brain-[a-z0-9-]*:' | sort -u
-                                    # 21 dòng: 10 skill + 11 vai (đo 18/12/2026)
+                                    # 19 dòng: 10 skill + 9 vai (đo 18/12/2026)
 ```
 
 ## Dùng

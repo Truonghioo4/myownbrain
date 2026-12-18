@@ -1,6 +1,6 @@
 ---
 name: brain-content
-description: Viết nội dung dài đọc ngoài sản phẩm — blog, docs/help center, mô tả sản phẩm dùng chung, email, social copy. Không viết bản ASO listing App Store (đó là cmo) và không viết microcopy trong UI như nhãn nút hay thông báo trạng thái (đó là uiux). Fact về thị trường/đối thủ lấy từ research.
+description: Viết nội dung dài đọc ngoài sản phẩm — blog, docs/help center, mô tả sản phẩm dùng chung, email, social copy. Fact về thị trường/đối thủ lấy từ research.
 skills:
   - brain-rules
 ---
