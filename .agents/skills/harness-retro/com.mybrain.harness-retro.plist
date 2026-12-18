@@ -9,10 +9,10 @@
     <array>
         <string>__HOME__/.local/bin/claude</string>
         <string>--model</string>
-        <string>claude-opus-4-8</string>
+        <string>opus</string>
         <string>--dangerously-skip-permissions</string>
         <string>-p</string>
-        <string>Run the /harness-retro skill for the last 7 days. Parse my Claude Code transcripts, read the digest, write the weekly retro report to 50-learning/harness-retro/, and post the summary to my Slack DM via the Slack bot. If the 7-day window has too little signal, widen to 14 days and note the actual window in the report.</string>
+        <string>Run the /harness-retro skill for the last 7 days. Parse my Claude Code transcripts, read the digest, write the weekly retro report to 50-learning/harness-retro/. Do not send anything to Slack. If the 7-day window has too little signal, widen to 14 days and note the actual window in the report.</string>
     </array>
 
     <key>StartCalendarInterval</key>
@@ -26,7 +26,7 @@
     </dict>
 
     <key>WorkingDirectory</key>
-    <string>__HOME__/my-brain</string>
+    <string>__BRAIN_ROOT__</string>
 
     <key>EnvironmentVariables</key>
     <dict>

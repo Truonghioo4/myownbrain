@@ -12,9 +12,7 @@
  *
  * ── CONFIG ──────────────────────────────────────────────────────────────────────
  * Everything tunable lives in the CONFIG block right below. v1 is single-developer
- * (chủ brain). LATER this will be parameterized per-developer (point projectsRoot at each
- * dev's ~/.claude/projects) and eventually rolled up company-wide — but do NOT build
- * multi-user infra now; one obvious config block is the whole story for v1.
+ * (chủ brain). Do NOT build multi-user infra; one obvious config block is the whole story.
  *
  * Usage:
  *   bun parse-transcripts.ts                     # last 7d, all project dirs, default out
@@ -64,7 +62,7 @@ const CONFIG = {
 };
 // ────────────────────────────────────────────────────────────────────────────────
 
-// ── arg parsing (same lightweight style as emerge.ts) ───────────────────────────
+// ── arg parsing (lightweight, no deps) ───────────────────────────
 const args = process.argv.slice(2);
 function flag(name: string): string | true | undefined {
   const i = args.indexOf(`--${name}`);

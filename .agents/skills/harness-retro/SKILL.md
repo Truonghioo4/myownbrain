@@ -5,11 +5,11 @@ description: Weekly self-improvement loop — đọc transcript Claude Code sess
 
 # harness-retro — The system improving itself
 
-Layer 4 của [the-loop](../../../30-projects/the-loop/BRIEF.md): *"Your agent reviews its own session logs on a schedule, finds where you struggled, asks what skill or MCP would have made this 10x faster, and builds it. Treat every session as gold."*
+*"Your agent reviews its own session logs on a schedule, finds where you struggled, asks what skill or MCP would have made this 10x faster, and builds it."*
 
-Đây là vòng lặp tự cải tiến harness. Mỗi tuần nó đọc lại chính các session Claude Code của chủ brain, tìm friction, và đề xuất fix. Đối tượng tối ưu **không phải** output công việc — mà là *cái harness chủ brain dùng để chạy cả công ty*.
+Đây là vòng lặp tự cải tiến harness. Mỗi tuần nó đọc lại chính các session Claude Code của chủ brain, tìm friction, và đề xuất fix. Đối tượng tối ưu **không phải** output công việc — mà là *cái harness chủ brain dùng hằng ngày*.
 
-## Kiến trúc 2 phase (giống emerge / slack-digest)
+## Kiến trúc 2 phase
 
 Raw JSONL quá noisy + quá to để AI đọc trực tiếp (file lên tới 2MB+). Nên:
 
@@ -60,11 +60,10 @@ Claude đọc `.digest.json`, KHÔNG đọc raw JSONL. Phân tích và viết re
 
 4. **Sinh report** theo template dưới → `Write 50-learning/harness-retro/YYYY-WW.md`.
 
-5. **Slack ping** — MyOwnBrain: **bỏ** (18/12/2026, cùng lúc gỡ skill `audit-sessions` chứa script gửi). Không gửi Slack.
-   Mục "Slack ping" bên dưới là cách của bản chuẩn (DM qua bot Slack) — **không dùng ở đây**.
+5. **Không gửi Slack** (MyOwnBrain: bỏ 18/12/2026) — report nằm trong `50-learning/harness-retro/`.
 
 6. **Trả anh**: in tóm tắt + path report. Đề xuất đụng `memory/` hay `.claude/rules/` vẫn đi qua cổng
-   `[CHỜ DUYỆT]` của skill `memory` — retro chỉ đề xuất, không tự ghi.
+   `[CHỜ DUYỆT]` của skill `brain-memory` — retro chỉ đề xuất, không tự ghi.
 
 ## Report template
 
@@ -101,49 +100,10 @@ Claude đọc `.digest.json`, KHÔNG đọc raw JSONL. Phân tích và viết re
 {1 đoạn: tuần này harness học được gì, fix nào nên làm trước, vì sao nó compound.}
 ```
 
-## Slack ping
-
-> **MyOwnBrain: không dùng mục này** — giữ lại làm tham chiếu bản chuẩn. Gửi thì theo bước 5 ở trên.
-
-Mặc định **ON** (tắt bằng cách bỏ qua bước này khi chủ brain yêu cầu "no slack"). Gửi qua bot Slack — dùng curl/fetch, KHÔNG dùng MCP slack tools (theo CLAUDE.md):
-
-```bash
-BOT_TOKEN=$(jq -r '.slack_bot.bot_token' private/ag_keys.json)
-# DM chủ brain ↔ bot Slack, hard-coded (verified 2026-06-15: bot_token chat:write posts OK; id đổi nếu reinstall bot)
-DM_CHANNEL="D0B891RD22U"
-curl -s -X POST "https://slack.com/api/chat.postMessage" \
-  -H "Authorization: Bearer $BOT_TOKEN" \
-  -H "Content-type: application/json; charset=utf-8" \
-  -d "$(jq -n --arg ch "$DM_CHANNEL" --arg text "$SUMMARY" '{channel:$ch, text:$text}')"
-```
-
-Nếu cần lookup lại chủ brain by email (phòng khi DM channel đổi): `https://slack.com/api/users.lookupByEmail?email=<email-chủ-brain>` → lấy `user.id` → `conversations.open` `{"users":"<ID>"}` → lấy `channel.id`.
-
-**Degrade gracefully:** nếu `private/ag_keys.json` không tồn tại hoặc thiếu `slack_bot.bot_token` → SKIP gửi, in cảnh báo "Slack creds missing, report saved locally only". KHÔNG fail cả skill.
-
-Slack message format (mrkdwn — `*bold*`, số `1.` không `•`, không `##`, không emoji):
-```
-*HARNESS RETRO — {YYYY-WW}*
-
-{X} sessions · {Y} có friction · {Z} lỗi tool
-
-*TOP FRICTION*
-1. {friction 1} — ~{phút} mất
-2. {friction 2}
-3. {friction 3}
-
-*ĐỀ XUẤT*
-1. {proposal 1 — 1 dòng}
-2. {proposal 2}
-
-Report: 50-learning/harness-retro/{YYYY-WW}.md
-```
-
 ## Dependencies
 
 - Bun (`bun` — resolve qua `tools/bun-run.sh`)
 - `~/.claude/projects/*/*.jsonl` — Claude Code transcripts (auto, không cần setup)
-- `private/ag_keys.json` key `slack_bot.bot_token` (chỉ cho Slack ping — optional)
 - Output dir `50-learning/harness-retro/` (tự tạo)
 
 ## CLI flags (parse-transcripts.ts)
@@ -157,11 +117,11 @@ Report: 50-learning/harness-retro/{YYYY-WW}.md
 
 Plist: `.claude/skills/harness-retro/com.mybrain.harness-retro.plist` — chạy Chủ nhật 18:00.
 
-> Plist này gọi `claude` CLI headless để chạy cả pipeline (parse → analyze → write → slack). **KHÔNG tự load** — chủ brain tự cài khi sẵn sàng:
+> Plist này gọi `claude` CLI headless để chạy cả pipeline (parse → analyze → write). **KHÔNG tự load** — chủ brain tự cài khi sẵn sàng:
 
 ```bash
 # 1. Copy plist vào LaunchAgents
-sed "s|__HOME__|$HOME|g" $HOME/my-brain/.claude/skills/harness-retro/com.mybrain.harness-retro.plist > ~/Library/LaunchAgents/com.mybrain.harness-retro.plist
+sed -e "s|__HOME__|$HOME|g" -e "s|__BRAIN_ROOT__|$BRAIN_ROOT|g" "$BRAIN_ROOT/.agents/skills/harness-retro/com.mybrain.harness-retro.plist" > ~/Library/LaunchAgents/com.mybrain.harness-retro.plist
 
 # 2. Load
 launchctl load ~/Library/LaunchAgents/com.mybrain.harness-retro.plist
@@ -182,15 +142,10 @@ Khi chạy cả khi máy off → đăng ký qua `/schedule` (remote trigger) tha
 
 ## Rules
 
-- Tiếng Việt có dấu đầy đủ trong report + Slack.
-- KHÔNG emoji trong report/Slack.
+- Tiếng Việt có dấu đầy đủ trong report.
+- KHÔNG emoji trong report.
 - Mỗi friction point + proposal phải tie về data thật trong digest (quote / count), không bịa.
 - Đề xuất phải **actionable ngay** — skill spec đủ để build, CLAUDE.md edit là exact text, allowlist là dòng JSON copy-paste được.
 - Main agent KHÔNG đọc raw JSONL — chỉ đọc `.digest.json`. Giữ context sạch.
 - Tối đa 3 proposals/tuần — ưu tiên cái compound nhanh nhất, đừng liệt kê 10 thứ.
 - Model: cần Opus (reasoning để nối friction → đúng fix).
-
-## Roadmap (v1 → sau)
-
-v1 = single-developer (chủ brain), single machine. CONFIG nằm 1 chỗ đầu `parse-transcripts.ts`.
-Về sau: parameterize per-developer (trỏ `projectsRoot` vào `~/.claude/projects` của từng dev) → roll-up company-wide (tie vào 9ops). **KHÔNG build multi-user infra bây giờ.**
