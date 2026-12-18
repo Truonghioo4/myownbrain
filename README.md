@@ -1,179 +1,123 @@
 # MyOwnBrain
 
-Bộ não cá nhân cho Claude Code: luật làm việc, memory, 11 vai agent.
-Từ 10/11/2026 mọi thứ nằm trong `.claude/` cấp dự án (skill `brain-*`, vai `brain-*`, hook, rule),
-nạp trong phiên `claude-brain`/`codex-brain` mở từ bất kỳ repo nào — không cài plugin, không cài toàn cục. Nội dung
-(thân skill, thân agent) chỉ vào context khi được gọi bằng lệnh hoặc agent.
+Bộ não cá nhân cho Claude Code và Codex: luật làm việc, memory, skill `brain-*` và 11 vai agent.
+Brain là một workspace riêng, **không cài vào** `~/.claude`, `~/.codex`, `~/.agents`: mở phiên bằng
+`claude-brain` / `codex-brain` từ repo nào cũng được, gốc phiên là brain.
 
-Theo một chuẩn brain dùng chung: các file
-chuẩn (`CLAUDE.md`, `ABOUT-ME.md`, `ROLE-GUIDE.md`, `SKILLS.md`…) ở gốc repo là con trỏ về nội
-dung thật — bảng đối chiếu ở `CLAUDE.md`.
-
-## Cài lên một máy mới
-
-### 1. Clone và chạy `install.sh`
-
-    git clone https://github.com/Truonghioo4/myownbrain.git ~/Workspaces/MyOwnBrain
-    zsh ~/Workspaces/MyOwnBrain/install.sh
-
-Brain **không cài vào** `~/.claude`, `~/.codex`, `~/.agents` (theo chuẩn brain gốc: brain là
-workspace riêng; đổi ngày 2026-11-10, kế hoạch và số đo ở `tickets/MyOwnBrain/BRAIN-ONLY/plan.md` —
-chỉ có ở máy này). `install.sh` chỉ: thêm **một dòng** `source …/tools/brain-shell.zsh` vào
-`~/.zshrc`, tắt auto memory cho phiên trơn, dọn bản cài toàn cục cũ nếu còn, cập nhật phần sinh của `AGENTS.md`.
-
-**Nhiều máy:** clone ở đường dẫn nào, dưới user nào cũng được. `install.sh` ghi đường dẫn memory thật của
-máy đó vào `.claude/settings.local.json` (gitignore), vì `autoMemoryDirectory` không nhận đường dẫn tương đối
-— không có file này thì phiên lặng lẽ ghi memory ra ngoài brain. Dời chỗ clone thì chạy lại `install.sh`.
-**Auto-sync bật riêng từng máy:** `bash tools/brain-sync.sh install`. Chưa bật thì commit ở máy đó nằm lại local.
-
-### 2. Dùng: `claude-brain` và `codex-brain`
-
-Đứng ở repo nào cũng gõ `claude-brain` (Claude Code) hoặc `codex-brain` (Codex). Phiên mở với **gốc ở brain** —
-`CLAUDE.md`/`AGENTS.md`, `.claude/`, skill `brain-*`, 11 vai, hook, memory của brain đều có — còn
-repo đang đứng được thêm bằng `--add-dir`. Với Claude Code, hướng dẫn và rule `paths:` của repo đó
-do brain bơm vào. Với Codex, rule brain nằm trong `AGENTS.md` của brain; hướng dẫn riêng của repo
-đích không tự nạp khi repo đó là thư mục phụ.
-
-- Gõ `claude` / `codex` trơn là phiên **sạch**, không có gì của brain. Agent Orca mở bằng nút
-  "new agent" cũng là phiên trơn — cần brain thì gõ `claude-brain`/`codex-brain` trong terminal của worktree.
-- Mở lại phiên cũ: `claude-brain --resume` — phiên lưu dưới project của brain, không phải của repo đích.
-- **Đánh đổi đã chốt (10/11/2026):** phiên gốc ở brain **không nạp** cấu hình cấp dự án của repo đích
-  — `.claude/settings*.json` (hook guard, quyền), `.mcp.json`, `.claude/agents|commands|skills`,
-  `.codex/` — vì cả hai nền chỉ đọc chúng ở gốc phiên; ngược lại luật của brain (hook,
-  quyền) áp lên việc ở repo đích. `claude-brain`/`codex-brain` in cảnh báo liệt kê những thứ bị bỏ; việc cần
-  guard/MCP/agent của repo (vd subscriptions có `guard-git`) thì mở `claude`/`codex` trơn trong repo đó.
-
-Kiểm bằng `codex debug prompt-input` ở brain — lệnh này render đúng prompt Codex nhìn thấy mà **không gọi
-model** (không chạy hook, nên rule và memory nạp qua hook không hiện ở đây).
-
-Không còn plugin nên không còn namespace: skill và vai mang **tiền tố** `brain-` trong tên
-(`/brain-commit`, vai `brain-dev`; Codex `$brain-commit`) — tránh đụng lệnh có sẵn `/doctor`,
-`/memory` và skill cá nhân cùng tên. Skill và vai nằm thật ở `.agents/skills/`, `.agents/agents/`
-(từ 18/12/2026); `.claude/skills`, `.claude/agents` là symlink trỏ về đó — Claude và Codex dùng chung một bản.
-
-**Codex khác Claude Code ở năm chỗ** — giới hạn nền tảng, không phải lỗi cài. Codex đọc `AGENTS.md`
-viết tay riêng cho nó (luật chung chép giống hệt `CLAUDE.md`, cộng cách đọc skill viết cho Claude);
-rule của brain (không khai `paths:`) nạp qua hook `SessionStart` cùng mục lục memory; trần nâng lên 64 KiB ở
-`.codex/config.toml`. Mục lục memory nạp bằng hook `SessionStart` (`.codex/hooks.json` → `tools/codex-memory-hook.sh`), cùng cách Orca nạp `MEMORY.md` cho bot. Rule có `paths:` chưa có đường nạp ở Codex.
-
-| Khác | Brain bù thế nào |
-|---|---|
-| 11 vai (`brain-dev`, `brain-qa-tester`, …) | Codex không định nghĩa vai bằng file, nhưng có `spawn_agent` (không tham số vai). `AGENTS.md` dặn: cần vai thì `spawn_agent` với message bảo đọc `.claude/agents/brain-<vai>.md` cùng skill trong `skills:` của nó |
-| `/brain-flow`, `/brain-fix` | **Chưa bù.** Hai quy trình này gọi vai qua tool `Agent` của Claude; chưa port sang `spawn_agent`. Từ 18/12/2026 Codex vẫn thấy hai skill này (anh chọn cho Codex thấy hết skill), nhưng gọi ở Codex thì bước giao vai chưa chạy đúng |
-| **`.claude/rules/`** | Hook `SessionStart` in rule không khai `paths:` vào đầu phiên. Rule có `paths:` chưa có đường nạp (brain hiện không còn rule nào như vậy) |
-| **Kênh `memory/`** | `autoMemoryDirectory` là cơ chế Claude Code. Hook `SessionStart` in `MEMORY.md` vào đầu mỗi phiên Codex mở trong brain; file topic Codex tự mở khi khớp. Memory native của Codex tắt hẳn. Ghi nguồn vẫn qua `$brain-memory`. `memory: user` của vai thì không sang |
-| `AskUserQuestion` | Codex có `request_user_input` nhưng **chỉ trong Plan mode**. Ngoài Plan mode, bảng quy đổi dặn in lựa chọn đánh số rồi dừng chờ — một chỗ phủ mọi skill, kể cả skill chưa tự viết nhánh dự phòng |
-
-### Memory cho Codex — hook `SessionStart`
-
-`.codex/hooks.json` của brain gọi `tools/codex-memory-hook.sh`, in rule không khai `paths:` và
-`memory/MEMORY.md` thành `additionalContext` mỗi lần mở phiên. Mỗi `CODEX_HOME` phải trust hook một lần: mở `codex-brain`, gõ
-`/hooks`, duyệt. Chưa trust thì Codex bỏ qua im lặng. Memory native của Codex (`[features] memories`)
-tắt ở `~/.codex/config.toml`; service xuất memory cũ gỡ 07/12/2026 (kẹt từ 16/11 vì chỉ nhận Codex 0.167).
-
-### 2. Dựng lại kho secret — bắt buộc nếu cần secret
-
-`.gitignore` chặn cả `private/` trừ ba file khuôn, nên **`private/keys.json` KHÔNG đi theo clone**. Máy
-mới thấy `get-keys: command not found`, hoặc mọi key trả rỗng — **đó là kho chưa dựng, không phải
-mất token**. Cần `jq` (`brew install jq`). Lệnh dựng và cách chuyển từ `vault/` cũ: `private/README.md`.
-
-`~/.local/bin` phải nằm trong `PATH`.
-
-### 4. Trình duyệt — tuỳ chọn, chỉ khi cần test UI
-
-Cài `@playwright/cli` (`npm i -g @playwright/cli`) rồi chạy `install.sh`: nó cho
-`~/.playwright/cli.config.json` thành symlink tới bản gốc duy nhất `.playwright/cli.config.json` (máy có config
-riêng thì **thay luôn, không sao lưu**) và cài Chrome for Testing đúng bản theo CLI. Đăng nhập đi qua profile Chrome trong `.playwright/profiles/` (gitignore, không đi theo clone):
-máy mới mở profile `--headed` rồi đăng nhập tay. Bẫy:
-`.claude/skills/brain-playwright/references/auth-state.md`.
-
-### Kiểm sau khi cài
-
-    get-keys --list                                 # nếu đã dựng kho secret
-    # rồi mở shell mới, gõ claude-brain
-
-Codex:
-
-    cd ~/Workspaces/MyOwnBrain && codex debug prompt-input | grep -o 'brain-[a-z0-9-]*:' | sort -u    # 21 dòng: 10 skill + 11 vai (đo 18/12/2026)
-
-## Dùng
-
-| Việc | Lệnh |
-|---|---|
-| Gọi một vai | Nhờ Claude bằng lời tự nhiên, nêu tên subagent dạng namespaced, vd. "Dùng subagent `brain-dev` để review file X" — Claude tự gọi Agent/Task tool với `subagent_type: "brain-dev"` |
-
-**Lưu ý dễ nhầm — hai chỗ namespace hoạt động khác nhau, không lẫn lộn:**
-- Field `skills:` trong frontmatter của một file agent (chỗ agent khai "tôi dùng chung luật
-  `rules`") — dùng **tên trần** (`rules`), không cần tiền tố `brain:`. Đây là dạng đã commit
-  trong cả 11 file `.agents/agents/brain-*.md`.
-- Gọi agent như subagent qua Task tool (`subagent_type`) — **bắt buộc dạng namespaced**
-  (`brain-dev`). Tên trần (`dev`) bị CLI từ chối thẳng với lỗi `Agent type 'dev' not found`.
-
-Hai quy tắc ngược nhau này đã verify bằng behavioral probe thật (không chỉ đọc tài liệu), lặp
-lại trên nhiều agent khác nhau, không phải một lần ăn may.
-
-**Cách gõ trong chat đã verify** (không phải suy đoán): `claude -p "@brain-dev hãy trích nguyên
-văn ..."` — kết quả **0 lời gọi Agent/Task tool**, Claude tự đọc file bằng Bash/Read thay vì nạp
-vai (`@` là mention file/thư mục của CLI, không phải cú pháp gọi agent). Ngược lại,
-`claude -p "Dùng subagent brain-dev, hỏi nó trích nguyên văn ..."` (và bản tiếng Anh "Use the
-brain dev subagent to ...") đều tạo đúng một lời gọi `Agent {"subagent_type": "brain-dev", ...}`
-và vai trả lời đúng câu chỉ có trong thân file `.claude/agents/brain-dev.md`.
+> Repo này là **GitHub public** (`Truonghioo4/myownbrain`). File nào không bị `.gitignore` chặn coi như đã
+> công khai — secret chỉ để trong `private/` (xem `private/README.md`).
 
 ## Cấu trúc
 
-| Thư mục | Nội dung |
+| Đường dẫn | Nội dung |
 |---|---|
-| `.agents/skills/brain-*` | 10 skill (cạnh các skill chuẩn, không tiền tố; `.claude/skills` là symlink tới `.agents/skills`). `rules` là nguồn chân lý duy nhất cho luật chung, 11 agent nạp qua `skills:`. `flow`, `fix`, `commit` là lệnh gõ tay (`/brain-flow` cho feature, `/brain-fix` cho bug, `/brain-commit` để commit); còn lại Claude tự gọi khi việc liên quan. `flow` (`inventory.sh` — máy đếm diff trước bước verify) và `video` là hai skill có `scripts/` chạy thật |
-| `.agents/agents/brain-*.md` | 11 vai, mỗi file chỉ phần riêng (`.claude/agents` là symlink tới đây) |
-| `.claude/rules/` | Rule tự nạp ở phiên `claude-brain` — không cần gõ lệnh. Không khai `paths:` thì nạp ở **mọi phiên**; khai thì nạp khi chạm file khớp glob — file của repo đích (ngoài gốc phiên) không tự nạp, phải mở rule tay |
-| `memory/` | Auto memory của Claude Code, trỏ vào đây bằng `autoMemoryDirectory` trong `.claude/settings.json` của brain để đi theo git (phiên trơn tắt auto memory). Bốn loại `user` `feedback` `project` `reference`; skill `memory` giữ luật ghi, `.claude/rules/memory-protocol.md` giữ bảng định tuyến |
-| `private/` | Kho secret `keys.json` — **bị `.gitignore` chặn, không đi theo clone**. Chỉ `README.md`, `get-keys`, `keys.example.json` (khuôn rỗng) có trong git |
-| `install.sh` | Thêm dòng `source tools/brain-shell.zsh` (`claude-brain`/`codex-brain`) vào `~/.zshrc`, tắt auto memory cho phiên trơn, dọn bản cài toàn cục cũ (chỉ thứ trỏ vào repo này) |
+| `CLAUDE.md` · `AGENTS.md` | Luật làm việc cho Claude Code · bản viết tay cho Codex (luật chung giống nhau, sửa thì sửa cả hai) |
+| `.agents/skills/` | Toàn bộ skill (37), dùng chung cho Claude và Codex. Skill riêng của brain mang tiền tố `brain-` (10 cái) |
+| `.agents/agents/` | 11 vai `brain-*` (dev, qa-tester, reviewer, pm…), mỗi file chỉ phần riêng của vai |
+| `.claude/` | `skills` và `agents` là **symlink** tới `.agents/`; `rules/` (rule tự nạp); `settings.json` |
+| `.codex/` | `config.toml`, `hooks.json` (nạp rule + memory đầu phiên), định nghĩa vai `agents/*.toml` |
+| `memory/` | Auto memory: `MEMORY.md` là mục lục, mỗi file một mẩu. Ghi qua skill `brain-memory` |
+| `private/` | Kho secret `keys.json` + script `get-keys`. **Gitignore**, chỉ track khuôn và script |
+| `.playwright/` | `cli.config.json` — config `playwright-cli` duy nhất; `profiles/` — profile Chrome (gitignore) |
+| `tools/` | Script vận hành: `brain-shell.zsh`, `brain-sync.sh`, hook Codex, định dạng memory… (`tools/README.md`) |
+| `00-inbox/` … `90-reference/` | Sổ tay của chủ brain (inbox, to-do, daily, họp, project, bài học, hướng dẫn, quyết định, người) |
+| `ABOUT-ME.md` · `ROLE-GUIDE.md` · `SKILLS.md` | Con trỏ theo chuẩn brain gốc — trỏ về nội dung thật, không chép lại |
 
-## Rule tự nạp (`.claude/rules/`) và memory (`memory/`)
+## Cài lên máy mới
 
-Hai kênh này **tự chạy**, không phải gõ lệnh.
+Cần `git`, `zsh`, `jq` (`brew install jq`). Tuỳ chọn, chỉ khi test UI: Node + `npm i -g @playwright/cli`.
 
-**`.claude/rules/`** — mỗi file khai `paths:` là một glob. Claude đọc file khớp glob thì rule tự vào
-context; không chạm thì tốn 0 token. File **không khai `paths:`** thì nạp ở **mọi phiên**, kể
-cả phiên không liên quan repo nào — `.claude/rules/memory-protocol.md` cố ý dùng chế độ này để cổng
-duyệt luôn có mặt, đổi lại là có mặt ở mọi phiên chứ không phải 0 token. Dùng cho **ràng buộc**
-("dùng `ctx.req.body`"), còn **quy trình** thì vẫn thuộc về `skills/`.
+```bash
+git clone https://github.com/Truonghioo4/myownbrain.git ~/Workspaces/MyOwnBrain
+zsh ~/Workspaces/MyOwnBrain/install.sh
+```
 
-Ba điều đã verify bằng hook `InstructionsLoaded` (không phải suy đoán):
+`install.sh` chạy lại bao nhiêu lần cũng được. Nó làm đúng sáu việc:
 
-| Kết quả đo | Hệ quả |
+1. Thêm **một dòng** `source …/tools/brain-shell.zsh` vào `~/.zshrc` → có lệnh `claude-brain`, `codex-brain`.
+2. Tắt auto memory cho phiên `claude` trơn; ghi đường dẫn memory tuyệt đối của máy này vào
+   `.claude/settings.local.json` (gitignore) — `autoMemoryDirectory` không nhận đường dẫn tương đối.
+3. Link `~/.local/bin/get-keys` → `private/get-keys`; nhắc nếu chưa có `private/keys.json`.
+4. `chmod +x` cho script của skill và `tools/`.
+5. Cho `~/.playwright/cli.config.json` thành symlink tới `.playwright/cli.config.json` (máy có config riêng
+   thì thay luôn, không sao lưu); có `playwright-cli` thì cài Chrome for Testing đúng bản.
+6. Nhắc nếu chưa bật auto-sync.
+
+Sau đó:
+
+- **Dựng kho secret** theo `private/README.md`. Clone về không có `keys.json` — `get-keys` trả rỗng là kho
+  chưa dựng, không phải mất token.
+- **Auto-sync** (tuỳ máy): `bash tools/brain-sync.sh install` — commit + push mỗi giờ. Chưa bật thì commit ở
+  máy đó nằm lại local.
+- **Đăng nhập trình duyệt** (nếu dùng Playwright): mở profile `--headed` rồi đăng nhập tay —
+  `.playwright/profiles/README.md`.
+- Clone ở đường dẫn khác hoặc dời chỗ clone thì chạy lại `install.sh`.
+
+Kiểm sau khi cài (mở shell mới trước):
+
+```bash
+get-keys --list                     # nếu đã dựng kho secret
+claude-brain                        # phiên Claude gốc ở brain
+cd ~/Workspaces/MyOwnBrain && codex debug prompt-input | grep -o 'brain-[a-z0-9-]*:' | sort -u
+                                    # 21 dòng: 10 skill + 11 vai (đo 18/12/2026)
+```
+
+## Dùng
+
+| Việc | Cách |
 |---|---|
-| `~/.claude/rules` là symlink vào repo này → **nạp bình thường** | Sync rule bằng git, `install.sh` lo phần link |
-| `paths:` **không nhận đường dẫn tuyệt đối** — chỉ tương đối | Không scope được theo repo, chỉ theo **tầng** (`packages/functions/**`). Các app cùng layout thì một rule phủ được hết |
-| Symlink rule vào `.claude/rules/` của **repo khác** → rule có `paths:` **không nạp** | Bị coi là external import. Đừng làm cách đó |
+| Mở phiên có brain | Đứng ở repo nào cũng gõ `claude-brain` hoặc `codex-brain`. Repo đang đứng được thêm bằng `--add-dir` |
+| Mở lại phiên cũ | `claude-brain --resume` — phiên lưu dưới project của brain, không phải của repo đích |
+| Phiên sạch | `claude` / `codex` trơn: không có gì của brain |
+| Gọi skill | Claude: `/brain-commit`. Codex: `$brain-commit`. Skill khác Claude tự gọi khi việc khớp mô tả |
+| Gọi vai | Nói rõ "dùng subagent `brain-dev` để …". Viết `@brain-dev` **không** gọi vai — `@` là mention file |
 
-Viết rule bằng **giọng quy ước**, đừng viết như dữ kiện ("mã bí mật là X") — Claude coi dữ kiện lạ
-xuất hiện giữa lượt là nội dung chèn đáng ngờ và sẽ từ chối dùng. Tránh brace `{a,b}` trong
-`paths:`: có ngân sách 1.000 pattern, vượt là khớp **0 file mà không báo lỗi**.
+**Đánh đổi đã chốt:** phiên gốc ở brain **không nạp** cấu hình cấp dự án của repo đích
+(`.claude/settings*.json`, hook, `.mcp.json`, `.claude/agents|commands|skills`, `.codex/`) vì cả hai nền chỉ
+đọc chúng ở gốc phiên. `claude-brain`/`codex-brain` in cảnh báo liệt kê thứ bị bỏ; việc cần guard, MCP hay
+agent riêng của repo thì mở `claude`/`codex` trơn trong repo đó. `CLAUDE.md` của repo đích thì vẫn nạp
+(`CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`).
 
-**`memory/`** — `autoMemoryDirectory` trong `~/.claude/settings.json` trỏ vào đây, nên auto memory
-nằm trong repo và đi theo `git push`. Hai điều phải biết:
+### Codex khác Claude Code
 
-- Đây là **một thư mục phẳng dùng chung cho mọi project**, không tách theo repo. Làm ở repo A
-  vẫn thấy ghi chú của repo B.
-- `MEMORY.md` chỉ là **mục lục**, trần **200 dòng / 25KB** dùng chung cả 16 project. Quá trần thì
-  phần dư **im lặng không được nạp**. Nội dung dài để ở topic file (không trần).
+Codex đọc `AGENTS.md` (viết tay), thấy skill qua `.agents/skills/`, và nạp rule + mục lục memory bằng hook
+`SessionStart` (`.codex/hooks.json` → `tools/codex-memory-hook.sh`). Mỗi `CODEX_HOME` phải trust hook một
+lần: mở `codex-brain`, gõ `/hooks`, duyệt — chưa trust thì Codex bỏ qua im lặng. Trần `AGENTS.md` nâng lên
+64 KiB trong `.codex/config.toml`.
 
-Memory đi lên GitHub cùng repo — **soát nội dung trước khi push**.
+| Khác | Brain bù thế nào |
+|---|---|
+| Vai `brain-*` | Codex có vai trong `.codex/agents/*.toml`; ngoài ra `spawn_agent` với message bảo đọc `.agents/agents/brain-<vai>.md` |
+| `/brain-flow`, `/brain-fix` | **Chưa bù.** Hai quy trình gọi vai qua tool `Agent` của Claude; Codex thấy skill nhưng bước giao vai chưa chạy đúng |
+| Rule có `paths:` | Chưa có đường nạp ở Codex (brain hiện không có rule nào như vậy) |
+| Memory | Hook in `MEMORY.md` vào đầu phiên; memory native của Codex tắt. Ghi vẫn qua `$brain-memory` |
+| `AskUserQuestion` | Codex chỉ có `request_user_input` trong Plan mode; ngoài đó skill in lựa chọn đánh số rồi dừng chờ |
+
+## Rule và memory
+
+Hai kênh tự chạy, không phải gõ lệnh. Thứ gì đi kênh nào: `.claude/rules/memory-protocol.md`.
+
+**`.claude/rules/`** — ràng buộc luôn phải tuân.
+
+- File không khai `paths:` nạp ở **mọi phiên** (`memory-protocol.md` cố ý vậy để cổng duyệt memory luôn có mặt).
+- File khai `paths:` chỉ nạp khi chạm file khớp glob. Glob **chỉ nhận đường dẫn tương đối** tính từ gốc phiên,
+  nên không khớp file của repo đích thêm bằng `--add-dir`.
+- Viết rule bằng giọng quy ước, không viết như dữ kiện lạ ("mã bí mật là X") — Claude coi đó là nội dung chèn
+  đáng ngờ. Tránh brace `{a,b}` trong `paths:`: vượt ngân sách pattern là khớp 0 file mà không báo lỗi.
+
+**`memory/`** — điều về chủ brain và việc đang dở.
+
+- Một thư mục phẳng dùng chung cho mọi repo mở qua `claude-brain`.
+- `MEMORY.md` chỉ là mục lục, trần **200 dòng / 25 KB** — quá trần thì phần dư im lặng không được nạp.
+- Ghi hay sửa memory phải qua cổng duyệt của skill `brain-memory`. Memory đi lên GitHub public cùng repo.
 
 ## Sửa nội dung
 
-Sửa file trong repo. Đã tự verify nhiều lần trong dự án này (không chỉ giả định): mọi **tiến
-trình CLI mới** — `claude plugin details`, `claude -p ...` — luôn đọc lại toàn bộ nội dung (cả
-`SKILL.md` lẫn `agents/`) từ đĩa mỗi lần gọi, không có cache/daemon giữ bản cũ. Bằng chứng này
-chỉ chứng minh cho tiến trình mới; **chưa verify** một phiên tương tác đang chạy sẵn (không mở
-tiến trình mới) có tự thấy nội dung `SKILL.md` mới khi gọi lại skill hay không. Đổi `agents/`
-hoặc `plugin.json` thì cần `/reload-plugins` hoặc mở phiên mới để chắc chắn phiên tương tác đang
-chạy thấy thay đổi.
+Sửa thẳng file trong repo. Mỗi tiến trình `claude`/`codex` mới đọc lại skill và vai từ đĩa; phiên tương tác
+đang chạy thì nên mở phiên mới để chắc chắn thấy thay đổi.
 
 ## Gỡ
 
-Xoá dòng `source …/tools/brain-shell.zsh` trong `~/.zshrc`. Phiên trơn không đụng brain nên không còn
-gì khác phải gỡ. Muốn phiên trơn có lại auto memory thì bỏ `"autoMemoryEnabled": false` trong
-`~/.claude/settings.json`.
+Xoá dòng `source …/tools/brain-shell.zsh` trong `~/.zshrc`. Muốn phiên trơn có lại auto memory thì bỏ
+`"autoMemoryEnabled": false` trong `~/.claude/settings.json`. Tuỳ chọn: xoá symlink `~/.local/bin/get-keys` và
+`~/.playwright/cli.config.json`.
