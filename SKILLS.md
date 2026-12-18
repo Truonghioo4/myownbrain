@@ -11,7 +11,6 @@ mở từ **mọi repo** (`tools/brain-shell.zsh`).
 | Nhóm | Skill | Dùng khi |
 |---|---|---|
 | Giữ brain | `memory` | Ghi điều về chủ brain hoặc việc dở (có cổng duyệt) |
-| | `doctor` | Soát sức khoẻ brain bằng máy |
 | | `rules` | Trước việc khó đảo ngược hoặc trước khi báo xong |
 | | `secrets` | Lấy token từ `vault/` |
 | | `commit` | Commit hai dòng, không chữ ký AI, hỏi trước khi push |
@@ -35,9 +34,10 @@ Thư mục `.claude/skills/`. Skill dự án, **chỉ có khi mở phiên trong 
 | Ghi nhanh | `meeting` · `decision` · `new-note` · `inbox-promote` | Họp · quyết định có WHY + tradeoff · note chưa biết để đâu · dọn `00-inbox/` |
 | Tri thức | `extract-wisdom` · `summarize-meeting` · `notes-to-doc` | Bài dài · transcript họp · gom note thành tài liệu |
 | Chia sẻ | `share-gist` | Đẩy snippet ra gist |
-| Vận hành | `git-pull` · `sync-brain` · `new-brain` | Vào repo · đồng bộ brain · dựng brain cho người khác |
+| Vận hành | `git-pull` · `sync-brain` | Vào repo · đồng bộ brain |
 | Product | `product-step1-brief-to-spec` → `product-step2-taskgraph` → `product-step3-code` · `product-e2e` | Brief → PRD/SRS/SPEC → task graph → code |
-| Soát | `audit-sessions` · `audit-skills` · `harness-retro` · `vault-gardener` | Lộ key/thói quen · skill hỏng · tự cải tiến hằng tuần · dọn sổ tay |
+| Soát | `audit-sessions` · `audit-skills` · `harness-retro` | Lộ key/thói quen · skill hỏng · tự cải tiến hằng tuần |
+| Thêm riêng | `orcabots-orchestrator` · `design-build` · `vercel-cli-with-tokens` · `gen-anki-card` | Giao ticket cho đội bot Orca · dựng/sửa màn trên OpenDesign · deploy Vercel bằng token · thẻ Anki Anh–Việt |
 | Hook (không gọi tay) | `read-guard` (đã gỡ khỏi settings, xem CLAUDE.md) | Bắt Read trước Edit |
 
 Skill `commit` của chuẩn **cố ý không chép** — dùng `/brain-commit` (lý do ở `CLAUDE.md`).

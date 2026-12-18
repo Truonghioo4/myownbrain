@@ -102,29 +102,9 @@ không ghi đè file đang dùng. `vault/auth.json` (phiên đăng nhập Shopif
 
 Codex:
 
-    cd ~/Workspaces/MyOwnBrain && codex debug prompt-input | grep -o 'brain-[a-z0-9-]*:' | sort -u    # 16 dòng
+    cd ~/Workspaces/MyOwnBrain && codex debug prompt-input | grep -o 'brain-[a-z0-9-]*:' | sort -u    # 19 dòng: 8 skill + 11 vai (đo 18/12/2026)
 
-Thiếu `flow` và `fix`: hai skill này cố ý không có link trong `.agents/skills/`. `design` thì có: từ 4/11/2026 nó tự làm trọn trong phiên, không gọi vai.
-
-## Gọi từ thư mục không liên quan repo
-
-Manifest (plugin, `description`) nạp được bất kể cwd — đã verify (`claude plugin details
-brain@skills-dir` từ `~/Downloads` vẫn hiện đủ `Skills (14)` *(số của lần probe cũ, nay là 18)*,
-`Agents (11)`). Nhưng bước `load`
-cần **liệt kê thư mục** (`knowledge/lessons/`) chứ không chỉ đọc một file — khi cwd nằm ngoài
-repo brain, probe thật (`claude -p` từ `~/Downloads`, không thêm quyền) cho thấy tool liệt kê
-thư mục (`Bash ls`, `find`) bị **chặn cứng**; các lệnh `Read` một file cụ thể vẫn chạy được bình
-thường. Trong phiên tương tác thật, CLI thường hỏi quyền thay vì chặn cứng — bấm "cho phép" một
-lần là qua; bước hỏi-quyền đó chưa tự verify bằng phiên tương tác thật, chỉ verify được nhánh
-non-interactive.
-
-Hai cách cấp quyền đọc thư mục repo từ nơi khác:
-- **Tạm, theo từng phiên**: thêm `--add-dir /đường/dẫn/tới/MyOwnBrain` khi mở `claude`. Không
-  đụng file cấu hình nào — nhất quán với mục *Cài* ở trên.
-- **Lâu dài**: thêm đường dẫn repo vào `permissions.additionalDirectories` trong `settings.json`
-  (user hoặc project). Cách này **có sửa `settings.json`** — khác với bước cài bằng symlink ở
-  trên (vốn không cần sửa `settings.json`); đây là một bước cấp quyền **tuỳ chọn thêm**, không
-  phải một phần bắt buộc để brain hoạt động.
+Thiếu `flow` và `fix`: hai skill này cố ý không có link trong `.agents/skills/`.
 
 ## Dùng
 
@@ -153,9 +133,9 @@ và vai trả lời đúng câu chỉ có trong thân file `.claude/agents/brain
 
 | Thư mục | Nội dung |
 |---|---|
-| `.claude/skills/brain-*` | 17 skill (cạnh các skill chuẩn, không tiền tố). `rules` là nguồn chân lý duy nhất cho luật chung, 11 agent nạp qua `skills:`. `flow`, `fix`, `commit` là lệnh gõ tay (`/brain-flow` cho feature, `/brain-fix` cho bug, `/brain-commit` để commit); còn lại Claude tự gọi khi việc liên quan. `run-shopify-app`, `flow` (`inventory.sh` — máy đếm diff trước bước verify) và `design` (`tokens.mjs` — sinh CSS token từ DESIGN.md) là ba skill có `scripts/` chạy thật — `run-shopify-app` và `playwright` gộp từ repo `agent-skills` ngày 11/09/2026, repo đó nghỉ hẳn |
+| `.claude/skills/brain-*` | 10 skill (cạnh các skill chuẩn, không tiền tố). `rules` là nguồn chân lý duy nhất cho luật chung, 11 agent nạp qua `skills:`. `flow`, `fix`, `commit` là lệnh gõ tay (`/brain-flow` cho feature, `/brain-fix` cho bug, `/brain-commit` để commit); còn lại Claude tự gọi khi việc liên quan. `flow` (`inventory.sh` — máy đếm diff trước bước verify) và `video` là hai skill có `scripts/` chạy thật |
 | `.claude/agents/brain-*.md` | 11 vai, mỗi file chỉ phần riêng |
-| `.claude/rules/` | Rule tự nạp ở phiên `claude-brain` qua symlink `.claude/rules -> ../rules` — không cần gõ lệnh. Không khai `paths:` thì nạp ở **mọi phiên**; khai thì nạp khi chạm file khớp glob — file của repo đích (ngoài gốc phiên) không tự nạp, phải mở rule tay |
+| `.claude/rules/` | Rule tự nạp ở phiên `claude-brain` — không cần gõ lệnh. Không khai `paths:` thì nạp ở **mọi phiên**; khai thì nạp khi chạm file khớp glob — file của repo đích (ngoài gốc phiên) không tự nạp, phải mở rule tay |
 | `memory/` | Auto memory của Claude Code, trỏ vào đây bằng `autoMemoryDirectory` trong `.claude/settings.json` của brain để đi theo git (phiên trơn tắt auto memory). Bốn loại `user` `feedback` `project` `reference`; skill `memory` giữ luật ghi, `.claude/rules/memory-protocol.md` giữ bảng định tuyến |
 | `vault/` | Kho secret — **bị `.gitignore` chặn, không thuộc repo, không đi theo clone** |
 | `vault-sample/` | Khuôn dựng lại `vault/` — script + đủ tên key, **không có giá trị**. Có trong git |
@@ -208,39 +188,3 @@ chạy thấy thay đổi.
 Xoá dòng `source …/tools/brain-shell.zsh` trong `~/.zshrc`. Phiên trơn không đụng brain nên không còn
 gì khác phải gỡ. Muốn phiên trơn có lại auto memory thì bỏ `"autoMemoryEnabled": false` trong
 `~/.claude/settings.json`.
-
-## Kết quả xác minh (2026-09-09, Claude Code 2.1.226)
-
-| Câu hỏi | Kết quả quan sát được |
-|---|---|
-| Tên lệnh thật | `/brain-load`, `/brain-lesson` — gọi thật qua `claude -p "/brain-load"`, CLI nhận diện và nạp đúng skill |
-| Cú pháp `skills:` dùng tên trần hay namespace | **Tên trần** (`rules`). Đã test cả hai dạng bằng behavioral probe (subagent tự trích nguyên văn câu luật) — cả tên trần và `brain-rules` đều nạp được, bản commit dùng tên trần theo đúng thiết kế |
-| Symlink + manifest có nạp không | Có. Từ `~/Downloads` (thư mục không liên quan repo), `claude plugin details brain@skills-dir` vẫn hiện đủ `brain 0.1.0`, `Skills (3)`, `Agents (11)` *(số của 09/09)*. Gọi thật `claude -p "/brain-load"` từ `~/Downloads` (kèm `--add-dir` trỏ vào repo, không dùng `--permission-mode bypassPermissions`) đọc đúng `knowledge/profile.md`, `.claude/skills/brain-rules/SKILL.md`, và dựng đúng mục lục 2 bài học |
-
-Ba câu hỏi mở ở mục 9 của tài liệu thiết kế — **cả ba đã trả lời được**, đúng các dòng trong
-bảng trên (tên lệnh thật, cú pháp `skills:`, symlink + manifest có nạp).
-
-## Dùng máy khác
-
-Clone repo, chạy lại lệnh symlink với đường dẫn mới. Không có gì phụ thuộc đường dẫn tuyệt đối
-trong nội dung `skills/`, `agents/`.
-
-**Trừ một thứ: `vault/` không đi theo repo.** `.gitignore` chặn cả thư mục, nên clone về là
-không có nó. Máy mới sẽ thấy `get-secret: command not found`, hoặc có lệnh mà mọi key trả rỗng —
-**đó là vault chưa dựng, không phải mất token**. Dựng lại từ khuôn `vault-sample/` — lệnh ở
-`vault-sample/README.md`.
-
-**Trình duyệt (tuỳ chọn, chỉ khi cần test UI).** `install.sh` lo phần này: nó dựng
-`~/.playwright/cli.config.json` từ `.claude/skills/brain-playwright/cli.config.json` (thay
-`__BRAIN_ROOT__` bằng đường dẫn thật) **nếu file chưa có** — không ghi đè bản đang dùng. Chỉ còn
-một việc tay:
-
-    npm i -g @playwright/cli
-
-Config để ngoài repo vì đường dẫn trong đó phải **tuyệt đối**: CLI resolve theo thư mục đang
-đứng chứ không theo file config, ghi tương đối là chạy ở chỗ khác sẽ trỏ sai mà **không báo lỗi**.
-`headless: false` là **bắt buộc** cho `admin.shopify.com` — Cloudflare chặn headless.
-
-Giữ **một** bản config duy nhất là file template trong `.claude/skills/brain-playwright/`; đừng chép giá
-trị config sang chỗ khác, các bản sao sẽ lệch nhau. Bẫy đầy đủ:
-`.claude/skills/brain-playwright/references/auth-state.md`.
