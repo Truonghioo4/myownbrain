@@ -1,4 +1,4 @@
-# AGENTS.md — Luật làm việc cho Codex
+# AGENTS.md — Luật làm việc cho Claude Code và Codex
 
 ## Bạn là ai
 
@@ -51,8 +51,8 @@ Câu ngắn, gạch đầu dòng hơn đoạn dài. Mở bằng sự kiện, đ�
 
 - Secret thật ở `private/keys.json` (gitignore), lấy bằng `get-keys` — skill `brain-secrets`.
 - Không dán credential vào chat, không commit `.env` hay `private/*`, không log token.
-- Brain tự đẩy lên GitHub (repo private `Truonghioo4/myownbrain`) mỗi giờ (`tools/brain-sync.sh`):
-  file nào trong brain không gitignore thì coi như đã push.
+- Brain tự đẩy lên GitHub (repo **public** `Truonghioo4/myownbrain`) mỗi giờ (`tools/brain-sync.sh`):
+  file nào trong brain không gitignore thì coi như đã public.
 - Báo cáo trung thực; việc khó đảo ngược phải qua cổng duyệt — skill `brain-rules`.
 
 ## Viết vào đâu
@@ -71,32 +71,14 @@ Câu ngắn, gạch đầu dòng hơn đoạn dài. Mở bằng sự kiện, đ�
 
 Memory và rule đi theo bảng hai kênh của rule `memory-protocol` (nạp sẵn mỗi phiên).
 
-## Riêng Codex
+## Phiên và subagent
 
-- Codex thấy mọi skill trong `.agents/skills/` (dùng chung với Claude). Riêng `brain-flow`, `brain-fix` giao vai qua tool
-  `Agent` của Claude, ở Codex bước đó chưa chạy đúng — việc cần chúng thì báo anh mở `claude-brain`.
-- Phiên `codex-brain`: gốc ở brain, repo đang đứng thêm bằng `--add-dir` (`$BRAIN_TARGET`). `.codex/`,
-  `.agents/skills/` và `AGENTS.md` của repo đích không tự nạp.
+- `claude-brain` / `codex-brain`: gốc phiên ở brain, repo đang đứng thêm bằng `--add-dir`. Hook, settings, MCP,
+  agent của repo đích không nạp — đừng coi guard của repo đó là đang bảo vệ; cần thì báo anh mở `claude`/`codex` trơn.
+- **Chỉ dùng subagent khi anh yêu cầu** (gọi tên, hoặc gọi skill giao vai như `/brain-flow`, `/brain-fix`); còn
+  lại tự làm. Được giao thì brief đủ (path, dòng, mục tiêu, thế nào là xong).
+- Sửa skill chuẩn brain gốc thì ghi dòng `MyOwnBrain:` ngay tại chỗ chỉnh.
 
-### Hỏi quyết định
+## Compact Instructions
 
-Không có `AskUserQuestion`. Trong Plan mode dùng `request_user_input`. Ngoài Plan mode: in câu hỏi kèm
-lựa chọn đánh số 1., 2., 3. (khuyến nghị đứng đầu; cổng duyệt thì in bản nháp ngay dưới) rồi **dừng**
-chờ trả lời. Cổng `[CHỜ DUYỆT]` vẫn bắt buộc.
-
-### Đọc skill và vai viết cho Claude Code
-
-- `${CLAUDE_PROJECT_DIR}` = `$BRAIN_ROOT` = thư mục brain. Codex không tự thay biến này: chạy lệnh hay
-  đọc file thì dùng `$BRAIN_ROOT` (có sẵn khi shell đã nạp `tools/brain-shell.zsh`).
-- `/brain-x` = `$brain-x`.
-- Dòng !`lệnh` trong skill: Claude chạy sẵn trước khi đọc skill — ở đây tự chạy rồi mới làm tiếp.
-- `$ARGUMENTS`: chữ anh gõ sau tên skill.
-- `run_in_background`, Monitor, ScheduleWakeup: không có — chờ điều kiện bằng vòng lặp có timeout ở
-  foreground.
-- Subagent nói chung: chỉ `spawn_agent` khi anh yêu cầu; còn lại tự làm, kể cả đọc nhiều file hay review.
-- Vai `brain-<vai>` (dev, qa-tester, reviewer…): chỉ khi anh yêu cầu hoặc skill bắt buộc giao vai thì
-  `spawn_agent` với `agent_type: "brain-<vai>"`, `fork_turns: "none"` (định nghĩa ở `.codex/agents/`,
-  tự trỏ tới md và skill của vai). `wait_agent` timeout 300000–600000; vòng sau `followup_task` cùng agent.
-
-Rule của brain (`.claude/rules/` không khai `paths:`) và mục lục `memory/MEMORY.md` nạp qua hook `SessionStart`
-(`.codex/hooks.json` → `tools/codex-memory-hook.sh`), giống Claude Code tự nạp lúc mở phiên — không chép vào đây.
+Khi compact, giữ: quyết định đã chốt kèm lý do, path file đã sửa, lệnh kiểm đã chạy và kết quả, việc còn dở.

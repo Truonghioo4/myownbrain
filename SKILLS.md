@@ -34,4 +34,4 @@ Cũng ở `.agents/skills/`. Skill dự án, **chỉ có khi mở phiên trong t
 | Soát | `harness-retro` | Tự cải tiến hằng tuần |
 | Thêm riêng | `orcabots-orchestrator` · `design-build` · `vercel-cli-with-tokens` · `gen-anki-card` | Giao ticket cho đội bot Orca · dựng/sửa màn trên OpenDesign · deploy Vercel bằng token · thẻ Anki Anh–Việt |
 
-Skill `commit` của chuẩn **cố ý không chép** — dùng `/brain-commit` (lý do ở `CLAUDE.md`).
+Skill `commit` của chuẩn **cố ý không chép** — dùng `/brain-commit` (bản chuẩn `git add` mọi thứ, gắn `Co-Authored-By` và tự push).

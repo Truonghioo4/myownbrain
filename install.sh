@@ -4,7 +4,7 @@
 # (Codex) từ repo nào cũng được — gốc phiên là brain, repo đang đứng thêm vào bằng --add-dir
 # (tools/brain-shell.zsh). Gõ `claude`/`codex` trơn là phiên sạch. Mọi thứ còn lại brain tự cấp ở cấp
 # dự án, đã commit: .claude/rules/, .claude/settings.json, .agents/skills/,
-# AGENTS.md (viết tay). Chạy: zsh <repo>/install.sh — chạy lại bao lần cũng được.
+# AGENTS.md (nguồn luật duy nhất, CLAUDE.md import nó). Chạy: zsh <repo>/install.sh — chạy lại bao lần cũng được.
 set -e
 setopt null_glob
 SRC=${0:A:h}

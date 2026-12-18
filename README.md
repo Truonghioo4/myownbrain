@@ -11,7 +11,7 @@ Brain là một workspace riêng, **không cài vào** `~/.claude`, `~/.codex`, 
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `CLAUDE.md` · `AGENTS.md` | Luật làm việc cho Claude Code · bản viết tay cho Codex (luật chung giống nhau, sửa thì sửa cả hai) |
+| `AGENTS.md` · `CLAUDE.md` | Luật làm việc — **một nguồn** ở `AGENTS.md` (luật chung + phần riêng Claude Code + phần riêng Codex). `CLAUDE.md` chỉ import `@AGENTS.md` |
 | `.agents/skills/` | Toàn bộ skill (22), dùng chung cho Claude và Codex. Skill riêng của brain mang tiền tố `brain-` (9 cái) |
 | `.agents/agents/` | 9 vai `brain-*` (dev, qa-tester, reviewer, pm…), mỗi file chỉ phần riêng của vai |
 | `.agents/rules/` | Rule tự nạp mọi phiên (`memory-protocol.md`). Claude đọc qua symlink `.claude/rules`, Codex qua hook `SessionStart` |
@@ -81,7 +81,7 @@ agent riêng của repo thì mở `claude`/`codex` trơn trong repo đó. `CLAUD
 
 ### Codex khác Claude Code
 
-Codex đọc `AGENTS.md` (viết tay), thấy skill qua `.agents/skills/`, và nạp rule + mục lục memory bằng hook
+Codex đọc `AGENTS.md` (cùng file Claude import), thấy skill qua `.agents/skills/`, và nạp rule + mục lục memory bằng hook
 `SessionStart` (`.codex/hooks.json` → `tools/codex-memory-hook.sh`). Mỗi `CODEX_HOME` phải trust hook một
 lần: mở `codex-brain`, gõ `/hooks`, duyệt — chưa trust thì Codex bỏ qua im lặng. Trần `AGENTS.md` nâng lên
 64 KiB trong `.codex/config.toml`.
