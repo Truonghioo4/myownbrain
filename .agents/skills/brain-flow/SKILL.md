@@ -437,7 +437,7 @@ phải được anh duyệt, repo của người khác thì không làm) — quy
       định được hiểu là đã test trên app. Im lặng chỗ này là để họ tin nhầm.
 - [ ] **Dán tóm tắt `VERIFY.md` vào description của MR** (ba tầng 🔴🟡🟢 + link, không cần cả file).
       Người bấm merge không đọc được brain, nên bản ở brain chỉ là bản lưu.
-- [ ] **`README.md`: `status: done` + `mr: <link MR>`**, sửa dòng của ticket trong `tickets/<app>/INDEX.md` và dời
+- [ ] **`README.md`: `status: done` + `pr: <link PR>`**, sửa dòng của ticket trong `tickets/<app>/INDEX.md` và dời
       xuống cuối bảng.
 - [ ] **Commit đồ bền của `<ART>` vào git của brain — commit, KHÔNG push.** Soát các file đó tìm tên,
       email, domain shop, dữ liệu khách trước (xem §Bố cục artifact), rồi add **đúng danh sách dưới đây**
@@ -553,7 +553,7 @@ Lúc cần, mọi cỡ: `DESIGN.md`, `FEEDBACK.md`, `BRIEF-<chủ-đề>.md`.
 trong skill này bảo ghi `README.md` (chế độ, chế độ verify, LB, Minor, quyết định) thì ở XS ghi vào `<RUN>/log.md`.
 
 Frontmatter `README.md`: `app` · `jira` (có thể nhiều mã) · `status` · `since` · `reason` (bắt buộc với
-`on-hold`, `cancelled`) · `resume_when` (bắt buộc với `on-hold`) · `worktree` · `mr` (bắt buộc với `done`).
+`on-hold`, `cancelled`) · `resume_when` (bắt buộc với `on-hold`) · `worktree` · `pr` (bắt buộc với `done`).
 `status` là một trong `todo` · `in-progress` · `on-hold` · `done` · `cancelled`; **chỉ điều phối đổi**, theo
 lời anh hoặc ở một cổng: bước 0 `todo`, có gật triage `in-progress`, bước 6 `done`, lối ra dừng giữa chừng
 `on-hold`, anh bỏ ticket `cancelled`. Đổi ở README thì sửa luôn dòng `INDEX.md`. Không tự ghi trạng thái lên
